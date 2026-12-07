@@ -1,0 +1,498 @@
+Publication Number: US-2016303948-A1
+Title: Onboard electric system
+Publication Date: 2016-10-20
+Filing Date: 2014-11-07
+Priority Date: 2013-11-20
+Application Number: US:15/037,795
+Inventors: Koji Sakai; Tomoyuki Sumi
+Assignee: Denso Corp
+
+======================================================================
+ABSTRACT
+======================================================================
+An onboard electric system includes a drive circuit that drives an electric motor based on an output voltage of a direct current power supply; a first smoothing capacitor; a drive signal generator; a first discharge resistor that is connected between a positive electrode and a negative electrode of the first smoothing capacitor; a first discharge switcher that is connected in series to the first discharge resistor between the positive electrode and the negative electrode, and releases or makes a connection between the positive electrode and the negative electrode; and an off-signal generator that outputs an off signal to the first discharge switcher. The first discharge switcher is provided by a switcher of a normally-ON type that makes the connection between the positive electrode and the negative electrode through the first discharge resistor in a period other than a period while the off-signal generator provides the off signal.
+
+======================================================================
+DESCRIPTION
+======================================================================
+CROSS-REFERENCE TO RELATED APPLICATION
+
+[0001] The present application is based on Japanese Patent Application No. 2013-240078 filed on Nov. 20, 2013, the disclosure of which is incorporated herein by reference.
+
+
+TECHNICAL FIELD
+
+[0002] The present disclosure relates to an onboard electric system that drives a motor based on an output voltage of a direct current (DC) power supply.
+
+
+BACKGROUND ART
+
+[0003] An onboard electric system includes: an inverter circuit that outputs an alternating current (AC) to a motor based on an output voltage of a high voltage power supply; a smoothing capacitor that stabilizes a voltage applied between two electric power input electrodes of the inverter circuit from the high voltage power supply; and an electronic control apparatus that controls the inverter circuit based on the output voltage of a low voltage power supply (referring to, for example, Patent document 1).
+
+[0004] In this onboard electric system, the electronic control apparatus outputs a discharge control signal to the inverter circuit while a connection between the high voltage power supply and the smoothing capacitor is released by a relay unit. The inverter circuit outputs current to a stator coil of the electric motor based on the output voltage of the smoothing capacitor. In this way, the smoothing capacitor discharges its electric charge through the inverter circuit and the stator coil.
+
+[0005] The inventors of the present application have found the following relating to an onboard electric system.
+
+[0006] In the onboard electric system of Patent document 1, when an abnormal state happens in a vehicle and the voltage is not outputted to the inverter circuit from the low voltage power supply, the electronic control apparatus cannot output the discharge control signal to the inverter circuit. Therefore, the smoothing capacitor cannot discharge its electric charge through the inverter circuit and the stator coil.
+
+
+RELATED ART LITERATURE
+
+
+PATENT DOCUMENT
+
+[0007] Patent document 1: Japanese Patent No. 3289567
+
+
+SUMMARY OF INVENTION
+
+[0008] It is an object of the present disclosure to provide an onboard electric system that causes a smoothing capacitor to discharge electric charge when an abnormal state happens.
+
+[0009] An onboard electric system according to one mode of the present disclosure comprises: a drive circuit that drives an electric motor mounted to a vehicle based on an output voltage of a direct current power supply; a first smoothing capacitor that stabilizes the output voltage applied between two power input electrodes of the drive circuit from the direct current power supply; a drive signal generator that outputs to the drive circuit, a control signal controlling the drive circuit, causing the electric motor to be driven based on the output voltage of the direct current power supply; a first discharge resistor that is connected between a positive electrode and a negative electrode of the first smoothing capacitor; a first discharge switcher that is connected in series to the first discharge resistor between the positive electrode and the negative electrode of the first smoothing capacitor, and releases or makes a connection between the positive electrode and the negative electrode of the first smoothing capacitor; and an off-signal generator that outputs to the first discharge switcher, an off signal causing the first discharge switcher to release the connection between the positive electrode and the negative electrode of the first smoothing capacitor. The first discharge switcher is provided by a switcher of a normally-ON type that makes the connection between the positive electrode and the negative electrode of the first smoothing capacitor through the first discharge resistor in a period other than a period while the off-signal generator provides the off signal.
+
+[0010] According to the onboard electric system of the present disclosure, when an abnormal state happens and the off signal from the off-signal generator cannot be given to the first discharge switcher, the first discharge switcher automatically makes the connection between the positive electrode and the negative electrode of a first smoothing capacitor through the first discharge resistor. When the abnormal state happens, it may be possible to discharge the electric charge from the first smoothing capacitor.
+
+
+BRIEF DESCRIPTION OF DRAWINGS
+
+[0011] The above and other aspects, features and advantages of the present disclosure will become more apparent from the following detailed description made with reference to the accompanying drawings. In the drawings:
+
+[0012] FIG. 1 is a diagram to illustrate an overall configuration of an onboard electric system in a first embodiment of the present disclosure;
+
+[0013] FIG. 2 is a diagram showing a position in which an electric compressor is mounted in the first embodiment;
+
+[0014] FIG. 3 is a flow chart showing a start control processing of a control apparatus in FIG. 1 ;
+
+[0015] FIG. 4 is a flow chart showing a stop discharge processing of the control apparatus in FIG. 1 ;
+
+[0016] FIG. 5 is a flow chart showing a collision discharge processing of the control apparatus in FIG. 1 ;
+
+[0017] FIG. 6 is a diagram illustrating an overall configuration of an onboard electric system in a second embodiment of the present disclosure;
+
+[0018] FIG. 7 is a flow chart showing a stop discharge processing of a control apparatus in FIG. 6 ;
+
+[0019] FIG. 8 is a flow chart showing a failure discharge processing in a third embodiment of the present disclosure;
+
+[0020] FIG. 9 is a diagram illustrating an overall configuration of an onboard electric system in a fourth embodiment of the present disclosure;
+
+[0021] FIG. 10 is a flow chart showing a stop discharge processing of a control apparatus in FIG. 9 ;
+
+[0022] FIG. 11 is a flow chart showing a collision discharge processing of the control apparatus in FIG. 9 ;
+
+[0023] FIG. 12 is a diagram illustrating an overall configuration of an onboard electric system in a fifth embodiment of the present disclosure;
+
+[0024] FIG. 13 is a flow chart showing a start discharge processing of a control apparatus in FIG. 12 ;
+
+[0025] FIG. 14 is a flow chart showing a stop discharge processing of the control apparatus in FIG. 12 ;
+
+[0026] FIG. 15 is a flow chart showing a collision discharge processing of the control apparatus in FIG. 12 ;
+
+[0027] FIG. 16 is a diagram illustrating an overall configuration of an onboard electric system in a sixth embodiment of the present disclosure;
+
+[0028] FIG. 17 is a flow chart showing a stop discharge processing of a control apparatus in FIG. 16 ; and
+
+[0029] FIG. 18 is a flow chart showing a collision discharge processing of the control apparatus in FIG. 16 .
+
+
+EMBODIMENT FOR CARRYING OUT INVENTION
+
+[0030] Hereinafter, embodiments of the present disclosure will be described with reference to the drawings. In the respective embodiments, parts equal or equivalent to each other are denoted by the same reference symbols in the drawings so as to simplify their descriptions.
+
+
+FIRST EMBODIMENT
+
+[0031] An electric configuration of a first embodiment of an onboard electric system 1 according to the present disclosure will be shown in FIG. 1 .
+
+[0032] The onboard electric system 1 drives a three-phase alternating current (AC) motor 2 based on an output voltage of a high voltage power supply 3 . The three- phase AC motor 2 corresponds to an electric motor of the present disclosure, and the high voltage power supply 3 corresponds to a direct current (DC) power supply. The three- phase AC motor 2 is connected to a compression mechanism 2 b via a coupling shaft 2 a. The high voltage power supply 3 is a DC battery device of high voltage, and is a DC power supply the output voltage (for example, 300 V) of which is higher than an output voltage (for example, 12 V) of a low voltage power supply 7 . The three- phase AC motor 2 , the coupling shaft 2 a, and the compression mechanism 2 b configures an electric compressor that compresses a cooling medium. The electric compressor is one of main parts configuring an onboard air-conditioner refrigeration cycle apparatus for circulating the cooling medium. A synchronous AC motor, for example, is used as the three- phase AC motor 2 . As a stator coil (not shown in the drawing) of the three- phase AC motor 2 is used, for example, a coil of a star type connection in which a U-phase coil, a V-phase coil, and a W-phase coil are connected in the shape of a star.
+
+[0033] Specifically, the onboard electric system 1 as shown in FIG. 1 includes an inverter circuit 10 , a smoothing capacitor 20 , a discharge resistor 30 , a discharge switching element 40 , a smoothing capacitor 50 , an inductor 60 , a relay unit 70 , and a control apparatus 80 . The inverter circuit 10 corresponds to a drive circuit. The smoothing capacitor 20 corresponds to a first smoothing capacitor. The discharge resistor 30 corresponds to a first discharge resistor. The discharge switching element 40 corresponds to a first discharge switcher. The smoothing capacitor 50 corresponds to a second smoothing capacitor.
+
+[0034] The inverter circuit 10 is a drive circuit that outputs three-phase AC current to the stator coil of the three- phase AC motor 2 based on the output voltage of the high voltage power supply 3 .
+
+[0035] The inverter circuit 10 is a known circuit including transistors SW 1 , SW 2 , SW 3 , SW 5 , SW 6 , and freewheeling diodes D 1 , D 2 , D 3 , D 4 , D 5 , D 6 . The transistors SW 1 , SW 2 , SW 3 are connected to a positive electrode bus 11 . The positive electrode bus 11 is connected to a positive electrode of the high voltage power supply 3 . The transistors SW 4 , SW 5 , SW 6 are connected to a negative electrode bus 12 . The negative electrode bus 12 is connected to a negative electrode of the high voltage power supply 3 .
+
+[0036] The positive electrode bus 11 and the negative electrode bus 12 of the present embodiment include two power input electrodes in the inverter circuit 10 .
+
+[0037] A common connection terminal between the transistors SW 1 and SW 4 is connected to a U-phase coil of the stator coil of the three- phase AC motor 2 . A common connection terminal between the transistors SW 2 and SW 5 is connected to a V-phase coil of the stator coil of the three- phase AC motor 2 . A common connection terminal between the transistors SW 3 and SW 6 is connected to a W-phase coil of the stator coil of the three- phase AC motor 2 . As the transistors SW 1 , SW 2 , SW 3 , SW 4 , SW 5 , SW 6 , various semiconductor switching elements such as an IGBT (Insulated Gate Bipolar Transistor) may be used.
+
+[0038] The smoothing capacitor 20 is connected between the positive electrode bus 11 and the negative electrode bus 12 , and stabilizes voltage applied between the positive electrode bus 11 and the negative electrode bus 12 from the high voltage power supply 3 .
+
+[0039] The discharge resistor 30 is a resistance element connected between the positive electrode bus 11 and the negative electrode bus 12 . The discharge switching element 40 is a switching element connected in series to the discharge resistor 30 between the positive electrode bus 11 and the negative electrode bus 12 .
+
+[0040] The discharge switching element 40 is an element of a normally-ON type, which turns into an on state in a period other than a period during which an off signal is given from the control apparatus 80 , to connect between the positive electrode bus 11 and the negative electrode bus 12 via the discharge resistor 30 .
+
+[0041] In the present embodiment, a semiconductor device such as a GaN device of a normally-ON type is used as the discharge switching element 40 . A contact relay (that is, a mechanical relay) having a contact may be used as the discharge switching element 40 .
+
+[0042] The smoothing capacitor 50 is connected in parallel to the smoothing capacitor 20 between the positive electrode bus 11 and the negative electrode bus 12 of the high voltage power supply 3 . The smoothing capacitor 50 is arranged on a side of a high voltage power supply 3 with respect to the inverter circuit 10 , the smoothing capacitor 20 , the discharge resistor 30 , and the discharge switching element 40 . The smoothing capacitor 50 stabilizes voltage outputted between two power input electrodes of the electric device 6 from the high voltage power supply 3 .
+
+[0043] The electric device 6 includes, for example, a drive circuit for electric motor of travelling. The drive circuit for electric motor of travelling includes a DC/DC converter circuit, which lowers and outputs an input voltage, and an inverter circuit, which drives an electric motor for travelling.
+
+[0044] Incidentally, a positive electrode of the high voltage power supply 3 is connected to the power input electrode on a positive electrode side of the electric device 6 . A negative electrode of the high voltage power supply 3 is connected to the power input electrode on a negative electrode side of the electric device 6 .
+
+[0045] The inductor 60 is a normal coil arranged between a positive electrode of the smoothing capacitor 20 and a positive electrode of the smoothing capacitor 50 . The inductor 60 restrains a ripple current from flowing from the smoothing capacitor 50 to the smoothing capacitor 20 .
+
+[0046] Incidentally, the inductor 60 may be configured by a coil component of a wiring between the positive electrode of the smoothing capacitor 20 and the positive electrode of the smoothing capacitor 50 . A common coil (not shown) may be arranged between the smoothing capacitors 20 , 50 of the present embodiment.
+
+[0047] The relay unit 70 is arranged between the smoothing capacitor 50 and the high voltage power supply 3 . The relay unit 70 is arranged to a side of the high voltage power supply 3 with respect to the inverter circuit 10 , the smoothing capacitors 20 , 50 , the discharge resistor 30 , the discharge switching element 40 , and the inductor 60 . The relay unit 70 includes relays 71 , 72 , 73 , and a resistance element 74 .
+
+[0048] The relays 71 , 72 are relay switches arranged in parallel between a positive electrode of the high voltage power supply 3 and a positive electrode of the smoothing capacitor 50 . The relay 73 is a relay switch arranged between a negative electrode of the high voltage power supply 3 and a negative electrode of the smoothing capacitor 50 . Incidentally, the resistance element 74 is connected in series to the relay 72 between the positive electrode of the high voltage power supply 3 and the positive electrode of the smoothing capacitor 50 . The resistance element 74 is used so as to prevent an inrush current from flowing through the smoothing capacitors 20 , 50 from the high voltage power supply 3 when the relay 72 connects the positive electrode of the high voltage power supply 3 and the positive electrode of the smoothing capacitor 50 .
+
+[0049] The control apparatus 80 controls the inverter circuit 10 based on a command signal outputted from the electronic control apparatus 5 , a detection value of a temperature sensor, a detection value of a current sensor, and a detection value of a voltage sensor. The temperature sensor is a sensor that senses an ambient temperature of the inverter circuit 10 . The current sensor is a sensor that senses a current outputted from the stator coil of the three- phase AC motor 2 . The voltage sensor is a sensor that senses a voltage between the positive electrode bus 11 and the negative electrode bus 12 .
+
+[0050] The control apparatus 80 controls the relay unit 70 and the discharge switching element 40 based on an abnormal signal outputted from the electronic control apparatus 5 , an output signal of an ignition switch IG, and output voltages of voltage sensors 90 , 91 . The voltage sensor 90 is a sensor sensing a voltage Vd between two electrodes of the discharge resistor 30 . The voltage sensor 91 is a sensor sensing a voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 . The voltage sensor 90 corresponds to a voltage sensor.
+
+[0051] The abnormal signal includes, for example, a collision flag. The collision flag is a flag to show a result that the electronic control apparatus 5 determines whether a collision occurred in a vehicle according to a detection result of an acceleration sensor. The ignition switch IG is a starting switch operated so as to start a drive source for travelling. As the travelling drive source of the present embodiment is used at least one of a travelling engine and a travelling motor. A relay switch 8 is connected between the positive electrode of the low voltage power supply 7 and the control apparatus 80 . In other words, the control apparatus 80 is supplied electric power from the low voltage power supply 7 via the relay switch 8 . The electronic control apparatus 5 controls the relay switch 8 .
+
+[0052] Incidentally, the control apparatus 80 and the electronic control apparatus 5 of the present embodiment operate based on the output voltage of the low voltage power supply 7 .
+
+[0053] The inverter circuit 10 , the smoothing capacitors 20 , 50 , the discharge resistor 30 , the discharge switching element 40 , the inductor 60 , the relay unit 70 , and the control apparatus 80 of the present embodiment are housed in a case configuring the electric compressor. The electric compressor is arranged on a front side in a vehicle traveling direction with respect to the travelling drive source in an engine room (referring to a reference symbol Ga in FIG. 2 ). The reference symbol Ga in FIG. 2 shows a position in which the electric compressor is arranged in the engine room.
+
+[0054] An operation of the onboard electric system 1 of the present embodiment will be described.
+
+[0055] An operation when the vehicle is in a normal state and an operation when the vehicle is in an abnormal state, that is, when an abnormality occurs in a vehicle, will be described separately as the description of the operation of the onboard electric system 1 .
+
+[0056] The operation of the control apparatus 80 when the vehicle is in the normal state will be described. The control apparatus 80 performs a start control processing and a stop discharge processing will be independently. Hereinafter, the start control processing and the stop discharge processing will be described separately.
+
+[0057] (Start Control Processing)
+
+[0058] The ignition switch IG is turned on. The electronic control apparatus 5 determines that a user performs an operation for starting the travelling drive source of the vehicle to the ignition switch IG based on the output signal of the ignition switch IG. Consequently, the electronic control apparatus 5 turns on the relay switch 8 . Therefore, the output voltage of the low voltage power supply 7 is applied to the control apparatus 80 . Then, the control apparatus 80 starts to operate by the output voltage of the low voltage power supply 7 . The control apparatus 80 starts to perform the start control processing according to a flow chart shown in FIG. 3 .
+
+[0059] In S 100 , the control apparatus 80 outputs an off signal to the discharge switching element 40 . The discharge switching element 40 is turned off. Therefore, a connection between the positive electrode and the negative electrode of the smoothing capacitor is released.
+
+[0060] In S 101 , a voltage between two electrodes of the discharge resistor 30 (hereinafter referred to as “an inter-electrode voltage Vd”). By determining whether the inter-electrode voltage Vd is greater than a specified voltage, it is determined whether current flows through the discharge resistor 30 (S 102 ). When the inter-electrode voltage Vd is smaller than the specified voltage, it is determined that the current does not flow through the discharge resistor 30 , that is, S 102 is NO. Thus, it is determined that the discharge switching element 40 is normal and releases the connection between the positive electrode and the negative electrode of the smoothing capacitor 20 to stop discharging electric charge from the smoothing capacitor 20 .
+
+[0061] In S 103 , relays 71 , 72 of the relay unit 70 are turned on, and the high voltage power supply 3 is connected to the smoothing capacitor 50 . The output voltage of the high voltage power supply 3 is outputted to the electric device 6 and the inverter circuit 10 . At this time, the smoothing capacitor 20 stabilizes a voltage between the positive electrode bus 11 and the negative electrode bus 12 of the inverter circuit 10 . The smoothing capacitor 50 stabilizes a voltage between two power input electrodes.
+
+[0062] In the S 104 , a three-phase voltage command wave is calculated based on the command signal outputted from the electronic control apparatus 5 , the detection value of the temperature sensor, the detection value of the current sensor, and the detection value of the voltage sensor. The transistors SW 1 , SW 2 , . . . , SW 6 of the inverter circuit 10 are controlled according to a comparison between the three-phase voltage command wave and a carrier wave.
+
+[0063] The carrier wave of the present embodiment is a triangle wave the voltage of which changes to a positive side and to a negative side from a reference potential. The frequency of the carrier wave is changed according to a command from the electronic control apparatus.
+
+[0064] When the transistors SW 1 , SW 2 , . . . , SW 6 of the inverter circuit 10 are controlled by the control apparatus 80 in this way, the inverter circuit 10 outputs the three-phase AC current to the stator coil of the three- phase AC motor 2 based on the output voltage of the smoothing capacitor 20 . Therefore, a rotating magnetic field is generated in the stator coil. A rotor is rotated in synchronization with the rotating magnetic field.
+
+[0065] When the inter-electrode voltage Vd sensed by the voltage sensor 90 is equal to or more than the specified voltage in S 102 , it is determined that the current flows through the discharge resistor 30 , that is, S 102 is YES. In this case, it is determined that the discharge switching element 40 is abnormal and that the positive electrode of the smoothing capacitor 20 is connected to the negative electrode of the smoothing capacitor 20 . Thus, it is determined that the electric charge is discharged from the smoothing capacitor 20 . In this case, an abnormal signal showing an abnormal flag is outputted to the electronic control apparatus 5 (S 105 ). The abnormal flag is a flag showing that the discharge switching element 40 is abnormal. The relay unit 70 prohibits the high voltage power supply 3 and the smoothing capacitor 50 from being connected to each other (S 106 ).
+
+[0066] (Stop Discharge Processing)
+
+[0067] The control apparatus 80 performs a stop discharge processing according to a flow chart shown in FIG. 4 . The stop discharge processing starts after an execution start of the start control processing.
+
+[0068] In S 110 , it is determined based on the output signal of the ignition switch IG whether the ignition switch IG is turned off. The output signal of the ignition switch IG is given to the control apparatus 80 from the electronic control apparatus 5 . When the ignition switch IG is on, it is determined that S 110 is NO, and then the processing returns to S 110 . Therefore, as long as the ignition switch IG is on, it is repeatedly determined that S 110 is NO.
+
+[0069] When the ignition switch IG is turned off, it is determined that an operation to stop the travelling drive source is performed to the ignition switch IG, that is, S 110 is YES and then the processing proceeds to S 111 . The relays 71 , 73 of the relay unit 70 are turned off to release the connection between the high voltage power supply 3 and the smoothing capacitor 50 . Accordingly, the output voltage of the high voltage power supply 3 is not outputted to the electric circuit 6 and the inverter circuit 10 .
+
+[0070] In S 112 , an on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on, and the positive electrode and the negative electrode of the smoothing capacitor 20 are connected to each other via the discharge resistor 30 . The electric charge is discharged from the smoothing capacitor 20 through the discharge switching element 40 and the discharge resistor 30 . Therefore, the voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 is reduced as time passes.
+
+[0071] Then, in the next step 113 , it is determined based on the detection value of the voltage sensor 91 whether the voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 is equal to or less than a specified voltage (for example, 60 V). Then, when it is determined that the voltage VcA is more than the specified voltage, it is determined that S 113 is NO, and then the processing returns to S 113 . Therefore, when it is determined that the voltage VcA is more than the specified voltage, it is repeatedly determined that S 113 is NO. Then, when it is determined that the voltage VcA is equal to or less than the specified voltage, it is determined that S 113 is YES, and then an off signal is outputted to the relay switch 8 through the electronic control apparatus 5 (S 114 ). Therefore, the relay switch 8 is turned off to release the connection between the low voltage power supply 7 and the control apparatus 80 . The low voltage power supply 7 is stopped from applying its output voltage to the control apparatus 80 .
+
+[0072] The operation of the control apparatus 80 in the abnormal state will be described.
+
+[0073] The control apparatus 80 performs a collision discharge processing according to a flow chart shown in FIG. 5 . The collision discharge processing and the stop discharge processing are repeatedly performed in a time-division manner after the start control processing starts to be performed.
+
+[0074] In S 120 , it is determined based on an abnormal signal outputted from the electronic control apparatus 5 whether a collision is caused in the vehicle. When the collision is not caused in the vehicle, it is determined that the collision is not caused in the vehicle and that S 120 is NO, and then the processing again returns to S 120 . Therefore, as far as the collision is not caused in the vehicle, it is repeatedly determined that step 120 is NO.
+
+[0075] When it is determined based on the abnormal signal outputted from the electronic control apparatus 5 that a collision happens in the vehicle, it is determined that S 120 is YES. In other words, it is determined that an abnormal state is caused in the vehicle. The processing proceeds to S 121 , and then the on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on to make a connection between the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge resistor 30 . The electric charge is discharged from the smoothing capacitor 20 through the discharge switching element 40 and the discharge resistor 30 .
+
+[0076] It is supposed that a collision is caused in the vehicle and a harness or the like between the low voltage power supply 7 and the control apparatus 80 is cut. This case stops applying the output voltage of the low voltage power supply 7 to the control apparatus 80 . In this case, the control apparatus 80 cannot operate normally, and the control apparatus 80 stops outputting an off signal to the discharge switching element 40 . Thus, when the off signal is not given to the discharge switching element 40 , the discharge switching element 40 is automatically brought into an on state. Accordingly, it may be possible to make the connection between the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge resistor 30 by the discharge switching element 40 . Therefore, the electric charge is discharged from the smoothing capacitor 20 through the discharge switching element 40 and the discharge resistor 30 .
+
+[0077] In the present embodiment, the onboard electric system 1 includes the inverter circuit 10 , which drives the three- phase AC motor 2 mounted in the vehicle based on the output voltage of the high voltage power supply 3 , and the smoothing capacitor 20 , which stabilizes the output voltage applied between the positive electrode bus 11 and the negative electrode bus 12 of the inverter circuit 10 from the high voltage power supply 3 . The control apparatus 80 outputs the control signal, which controls the inverter circuit 10 to drive the three- phase AC motor 2 based on the output voltage of the high voltage power supply 3 , to the inverter circuit 10 . The onboard electric system 1 includes the discharge resistor 30 , which is connected between the positive electrode and the negative electrode of the smoothing capacitor 20 , and the discharge switching element 40 , which is connected in series to the discharge resistor 30 between the positive electrode and the negative electrode of the smoothing capacitor 20 . The control apparatus 80 outputs the off signal, which releases the connection between the positive electrode and the negative electrode of the smoothing capacitor 20 , to the discharge switching element 40 . The discharge switching element 40 is a switching element of the normally-ON type, which makes the connection between the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge resistor 30 .
+
+[0078] The onboard electric system 1 has an active discharge function in which, when the abnormal state happens and the off signal from the control apparatus 80 is not given to the discharge switching element 40 , the discharge switching element 40 automatically becomes the on state to make the connection between the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge resistor 30 . Even when the abnormal state happens, it may be possible to discharge the electric charge from the smoothing capacitor 20 .
+
+
+SECOND EMBODIMENT
+
+[0079] In the present embodiment, an example in which a resistance element 100 , which discharges the electric charge of the smoothing capacitor 20 , is added to the onboard electric system 1 of the first embodiment will be described.
+
+[0080] An overall configuration of an onboard electric system 1 in the present embodiment will be shown in FIG. 6 . A discharge resistor 100 is a resistance element arranged between the positive electrode and the negative electrode of the smoothing capacitor 20 . The discharge resistor 100 is arranged between the smoothing capacitor 20 and an inverter circuit 10 . A time constant of a closed circuit including the smoothing capacitor 20 and the discharge resistor 100 is greater than a time constant of a closed circuit including the smoothing capacitor 20 , a discharge switching element 40 , and a discharge resistor 30 . The discharge resistor 100 corresponds to a resistance element.
+
+[0081] Incidentally, in the present embodiment, in a state where electric charge is stored in the smoothing capacitors 20 , 50 , the electric charge of the smoothing capacitors 20 , 50 is always discharged through the discharge resistor 100 , and the discharge resistor 100 generates heat. Therefore, a resistance element that does not cause an abnormality by the heat is required as the discharge resistor 100 .
+
+[0082] An outline of the operation of the present embodiment will be described.
+
+[0083] Relays 71 , 73 of the relay unit 70 are turned on, and a high voltage power supply 3 outputs an output voltage to the smoothing capacitors 20 , 50 . At this time, the electric charge from the smoothing capacitor 20 is discharged through the discharge resistor 100 and the smoothing capacitor 20 stabilizes a voltage between a positive electrode bus 11 and a negative electrode bus 12 of the inverter circuit 10 . The smoothing capacitor 50 stabilizes a voltage between two power input electrodes of an electric device 6 .
+
+[0084] The inverter circuit 10 switches transistors SW 1 , SW 2 , . . . , SW 6 according to a control signal from the control apparatus 80 . Therefore, the inverter circuit 10 outputs three-phase AC currents to a stator coil of a three- phase AC motor 2 based on a voltage applied by the smoothing capacitor 20 . Therefore, a rotating magnetic field is generated in the stator coil. A rotor is rotated in synchronization with the rotating magnetic field.
+
+[0085] A control processing of the control apparatus 80 of the present embodiment will be described.
+
+[0086] The control processing of the control apparatus 80 of the present embodiment and the control processing of the control apparatus 80 of the first embodiment are different from each other in a vehicle stop discharge processing. The vehicle stop discharge processing will be described as the control processing of the control apparatus 80 of the present embodiment with reference to FIG. 7 .
+
+[0087] The control apparatus 80 performs a stop discharge processing according to a flow chart shown in FIG. 7 .
+
+[0088] In S 110 , when an ignition switch IG is turned off, it is determined that an operation to stop a travelling drive source is performed to the ignition switch IG, that is, S 110 is YES, the processing proceeds to S 111 . The relays 71 , 73 of the relay unit 70 are turned off, and a connection between a high voltage power supply 3 and a smoothing capacitor 50 is released. An output voltage of the high voltage power supply 3 is not outputted to an electric device 6 and the inverter circuit 10 . At this time, the discharge switching element 40 is held off. Therefore, the electric charge of the smoothing capacitors 20 , 50 is discharged through the discharge resistor 100 . Then, the same pieces of processing of S 113 and S 114 as in the first embodiment are performed.
+
+[0089] According to the present embodiment, the discharge switching element 40 , as is the case with the first embodiment, is a switching element of a normally-ON type. Thud, the same effects as the first embodiment can be obtained.
+
+[0090] In the present embodiment, when the ignition switch IG is turned off, the electric charge of the smoothing capacitors 20 , 50 is discharged through the discharge resistor 100 . Therefore, when the ignition switch IG is turned off, the electric charge of the smoothing capacitors 20 , 50 is not discharged by using the discharge resistor 30 . When the ignition switch IG is turned off, it takes time for the smoothing capacitors 20 , 50 to completely discharge their electric charge. It may be possible to reduce a frequency at which the discharge resistor 30 and the discharge switching element 40 generate heat.
+
+
+THIRD EMBODIMENT
+
+[0091] In the first embodiment, the example in which it is determined whether the discharge switching element 40 is failed when the ignition switch IG is turned on is described. In addition to this, in the present embodiment, an example in which it is determined whether the discharge switching element 40 is failed when a relay unit 70 is turned on will be described.
+
+[0092] In a control processing of the control apparatus 80 of an onboard electric system 1 of the present embodiment, a failure discharge processing is added to the control processing of the control apparatus 80 in the first embodiment. The failure discharge processing of the present embodiment will be described with reference to FIG. 8 . The failure discharge processing is performed until the relay unit 70 is turned off after the start control processing is performed.
+
+[0093] The control apparatus 80 performs the failure discharge processing according to a flow chart shown in FIG. 8 .
+
+[0094] In S 130 , an inter-electrode voltage Vd between two electrodes of the discharge resistor 30 is detected by a voltage sensor 90 . Whether current flows through the discharge resistor 30 is determined by determining whether the inter-electrode voltage Vd is greater than a specified voltage (S 131 ). When the inter-electrode voltage Vd is less than the specified voltage, it is determined that the current does not flow through the discharge resistor 30 , that is, S 131 is NO. In other words, it is determined that the discharge switching element 40 is normal.
+
+[0095] In S 131 , when the inter-electrode voltage Vd sensed by the voltage sensor 90 is equal to or more than the specified voltage, it is determined that the current flows through the discharge resistor 30 , that is, S 131 is YES. In other words, it is determined that the discharge switching element 40 is abnormal, that a positive electrode and a negative electrode of a smoothing capacitor 20 are connected to each other, and that electric charge is discharged from the smoothing capacitor 20 . In this case, an abnormal signal showing the abnormal flag is outputted to the electronic control apparatus 5 (S 132 ). The abnormal flag is a flag showing that the discharge switching element 40 is abnormal. Thus, it may be possible to notify the electronic control apparatus 5 of a message that the discharge switching element 40 is abnormal.
+
+
+FOURTH EMBODIMENT
+
+[0096] In the present embodiment, an example in which a discharge resistor 111 and a relay switch 112 , which discharge electric charge of a smoothing capacitor 50 , is added to the onboard electric system 1 of the first embodiment will be described. The discharge resistor 111 corresponds to a second discharge resistor.
+
+[0097] An overall configuration of an onboard electric system 1 in the present embodiment will be shown in FIG. 9 .
+
+[0098] The relay switch 112 is a contact relay which is connected in series to the discharge resistor 111 between a positive electrode and a negative electrode of the smoothing capacitor 50 . The relay switch 112 and the discharge resistor 111 are arranged between the smoothing capacitor 50 and a relay unit 70 . The relay switch 112 and the discharge resistor 111 are used for discharging electric charge from the smoothing capacitor 50 , and may only be arranged so as to be parallel to the smoothing capacitor 50 . In the present embodiment, a capacitance of the smoothing capacitor 50 is greater than a capacitance of the smoothing capacitor 20 . The resistance values of the discharge resistors 30 , 111 are set, so that a power consumption of the discharge resistor 111 is greater than a power consumption of the discharge resistor 30 .
+
+[0099] The power consumption of the discharge resistor 30 is power, which is consumed in the discharge resistor 30 by current flowing through the discharge resistor 30 and a discharge switching element 40 from the positive electrode side of the smoothing capacitor 20 when the discharge switching element 40 connects the positive electrode and the negative electrode of the smoothing capacitor 20 .
+
+[0100] The power consumption of the discharge resistor 111 is power, which is consumed in the discharge resistor 111 by current flowing through the relay switch 112 and the discharge resistor 111 from a positive electrode side of the smoothing capacitor 50 when the relay switch 112 connect a positive electrode and a negative electrode of the smoothing capacitor 50 .
+
+[0101] An operation of the onboard electric system 1 of the present embodiment will be described.
+
+[0102] The present embodiment is different from the first embodiment in the stop discharge processing and the collision discharge processing. The stop discharge processing of the present embodiment will be described with reference to FIG. 10 .
+
+[0103] (Stop Discharge Processing)
+
+[0104] The control apparatus 80 performs the stop discharge processing according to a flow chart shown in FIG. 10 . The flow chart shown in FIG. 10 includes S 123 A and S 124 A in place of the S 112 in the flow chart shown in FIG. 4 . Therefore, when an ignition switch IG is turned off, it is determined that S 110 is YES and then the processing proceeds to S 111 . Following this, the relay unit 70 releases the connection between the high voltage power supply 3 and the smoothing capacitor 50 .
+
+[0105] Then, in S 123 A, the on signal is outputted to the relay switch 112 . Therefore, the relay switch 112 is turned on, and the positive electrode and the negative electrode of the smoothing capacitor 50 are connected to each other via the discharge resistor 111 . Electric charge of the smoothing capacitor 50 starts to be discharged through the relay switch 112 and the discharge resistor 111 .
+
+[0106] The processing proceeds to S 124 A where the on signal is outputted to a discharge switching element 40 . Therefore, the discharge switching element 40 is turned on so as to connect the positive electrode and the negative electrode of the smoothing capacitor 20 via the discharge resistor 30 . Electric charge starts to be discharged from the smoothing capacitor 20 through the discharge switching element 40 and the discharge resistor 30 . Then, as is the case with the first embodiment, pieces of processing of S 113 , S 114 are performed.
+
+[0107] A collision discharge processing of the present embodiment will be described with reference to FIG. 11 .
+
+[0108] (Collision Discharge Processing)
+
+[0109] The control apparatus 80 performs the collision discharge processing according to a flow chart shown in FIG. 11 .
+
+[0110] When it is determined in S 120 based on an abnormal signal outputted from the electronic control apparatus 5 that a collision is caused in a vehicle, that is, S 120 is YES, the processing proceeds to S 122 where the off signal is outputted to the relay unit 70 . Therefore, the relay unit 70 releases the connection between the smoothing capacitors 20 , 50 and the high voltage power supply 3 .
+
+[0111] In S 123 , the on signal is outputted to the relay switch 112 . Therefore, the relay switch 112 is turned on, and the positive electrode and the negative electrode of the smoothing capacitor 50 are connected to each other via the discharge resistor 111 . The electric charge of the smoothing capacitor 50 starts to be discharged through the relay switch 112 and the discharge resistor 111 .
+
+[0112] The processing proceeds to S 124 where the on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on to connect the positive electrode and the negative electrode of the smoothing capacitor 20 via the discharge resistor 30 . The electric charge of the smoothing capacitor 50 starts to be discharged through the discharge switching element 40 and the discharge resistor 30 .
+
+[0113] According to the present embodiment, the discharge switching element 40 , as is the case with the first embodiment, is a switching element of a normally-ON type. The same effect as the first embodiment can be produced.
+
+[0114] In the present embodiment, a capacitance of the smoothing capacitor 50 is greater than a capacitance of the smoothing capacitor 20 . The relay switch 112 is turned on and then the discharge switching element 40 is turned on. Therefore, the discharge of the smoothing capacitor 50 is started earlier than the discharge of the smoothing capacitor 20 . It may be possible to restrain the electric charge of the smoothing capacitor 50 from being discharged through the discharge switching element 40 and the discharge resistor 30 .
+
+[0115] In the present embodiment, the respective resistance values of the discharge resistors 30 , 111 are set so that a power consumption of the discharge resistor 111 is greater than a power consumption of the discharge resistor 30 . Therefore, this further restrains the electric charge of the smoothing capacitor 50 from being discharged through the discharge switching element 40 and the discharge resistor 30 .
+
+[0116] Thus, it may be possible to reduce a heat radiation capacity of each of the discharge switching element 40 and the discharge resistor 30 . It may be possible to downsize each of the discharge switching element 40 and the discharge resistor 30 .
+
+
+FIFTH EMBODIMENT
+
+[0117] In the present embodiment, an example in which a relay unit 120 is added between smoothing capacitors 20 , 50 to the onboard electric system 1 of the first embodiment will be described. The relay unit 120 corresponds to a second relay.
+
+[0118] An overall configuration of an onboard electric system 1 in the present embodiment is shown in FIG. 12 .
+
+[0119] The relay unit 120 makes and releases a connection between the smoothing capacitors 20 , 50 . The relay unit 120 is arranged on a side closer to the smoothing capacitor 50 than the inductor 60 , the discharge resistor 30 , and the discharge switching element 40 .
+
+[0120] Specifically, the relay unit 120 includes relay switches 121 , 122 . The relay switch 121 is arranged between a positive electrode of the smoothing capacitor 50 and the inductor 60 . The relay switch 122 is arranged between a negative electrode of the smoothing capacitor 20 and a negative electrode of the smoothing capacitor 50 .
+
+[0121] An operation of the onboard electric system 1 of the present embodiment will be described.
+
+[0122] The present embodiment is different from the first embodiment in a start control processing, a stop discharge processing, and a collision discharge processing. Hereinafter, the start control processing, the stop discharge processing, and the collision discharge processing of the present embodiment will be described separately.
+
+[0123] (Start Control Processing)
+
+[0124] The control apparatus 80 performs the start control processing according to a flow chart shown in FIG. 13 .
+
+[0125] In the flow chart shown in FIG. 13 , S 103 A is added to the flow chart shown in FIG. 3 . The S 103 A is a step that is arranged before S 103 and that turns on the relay unit 120 . Therefore, the relay 120 is turned on in S 103 A before a relay unit 70 is turned on in S 103 . In other words, the smoothing capacitors 20 , 50 are connected to each other by the relay unit 120 and then the smoothing capacitor 50 and the high voltage power supply 3 are connected to each other by the relay unit 70 . Then, the processing proceeds to S 104 where an inverter control processing is performed.
+
+[0126] (Stop Discharge Processing)
+
+[0127] The control apparatus 80 performs the stop discharge processing according to a flow chart shown in FIG. 14 .
+
+[0128] In the flow chart shown in FIG. 14 , S 111 A is added to the flow chart shown in FIG. 4 . The S 111 A is a step that is arranged between S 111 and S 112 of the flow chart shown in FIG. 14 and that turns off the relay unit 120 . Therefore, the relay unit 70 is turned off in S 111 and then the relay unit 120 is turned off in S 111 A. In other words, the connection between the smoothing capacitor 50 and the high voltage power supply 3 is released by the relay unit 70 and then the connection between the smoothing capacitors 20 , 50 is released by the relay unit 120 . Then, the processing proceeds to S 112 where the on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on to connect the positive electrode and the negative electrode of the smoothing capacitor 20 via the discharge resistor 30 . Therefore, the electric charge is discharged from the smoothing capacitor 20 via the discharge switching element 40 and the discharge resistor 30 . The S 111 and the S 111 A of the flow chart shown in FIG. 14 may be performed at the same time. Alternatively, the S 111 A may be performed and then the S 111 may be performed.
+
+[0129] (Collision Discharge Processing)
+
+[0130] The control apparatus 80 performs the collision discharge processing according to a flow chart shown in FIG. 15 .
+
+[0131] In the flow chart shown in FIG. 15 , S 125 A is added to the flow chart shown in FIG. 5 . The S 125 A is a step that is arranged between S 125 and S 122 of the flow chart shown in FIG. 15 and that turns off the relay unit 120 . Therefore, the relay unit 70 is turned off in S 125 and then the relay unit 120 is turned off in S 125 A. In other words, the connection between the smoothing capacitor 50 and the high voltage power supply 3 is released by the relay unit 70 and then the connection between the smoothing capacitors 20 , 50 is released by the relay unit 120 . Then, the processing proceeds to S 112 where the on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on to connect the positive electrode and the negative electrode of the smoothing capacitor 20 via the discharge resistor 30 . The S 125 and the S 125 A of the flow chart shown in FIG. 15 may be performed at the same time. Alternatively, it is also recommended to perform the S 125 A and then to perform the S 125 .
+
+[0132] According to the present embodiment, the discharge switching element 40 , as is the case with the first embodiment, is a switching element of a normally-ON type. The same effect as the first embodiment can be produced.
+
+[0133] In the present embodiment, in a case where a collision occurs in the vehicle, the relay unit 120 is turned off before the discharge switching element 40 is turned on. Therefore, the connection between the smoothing capacitors 20 , 50 can be released before the discharge switching element 40 is turned on. In this way, the electric charge of the smoothing capacitor 50 is restrained from being discharged through the discharge switching element 40 and the discharge resistor 30 . It may be possible to reduce a heat radiation capacity of each of the discharge switching element 40 and the discharge resistor 30 . It may be possible to reduce in size each of the discharge switching element 40 and the discharge resistor 30 .
+
+
+SIXTH EMBODIMENT
+
+[0134] In the present embodiment, an example in which a booster circuit 130 , which boosts up a smoothing capacitor 50 , is added to the onboard electric system 1 of the first embodiment will be described.
+
+[0135] An overall configuration of an onboard electric system 1 in the present embodiment is shown in FIG. 16 .
+
+[0136] In the onboard electric system 1 of the present embodiment, the booster circuit 130 , a smoothing capacitor 140 , a discharge resistor 150 , and a discharge relay 160 are added to the onboard electric system 1 of the present embodiment. The smoothing capacitor 140 corresponds to a third smoothing capacitor, the discharge resistor 150 corresponds to a third discharge resistor, and the discharge relay 160 corresponds to a third discharge switcher.
+
+[0137] The booster circuit 130 is a known booster type power inverter circuit that includes a freewheeling diode 131 , a switching element 132 , an inductance 133 , and a diode 134 and that boosts up an output voltage of the smoothing capacitor 50 .
+
+[0138] The smoothing capacitor 140 is arranged between the booster circuit 130 and an electric device 6 , and stabilizes a voltage outputted between two power input electrodes of the electric device 6 . The discharge resistor 150 is a resistance element connected between a positive electrode and a negative electrode of the smoothing capacitor 140 . The discharge relay 160 is connected in series to the discharge resistor 150 between the positive electrode and the negative electrode of the smoothing capacitor 140 . A contact relay or a semiconductor device can be used as the discharge relay 160 of the present embodiment.
+
+[0139] The onboard electric system 1 of the present embodiment includes voltage sensors 91 , 92 . The voltage sensor 91 detects a voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 . The voltage sensor 92 detects a voltage VcB between the positive electrode and the negative electrode of the smoothing capacitor 140 .
+
+[0140] An outline of an operation of the present embodiment will be described.
+
+[0141] Relays 71 , 73 of the relay unit 70 are turned on, and then the high voltage power supply 3 outputs the output voltage to the smoothing capacitors 20 , 50 . The smoothing capacitor 20 stabilizes a voltage between the positive electrode bus 11 and the negative electrode bus 12 of the inverter circuit 10 . The smoothing capacitor 50 stabilizes a voltage between two power input electrodes of the electric device 6 . Then, the inverter circuit 10 , as is the case with the first embodiment, drives the three- phase AC motor 2 according to the control signal from the control apparatus 80 .
+
+[0142] At this time, in the booster circuit 130 , the switching element 132 is repeatedly turned on and off by a control circuit (not shown). When the switching element 132 is on, current flows from a positive electrode of the smoothing capacitor 50 through the inductor 133 and the switching element 132 . When the switching element 132 is turned off, current flows from the inductor 133 to the positive electrode of the smoothing capacitor 140 through the diode 134 by magnetic energy stored in the inductor 133 based on the current.
+
+[0143] When the switching element 132 is repeatedly turned on and off in this manner, the electric charge of the smoothing capacitor 50 can be moved to the smoothing capacitor 140 via the inductor 133 . Thus, the output voltage of the smoothing capacitor 50 is boosted up and is outputted to the smoothing capacitor 140 . Then, the boosted-up voltage is stabilized by the smoothing capacitor 140 . The stabilized voltage is outputted between two power input electrodes of the electric device 6 . The electric device 6 is operated based on the output voltage of the smoothing capacitor 140 .
+
+[0144] A control processing of a control apparatus 80 of the present embodiment will be described.
+
+[0145] The control processing of the control apparatus 80 of the present embodiment is different from the control processing of the control apparatus 80 of the first embodiment in a stop discharge processing and a collision discharge processing. The stop discharge processing and the collision discharge processing of the present embodiment will be described separately.
+
+[0146] (Stop Discharge Processing)
+
+[0147] The control apparatus 80 performs the stop discharge processing according to a flow chart shown in FIG. 17 .
+
+[0148] When an ignition switch IG is turned off, it is determined in S 110 that an operation for stopping the travelling drive source is performed to the ignition switch IG, that is, S 110 is YES. Then, in the S 111 , the relay unit 70 is turned off. Accordingly, a connection between the high voltage power supply 3 and the smoothing capacitor 50 is released.
+
+[0149] In S 140 , the on signal is outputted to the discharge relay 160 . Therefore, the discharge relay 160 is turned on. In this way, the positive electrode and the negative electrode of the smoothing capacitor 140 are connected to each other via the discharge resistor 150 . The smoothing capacitor 140 starts to discharge its electric charge via the discharge resistor 150 and the discharge relay 160 . A voltage between the positive electrode and the negative electrode of the smoothing capacitor 140 is reduced as time passes.
+
+[0150] In the S 141 , a voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 is detected by the voltage sensor 91 . In the S 142 , a voltage VcB between the positive electrode and the negative electrode of the smoothing capacitor 140 is detected by the voltage sensor 92 .
+
+[0151] It is determined in S 143 whether the voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 is larger than the voltage VcB between the positive electrode and the negative electrode of the smoothing capacitor 140 .
+
+[0152] When the voltage VcB is greater than the voltage VcA (VcA<VcB), it is determined that S 130 is YES and then the processing returns to S 141 . The voltages VcA, VcB are detected in S 141 and S 142 , and then the processing proceeds to S 143 . Therefore, as long as the voltage VcA becomes equal to the voltage VcB, the steps of S 141 , 142 and the YES determination of S 143 are repeatedly performed.
+
+[0153] When the voltage VcA and the voltage VcB become the same voltage, it is determined that S 143 is NO. Then, the processing proceeds to S 112 where the on signal is outputted to the discharge switching element 40 . Therefore, the discharge switching element 40 is turned on to connect the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge resistor 30 . The smoothing capacitor 20 starts to discharge its electric charge through the discharge switching element 40 and the discharge resistor 30 . Then, the electric charge of the smoothing capacitor 50 is discharged through the freewheeling diode 131 of the booster circuit 130 , the inductor 133 , the discharge resistor 150 , and the discharge relay 160 .
+
+[0154] (Collision Discharge Processing)
+
+[0155] The control apparatus 80 performs the collision discharge processing according to a flow chart shown in FIG. 18 .
+
+[0156] The flow chart shown in FIG. 18 , in the flow chart shown in FIG. 17 , uses S 120 instead of S 110 and uses S 122 instead of S 112 .
+
+[0157] The S 120 is a step that determines based on an abnormal signal outputted from an electronic control apparatus 5 whether a collision happens to the vehicle. The S 122 , like the S 112 , is a step for outputting the on signal to the discharge switching element 40 .
+
+[0158] When it is determined in S 120 that the collision happens to the vehicle, that is, S 120 is YES, as is the case with the stop discharge processing in FIG. 17 , the pieces of processing of S 125 , S 140 , S 141 , S 142 , and S 143 are performed. Then, in S 122 , the on signal is outputted to the discharge switching element 40 . The relay unit 70 is turned off and then the discharge relay 160 is turned on. Then, when the voltage VcA and the voltage VcB become the same voltage, the discharge switching element 40 is turned on to start to discharge the electric charge of the smoothing capacitor 20 .
+
+[0159] According to the present embodiment, the discharge switching element 40 , as is the case with the first embodiment, is a switching element of a normally-ON type. The same effect as the first embodiment can be produced.
+
+[0160] In the present embodiment, when the voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 and the voltage VcB between the positive electrode and the negative electrode of the smoothing capacitor 140 become the same voltage, the discharge switching element 40 is turned on to start to discharge the electric charge of the smoothing capacitor 20 . It may be possible to restrain the electric charge of the smoothing capacitor 20 from being discharged through the discharge switching element 40 and discharge resistor 30 . It may be possible to reduce the heat radiation capacity of each of the discharge switching element 40 and the discharge resistor 30 . It may be possible to reduce in size each of the discharge switching element 40 and the discharge resistor 30 .
+
+
+OTHER EMBODIMENTS
+
+[0161] In the fourth embodiment, the example in which the capacitance of the smoothing capacitor 50 is greater than the capacitance of the smoothing capacitor 20 is described. Instead of this case, the capacitance of the smoothing capacitor 20 may be greater than the capacitance of the smoothing capacitor 50 . In this case, the resistance value of each of the discharge resistors 30 , 111 may be set so that the power consumption of the discharge resistor 111 is larger than the power consumption of the discharge resistor 30 .
+
+[0162] In a case where the capacitance of the smoothing capacitor 20 is greater than the capacitance of the smoothing capacitor 50 , the control processing of the control apparatus 80 may be performed in the following manners (a), (b).
+
+[0163] (a) In the stop discharge processing shown in FIG. 10 , after the S 111 , the discharge switching element 40 is turned on in S 124 A to start to discharge the electric charge of the smoothing capacitor 20 . The relay switch 112 is turned on in S 123 A. Therefore, the smoothing capacitor 50 is caused to start discharging its electric charge.
+
+[0164] (b) In the collision discharge processing shown in FIG. 11 , as is the case with (a), after the S 122 , the electric charge of the smoothing capacitor 20 is caused to start discharging its electric charge in S 124 and then the smoothing capacitor 50 is caused to start discharging its electric charge in S 123 .
+
+[0165] In the sixth embodiment, the example in which a voltage determiner determines in S 143 whether the voltage between the positive electrode and the negative electrode of the smoothing capacitor 20 is equal to the voltage between the positive electrode and the negative electrode of the smoothing capacitor 140 is described. In place of this, the voltage determiner may determine whether the voltage between the positive electrode and the negative electrode of the smoothing capacitor 50 is equal to the voltage between the positive electrode and the negative electrode of the smoothing capacitor 140 .
+
+[0166] The first embodiment describes the example in which the threshold value (that is, the specified value) of the voltage VcA between the positive electrode and the negative electrode of the smoothing capacitor 20 , which is used for stopping the output voltage of the low voltage power supply 7 from being applied to the control apparatus 80 , is set to 60 V. However, the threshold value of the voltage VcA is not limited to this. A voltage value equal to or less than 60 V, for example, 0 V may be used as the threshold value.
+
+[0167] In the first to the sixth embodiments, the example in which whether the abnormal state happens to the vehicle is determined in S 120 by determining whether the collision occurs to the vehicle is described. However, whether the abnormal state happens to the vehicle may be determined by determining whether an abnormality other than the collision happens to the vehicle.
+
+[0168] In the first to the sixth embodiment, the example in which it is determined in S 102 based on the inter-electrode voltage Vd of the discharge resistor 30 whether the discharge switching element 40 is normal is described. A sensing resistance element may be connected in series to the discharge resistor 30 between the positive electrode and the negative electrode of the smoothing capacitor 20 , and it may be determined whether the discharge switching element 40 is normal based on an inter-electrode voltage Vd between two electrodes of the sensing resistance element. Alternatively, a current sensor may be employed in order to sense current flowing through a wiring, which is connected between the positive electrode and the negative electrode of the smoothing capacitor 20 through the discharge switching element 40 , determining whether the discharge switching element 40 is normal according to the detection value of the current sensor.
+
+[0169] In the first to the sixth embodiments, the example in which the synchronous AC motor is used as the electric motor relating to the present disclosure is described. However, an induction AC motor may be used. The AC current outputted to the motor from the inverter circuit 10 is not limited to three-phase AC currents, and the AC current may be AC currents of two phases or four or more phases. The AC motor relating to the present disclosure is not limited to the three-phase AC motor but may be an N (# 3)-phase AC motor. Further, in the first to the sixth embodiments, a DC motor may be used as the electric motor relating to the present disclosure in place of the AC motor.
+
+[0170] The fourth embodiment describes the example in which the contact relay is used as the relay switch 112 but, in place of this, a semiconductor device may be used as the relay switch 112 .
+
+[0171] The sixth embodiment describes the example in which the contact relay is used as the discharge relay 160 but, in place of this, a semiconductor device may be used as the discharge relay 160 .
+
+[0172] Incidentally, the present disclosure is not limited to the embodiments but can be modified as appropriate within a scope described in the scope of the claims. Further, the respective embodiments are not related to each other but can be combined as appropriate with each other except a case where it is clear that the respective embodiments cannot be combined with each other. Specifically, any one of the second, the fourth, and the fifth embodiments may be combined with the third embodiment. Any two of the fourth, the fifth, and the sixth embodiments may be combined with each other.
+
+[0173] The relationship between the constructions of the first to the sixth embodiments and constructions in the scope of the claims will be shown in the following.
+
+[0174] S 104 corresponds to a drive signal generator. The S 100 corresponds to an off-signal generator. The S 120 corresponds to an abnormality determiner. S 122 and S 124 correspond to a first on-signal generator. The relay unit 70 corresponds to a first relay. The ignition switch IG corresponds to a starting switch. The S 103 corresponds to a power supply turning-on controller. The S 110 corresponds to a stop operation determiner. The S 111 corresponds to a power supply turning-off controller. S 112 and S 124 A correspond to a second on-signal generator. The S 110 corresponds to a stop operation determiner. The S 111 corresponds to a power supply turning-off controller. S 102 and S 131 correspond to a failure determiner. The S 112 corresponds to a second discharge switcher. The S 123 corresponds to a discharge control signal generator. S 125 A and S 111 A correspond to a relay turning-off controller. The S 140 corresponds to a third on-signal generator. The S 143 corresponds to a voltage determiner.
+
+[0175] An onboard electric system according to one mode of the present disclosure comprises: a drive circuit that drives an electric motor mounted to a vehicle based on an output voltage of a DC power supply; a first smoothing capacitor that stabilizes the output voltage applied between two power input electrodes of the drive circuit from the DC power supply; a drive signal generator that outputs to the drive circuit, a control signal controlling the drive circuit, causing the electric motor to be driven based on the output voltage of the DC power supply; a first discharge resistor that is connected between a positive electrode and a negative electrode of the first smoothing capacitor; a first discharge switcher that is connected in series to the first discharge resistor between the positive electrode and the negative electrode of the first smoothing capacitor, and releases or makes a connection between the positive electrode and the negative electrode of the first smoothing capacitor; and an off-signal generator that outputs to the first discharge switcher, an off signal causing the first discharge switcher to release the connection between the positive electrode and the negative electrode of the first smoothing capacitor. The first discharge switcher is provided by a switcher of a normally-ON type that makes the connection between the positive electrode and the negative electrode of the first smoothing capacitor through the first discharge resistor in a period other than a period while the off-signal generator provides the off signal.
+
+[0176] According to the present disclosure, when an abnormal state happens and the off signal is not given from the off-signal generator to the first discharge switcher, the first discharge switcher automatically connects the positive electrode and the negative electrode of the first smoothing capacitor through the first discharge resistor. When the abnormal state happens, it may be possible to discharge the electric charge from the first smoothing capacitor.
+
+[0177] It is noted that a flowchart or the processing of the flowchart in the present application includes multiple steps (also referred to as sections), each of which is represented, for instance, as S 100 . Further, each step can be divided into several sub-steps while several steps can be combined into a single step. Furthermore, each step can be also referred to as a device, module, or means.
+
+[0178] Each or any combination of sections explained in the above can be achieved as (i) a software section in combination with a hardware unit (e.g., computer) or (ii) a hardware section, including or not including a function of a related apparatus; furthermore, the hardware section (e.g., integrated circuit, hard-wired logic circuit) may be constructed inside of a microcomputer.
+
+[0179] While the embodiments, the configurations, and the modes according to the present disclosure have been described with reference to embodiments thereof, it is to be understood that the disclosure is not limited to the embodiments and constructions. The present disclosure is intended to cover various modification and equivalent arrangements. In addition, while the various combinations and configurations, other combinations and configurations, including more, less or only a single element, are also within the spirit and scope of the present disclosure.
+
+======================================================================
+CLAIMS
+======================================================================
+1. An onboard electric system comprising:
+    a drive circuit that drives an electric motor mounted to a vehicle based on an output voltage of a direct current power supply;
+    a first smoothing capacitor that stabilizes the output voltage applied between two power input electrodes of the drive circuit from the direct current power supply;
+    a drive signal generator that outputs to the drive circuit, a control signal controlling the drive circuit, causing the electric motor to be driven based on the output voltage of the direct current power supply;
+    a first discharge resistor that is connected between a positive electrode and a negative electrode of the first smoothing capacitor;
+    a first discharge switcher that is connected in series to the first discharge resistor between the positive electrode and the negative electrode of the first smoothing capacitor, and releases or makes a connection between the positive electrode and the negative electrode of the first smoothing capacitor;
+    and an off-signal generator that outputs to the first discharge switcher, an off signal causing the first discharge switcher to release the connection between the positive electrode and the negative electrode of the first smoothing capacitor, wherein: the first discharge switcher is provided by a switcher of a normally-ON type that makes the connection between the positive electrode and the negative electrode of the first smoothing capacitor through the first discharge resistor in a period other than a period while the off-signal generator provides the off signal.
+
+2. The onboard electric system according to claim 1 , further comprising:
+    an abnormality determiner that determines whether an abnormal state happens to the vehicle;
+    and a first on-signal generator that outputs an on signal controlling the first discharge switcher to the first discharge switcher, the on signal causing to make the connection between the positive electrode and the negative electrode of the first smoothing capacitor when the abnormality determiner determines that the abnormal state happens to the vehicle.
+
+3. The onboard electric system according to claim 2 , wherein:
+    the abnormality determiner determines whether the abnormal state happens to the vehicle by determining whether the vehicle collides.
+
+4. The onboard electric system according to claim 2 , further comprising:
+    a first relay that makes or releases a connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply;
+    and a power supply turning-on controller that makes the connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply by the first relay after the off-signal generator outputs the off signal to the first discharge switcher, when an operation starting a travelling drive source of the vehicle is performed to a starting switch starting the travelling drive source, and then when.
+
+5. The onboard electric system according to claim 4 , further comprising:
+    a stop operation determiner that determines whether an operation stopping the travelling drive source is performed to the starting switch;
+    a power supply turning-off controller that releases the connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply by the first relay;
+    and a second on-signal generator that outputs an on signal controlling the first discharge switcher to the first discharge switcher, the on signal causing to make the connection between the positive electrode and the negative electrode of the first smoothing capacitor, wherein: when the stop operation determiner determines that the operation stopping the travelling drive source is performed to the starting switch, the second on-signal generator outputs the on signal to the first discharge switcher after the power supply turning-off controller releases the connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply by the first relay.
+
+6. The onboard electric system according to claim 4 , further comprising:
+    a stop operation determiner that determines whether an operation stopping the travelling drive source is performed to the starting switch;
+    a power supply turning-off controller that releases the connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply by the first relay;
+    and a resistance element that is placed parallel to the first discharge resistor between the positive electrode and the negative electrode of the first smoothing capacitor, wherein: a time constant of a closed circuit including the first smoothing capacitor and the resistance element is greater than a time constant of a closed circuit including the first smoothing capacitor, the first discharge switcher, and the first discharge resistor;
+    when the stop operation determiner determines that the operation stopping the travelling drive source to the starting switch is performed, electric charge supplied from the first smoothing capacitor is discharged through the resistance element while the first discharge switcher releases the connection between the positive electrode and the negative electrode of the first smoothing capacitor after the power supply turning-off controller releases the connection between the first smoothing capacitor, the drive circuit, the first discharge resistor and the first discharge switcher, and the direct current power supply by the first relay.
+
+7. The onboard electric system according to claim 2 , further comprising:
+    a failure determiner that determines whether current flows between the positive electrode and the negative electrode of the first smoothing capacitor through the first discharge resistor and the first discharge switcher when the off-signal generator outputs the off signal to the first discharge switcher, and determines whether the first discharge switcher is out of order or not.
+
+8. The onboard electric system according to claim 7 , further comprising:
+    a voltage sensor that detects a voltage between two electrodes of the first discharge resistor, wherein: the failure determiner determines whether the current flows between the positive electrode and the negative electrode of the first smoothing capacitor by determining whether a detection voltage of the voltage sensor is equal to or more than a threshold value.
+
+9. The onboard electric system according to claim 2 , wherein:
+    the first discharge switcher is provided by a semiconductor device of a normally-ON type.
+
+10. The onboard electric system according to claim 5 , further comprising:
+    an electric device that is placed between a positive electrode and a negative electrode of the direct current power supply, and operates based on the output voltage of the direct current power supply;
+    a second smoothing capacitor that stabilizes a voltage applied between two direct current power input electrodes of the electric device from the direct current power supply;
+    a second discharge resistor that is connected between a positive electrode and a negative electrode of the second smoothing capacitor;
+    and a second discharge switcher that is connected in series to the second discharge resistor between the positive electrode and the negative electrode of the second smoothing capacitor, and releases or makes a connection between the positive electrode and the negative electrode of the second smoothing capacitor, wherein: when a capacitance of the first smoothing capacitor is greater than a capacitance of the second smoothing capacitor, a resistance value of the first discharge resistor and a resistance value of the second discharge resistor are set, causing a power consumption of the first discharge resistor to be greater than a power consumption of the second discharge resistor;
+    and when the capacitance of the second smoothing capacitor is greater than the capacitance of the first smoothing capacitor, the resistance value of the first discharge resistor and the resistance value of the second discharge resistor are set, causing the power consumption of the second discharge resistor to be greater than the power consumption of the first discharge resistor.
+
+11. The onboard electric system according to claim 10 , further comprising:
+    a discharge control signal generator that outputs to the second discharge switcher, an on signal making the connection between the positive electrode and the negative electrode of the second smoothing capacitor by the second discharge switcher, wherein: when the capacitance of the first smoothing capacitor is greater than the capacitance of the second smoothing capacitor, the discharge control signal generator outputs the on signal to the second discharge switcher after the first on-signal generator outputs the on signal to the first discharge switcher;
+    and when the capacitance of the second smoothing capacitor is greater than the capacitance of the first smoothing capacitor, the first on-signal generator outputs the on signal to the first discharge switcher after the discharge control signal generator outputs the on signal to the second discharge switcher.
+
+12. The onboard electric system according to claim 11 , wherein:
+    when the capacitance of the first smoothing capacitor is greater than the capacitance of the second smoothing capacitor, the discharge control signal generator outputs the on signal to the second discharge switcher after the second on-signal generator outputs the on signal to the first discharge switcher;
+    and when the capacitance of the second smoothing capacitor is greater than the capacitance of the first smoothing capacitor, the discharge control signal generator outputs the on signal to the second discharge switcher before the second on-signal generator outputs the on signal to the first discharge switcher.
+
+13. The onboard electric system according to claim 5 , further comprising:
+    an electric device that is placed between a positive electrode and a negative electrode of the direct current power supply, and operates based on the output voltage of the direct current power supply;
+    a second smoothing capacitor that stabilizes a voltage applied between two direct current power input electrodes of the electric device from the direct current power supply;
+    a second relay that releases or makes a connection between the first smoothing capacitor and the second smoothing capacitor;
+    and a relay turning-off controller that releases the connection between the first smoothing capacitor and the second smoothing capacitor by the second relay, wherein: before the first on-signal generator outputs the on signal to the first discharge switcher, the relay turning-off controller releases the connection between the first smoothing capacitor and the second smoothing capacitor by the second relay.
+
+14. The onboard electric system according to claim 13 , wherein:
+    before the second on-signal generator outputs the on signal to the first discharge switcher, the relay turning-off controller releases the connection between the first smoothing capacitor and the second smoothing capacitor by the second relay.
+
+15. The onboard electric system according to claim 5 , further comprising:
+    an electric device that is placed between a positive electrode and a negative electrode of the direct current power supply, and operates based on the output voltage of the direct current power supply;
+    a second smoothing capacitor that stabilizes a voltage applied between two direct current power input electrodes of the electric device from the direct current power supply;
+    a booster circuit that boosts up a voltage between a positive electrode and a negative electrode of the second smoothing capacitor;
+    and a third smoothing capacitor that stabilizes the voltage boosted up by the booster circuit;
+    a third discharge resistor that is connected between a positive electrode and a negative electrode of the third smoothing capacitor;
+    a third discharge switcher that is connected in series to the third discharge resistor between the positive electrode and the negative electrode of the third smoothing capacitor, and releases or makes a connection between the positive electrode and the negative electrode of the third smoothing capacitor;
+    a third on-signal generator that outputs to the third discharge switcher, an on signal causing the third discharge switcher to make a connection between the positive electrode and the negative electrode of the third smoothing capacitor;
+    and a voltage determiner that determines whether a voltage between the positive electrode and the negative electrode of any one of the first smoothing capacitor and the second smoothing capacitor is equal to a voltage between the positive electrode and the negative electrode of the third smoothing capacitor, wherein: the electric device operates based on the voltage between the positive electrode and the negative electrode of the third smoothing capacitor;
+    and when the abnormality determiner determines that an abnormal state happens to the vehicle, and when the voltage determiner determines that the voltage between the positive electrode and the negative electrode of the one of the first smoothing capacitor and the second smoothing capacitor is equal to the voltage between the positive electrode and the negative electrode of the third smoothing capacitor after the third on-signal generator outputs an on signal to the third discharge switcher, the first on-signal generator outputs the on signal to the first discharge switcher.
+
+16. The onboard electric system according to claim 15 , wherein:
+    when the stop operation determiner determines that an operation stopping the travelling drive source is performed to the starting switch, and when the voltage determiner determines that the voltage between the positive electrode and the negative electrode of the one of the first smoothing capacitor and the second smoothing capacitor is equal to the voltage between the positive electrode and the negative electrode of the third smoothing capacitor after the third on-signal generator outputs an on signal to the third discharge switcher, the second on-signal generator outputs the on signal to the first discharge switcher.

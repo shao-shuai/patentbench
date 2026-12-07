@@ -1,0 +1,574 @@
+Publication Number: US-2012209539-A1
+Title: Turbine fault analysis
+Publication Date: 2012-08-16
+Filing Date: 2011-12-08
+Priority Date: 2011-02-10
+Application Number: US:13/314,526
+Inventors: Kyusung Kim
+Assignee: Honeywell International Inc
+
+======================================================================
+ABSTRACT
+======================================================================
+Devices, methods, and systems for turbine fault analysis are described herein. One computing device implemented method for turbine failure analysis includes collecting a first set of data associated with wind turbine performance, via a computing device, analyzing the first set of data to determine whether the first set of data can indicate a fault condition, and reviewing a second set of data associated with wind turbine performance to determine if a fault condition exists.
+
+======================================================================
+DESCRIPTION
+======================================================================
+GOVERNMENT RIGHTS
+
+[0001] The subject matter of this disclosure was made with government support under Government Contract Number DE-EE0001368 awarded by the US Department of Energy under program Condition-Based Maintenance for Wind Farms. Accordingly, the US Government has certain rights to subject matter disclosed herein.
+
+
+TECHNICAL FIELD
+
+[0002] The present disclosure relates to devices, methods, and systems for turbine fault analysis.
+
+
+BACKGROUND
+
+[0003] Two challenges noted in a US Department of Energy issued report titled 20% Wind Energy by 2030 are the improvement of wind turbine performance and reduction in operating and maintenance costs. For example, after the capital costs of commissioning wind turbine generators, one large cost for owners is maintenance.
+
+[0004] A reduction in maintenance and operating costs can reduce payback period considerably and can provide the impetus for investment, in some implementations, and potentially provide for widespread acceptance of this clean energy source. Wind turbines often operate in severe, remote environments and can require frequent scheduled maintenance.
+
+[0005] Additionally, the cost of unscheduled maintenance, for example, due to undetected failures can be high in maintenance support and/or lost production time. In response to such potential costs, insurers, for example in the European Union, have begun requiring costly scheduled overhauls to address potential reliability concerns. Condition-based, rather than hours based maintenance, enables high reliability and low maintenance costs by eliminating unnecessary scheduled maintenance, in some implementations.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0006] FIG. 1 illustrates an example of wind turbine operation region data that can be utilized in one or more embodiments of the present disclosure
+
+[0007] FIG. 2 illustrates an example of variations of a ratio of High Speed Shaft torque to High Speed Shaft speed along with the power level data that can be utilized in one or more embodiments of the present disclosure
+
+[0008] FIG. 3 illustrates variations of the ratio of High Speed Shaft speed to Low Speed Shaft speed along with the power level data that can be utilized in one or more embodiments of the present disclosure.
+
+[0009] FIG. 4 illustrates an example of Q-stat and T 2 values obtained from Auto-Associative Neural Network using the training data set that can be utilized in one or more embodiments of the present disclosure.
+
+[0010] FIG. 5 illustrates an example of a result from another baseline case and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0011] FIG. 6 illustrates a result from data collected on a day when a gearbox failure occurred and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0012] FIG. 7 and FIG. 8 illustrate a result from data collected before the failure and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0013] FIG. 9 illustrates a result from the training of Self Organizing Feature Map and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0014] FIG. 10 illustrates alarm trigger conditions based on the fault data and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0015] FIG. 11 illustrates the result from the data closest to the failure day among the data available and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0016] FIG. 12 illustrates a comparison among alarms triggers of several different indicators and such data can be utilized in one or more embodiments of the present disclosure.
+
+[0017] FIG. 13 illustrates a computing system that can be utilized in one or more embodiments of the present disclosure.
+
+
+DETAILED DESCRIPTION
+
+[0018] The present disclosure includes methods, devices, and systems for turbine failure analysis. For example, embodiments of the present disclosure can provide accurate prediction of bearing and gearbox mechanical failures.
+
+[0019] In one example embodiment, a computing device implemented method for turbine failure analysis includes collecting a first set of data associated with wind turbine performance, via a computing device, analyzing the first set of data to determine whether the first set of data can indicate a fault condition, and reviewing a second set of data associated with wind turbine performance to determine if a fault condition exists.
+
+[0020] In various embodiments, the method can further include providing a notification to a user to take an action based upon the determination that a fault condition exists. Embodiments can also include determining a type of fault condition that exists from a number of possible fault conditions.
+
+[0021] In some embodiments, providing the notification can include information regarding a type of action to take based upon the determined type of fault condition. Collecting a first set of data associated with wind turbine performance, via a computing device, as discussed above can include collecting supervisor control and data acquisition (SCADA) type data from at least one of: a set of wind turbine sensors, a computing device associated with a wind turbine, and a file in memory.
+
+[0022] Analyzing the first set of data to determine whether the first set of data can indicate a fault condition includes analyzing one or more data items for a wind turbine operating under non-fault conditions. In some embodiments, analyzing the first set of data to determine whether the first set of data can indicate a fault condition includes analyzing one or more data items for a wind turbine operating under non-fault conditions and one or more data items for a wind turbine operating under fault conditions.
+
+[0023] Analyzing the first set of data to determine whether the first set of data can indicate a fault condition can be accomplished, for example, by analyzing the first set of data using a clustering algorithm methodology, such as a self organizing feature map (SOFM) methodology. In some embodiments, analyzing the first set of data to determine whether the first set of data can indicate a fault condition includes analyzing the first set of data using a principal component analysis methodology.
+
+[0024] One benefit of embodiments of the present disclosure can be that turbine operation and maintenance costs can be reduced through continuous monitoring of turbine health, resulting in improved reliability. More specifically, component failures (e.g., those that cause the highest failures) in wind turbines can be detected early such that they can be addressed, for example, before more costly damage occurs.
+
+[0025] Although the present embodiments are not limited to detecting gearbox and/or generator component issues, currently, operational failures associated with the gearbox and/or generator components appear to be significant and appear to account for the largest downtime and/or expense for repair, so some discussion below is provided with respect to such issues.
+
+[0026] For example, in one method embodiment a gearbox failure is predicted using supervisory control and data acquisition (SCADA) data. Embodiments of the present disclosure include interpreting the SCADA data to detect the gearbox failure and processes to utilize the SCADA data. Generally, wind turbine SCADA data is used for operational performance monitoring and control applications.
+
+[0027] The approaches discussed herein include, for example, where SCADA data is segmented according to the wind turbine operation region. In such embodiments, the operation region can, for example, be defined by a control law as the control scheme is different at each region.
+
+[0028] In such embodiments, features used to detect a failure are obtained from the same operational region. In various embodiments, if the features at the different operational region are observed, a same or similar pattern of features may be exhibited because of the region changes rather than the fault.
+
+[0029] In this manner, the patterns indicating a failure in region A could be also producible in region B even though there is no fault. This may be true for various types of failure, not just a gearbox failure. The features can, for example, be viewed separately at each region and can be differentiated when the information is extracted from the data.
+
+[0030] Another approach discussed herein provides that for a gearbox failure, the measurements which are relevant to gearbox operation from the whole set of data can be initially identified (e.g., power, High Speed Shaft (HSS) torque, speed, Low Speed Shaft (LSS) torque, speed, oil temperature, and/or oil pressure). In various embodiments, each individual measurement can be reviewed separately, and they can be compared to the baseline and fault conditions to determine differences.
+
+[0031] In some embodiments, some combination of individual measurements can be reviewed. For example, a ratio of individual measurement (e.g., ratio of HSS torque and HSS speed, ratio of HSS speed and LSS speed, and/or normalized oil temperature with respect to ambient temperature) can be reviewed.
+
+[0032] The values of these measurements (e.g., obtained via sensor data from the wind turbine or associated instrumentation) can be reviewed with respect to each other, rather than the values reviewed individually. For example, HSS torque vs. power, ratio of HSS torque or HSS speed vs. power, and/or etc., can be reviewed against each other.
+
+[0033] From this process, the most indicative patterns for the gearbox fault can be identified. For example, patterns can be observed from the ratio of HSS torque or HSS speed vs. Power Electronics Power (PE power), the ratio of HSS speed or LSS speed vs. power, the normalized oil temperature vs. Power, and/or the oil pressure vs. power.
+
+[0034] Anomaly detection for individual wind turbines may be developed with a data set collected. Analysis may be done, but is not limited to, using principal component analysis (PCA), and non-linear methods. For example, SOFM (Self Organizing Feature Maps) is a non-linear method, by which unsupervised learning can be used in a set of data with unknown features, for categorizing them into groups with similar features. A set of algorithms that look for anomalies in a sensor within a sensor group may be used in detecting anomalies with the SCADA data.
+
+[0035] The automation of the fault detection and/or prediction can, for example, be done using the PCA and/or SOFM. The PCA can, for instance, be used to detect the anomalies and the SOFM can, for example, be used to isolate a fault. Alarms generated from a fault detection and isolation system can, for example, be composed of multiple (e.g., three indicators) indicators, for example, based on Qstat, T2stat from PCA, and/or a clustering number from SOFM. In the prior art, process parameters are not routinely used for fault detection and/or prediction and only used in a primitive form for safeguarding against large deviations in individual signals.
+
+[0036] Provided below is one example configuration of an embodiment of the present disclosure. This example should not be viewed as limiting the cope of the embodiments of the present disclosure.
+
+
+DESCRIPTION ON CART DATA
+
+[0037] The Controls Advanced Research Turbine 2 (CART2) is a modified Westinghouse WWG-0600 machine rated at 600 kW. It is located at the National Wind Technology Center (NWTC) in Boulder, Colo. and was installed to test new control schemes for power and load regulation. In its original configuration, the WING-0600 uses a synchronous generator, fluid coupling, and hydraulic collective pitch actuation.
+
+[0038] However, the CART2 is fitted with an induction generator, rigid coupling, and individual electromechanical pitch actuators. The rotor runs upwind of the tower and includes two blades and a teetering hub.
+
+[0039] As a research turbine, it is outfitted with many more sensors than would normally be installed on a wind farm turbine, including pressure transducers, torque transducers, strain gauges, thermometers, position encoders, accelerometers, anemometers, wind vanes, and power, current, and voltage meters. The output of each of these sensors is recorded at the control rate of 100 Hz. Total of 88 measurements are stored in 10 minute blocks including; Pitch Angles, Shaft Torque, Oil Temperature and Pressure, Yaw Positions, Wind Speeds and Directions, Ambient Temperature, Vibrations, Tower Loads, Generator Power/Current/Voltage, and other Control Signals. An example of the parameters includes:
+
+[0000] ‘Teeter brake pressure’
+
+
+‘PITCH SYSTEM DIGITAL OUTPUTS’
+
+
+‘BLADE 1 ANALOG OUTPUT 1’
+
+
+‘TEETER ANGLE’
+
+
+‘BLADE 1 ANALOG OUTPUT 2’
+
+
+‘BLADE 1 PITCH’
+
+
+‘BLADE 2 ANALOG OUTPUT 1’
+
+
+‘BLADE 2 PITCH’
+
+
+‘BLADE 2 ANALOG OUTPUT 2’
+
+
+‘LSS TORQUE’
+
+
+‘BLADE 1 EDGE BENDING’
+
+
+‘BLADE 1 FLAP BENDING’
+
+
+‘BLADE 2 EDGE BENDING’
+
+
+‘BLADE 2 FLAP BENDING’
+
+
+‘GEAR BOX OIL TEMPERATURE’
+
+
+‘HSS POSITION’
+
+
+‘YAW POSITION’
+
+
+‘HSS TORQUE’
+
+
+‘LSS POSITION’
+
+
+‘YAW BRAKE PRESSURE’
+
+
+‘NACELLE DIGITAL OUTPUTS’
+
+
+‘X ACCELEROMETER PORT’
+
+
+‘Y ACCELEROMETER PORT’
+
+
+‘Z ACCELEROMETER PORT’
+
+
+‘X ACCELEROMETER STARBOARD’
+
+
+‘Y ACCELEROMETER STARBOARD’
+
+
+‘Z ACCELEROMETER STARBOARD’
+
+
+‘NACELLE WINDSPEED’
+
+
+‘NACELLE WIND DIRECTION’
+
+[0040] ‘Gearbox oil pressure’ ‘Nacelle ambient temperature’
+
+
+‘IMU—ROLL’
+
+
+‘IMU—PITCH’
+
+
+‘IMU—YAW’
+
+
+‘IMU—X’
+
+
+‘IMU—Y’
+
+
+‘IMU—Z’
+
+
+‘GENERATOR POWER’
+
+
+‘PE DIGITAL OUTPUTS’
+
+
+‘GENERATOR CURRENT’
+
+
+‘GENERATOR FREQUENCY’
+
+
+‘GENERATOR VOLTAGE’
+
+
+‘PE POWER’
+
+[0041] ‘PE kVA’
+
+
+‘PE POWER FACTOR’
+
+
+‘TOWER BENDING E/W’
+
+
+‘TOWER BENDING N/S’
+
+
+‘TOWER BENDING E/W POISSON’
+
+
+‘TOWER BENDING N/S POISSON’
+
+
+‘WINDSPEED 58.2 M’
+
+
+‘WIND DIRECTION 58.2 M’
+
+
+‘TEMPERATURE 58.2 M’
+
+
+‘WINDSPEED 36.6 M’
+
+
+‘WIND DIRECTION 36.6 M’
+
+
+‘WINDSPEED 15.0 M’
+
+
+‘WIND DIRECTION 15.0 M’
+
+
+‘WINDSPEED 3.0 M’
+
+
+‘TEMPERATURE 3.0 M’
+
+
+‘SONIC U 36.6 M’
+
+
+‘SONIC V 36.6 M’
+
+
+‘SONIC W 36.6 M’
+
+
+‘BAROMETRIC PRESSURE’
+
+
+‘GPS YEAR’
+
+
+‘GPS MONTH’
+
+
+‘GPS DAY’
+
+
+‘GPS HOUR’
+
+
+‘GPS MINUTE’
+
+
+‘GPS SECOND’
+
+
+‘GPS TENTHS OF MILLISECONDS’
+
+
+‘HSS RPM’
+
+
+‘LSS RPM’
+
+
+‘AIR DENSITY’
+
+
+‘HSS POWER’
+
+
+‘LSS POWER’
+
+[0042] ‘LSS RPM rate of change’ ‘HSS RPM rate of change’
+
+
+‘SET PITCH 1’
+
+
+‘SET PITCH 2’
+
+
+‘BLADE 1 PITCH RATE’
+
+
+‘BLADE 2 PITCH RATE’
+
+
+‘TORQUE DEMAND’
+
+
+‘TORQUE COMMAND’
+
+[0043] ‘Digital outputs 1’ ‘Digital outputs 2’ ‘Normal stop bits 1’ ‘Emergency stop bits 1’ ‘Warning bits 1’ ‘Warning bits 2’
+
+
+DESCRIPTION ON SOFM BASED METHOD
+
+
+NEURAL NETWORKS CLUSTERING TECHNIQUE
+
+[0044] Clustering algorithms are methods to divide a set of n observations into g groups so that members of the same group are more alike than members of different groups. If this is successful, the groups are called clusters.
+
+[0045] Depending on the availability of class labels, there are two types of methods in learning the patterns in observations. When class labels of observations are available, supervised learning is used, otherwise unsupervised learning is appropriate. In unsupervised learning, there are no target outputs available. So the free parameters, such as weights and biases in neural networks, can be modified in response to network inputs only. In some embodiments, the input patterns are categorized into a number of classes.
+
+
+SELF ORGANIZING FEATURE MAP (SOFM)
+
+[0046] A self organizing feature map (SOFM) is a specific type of clustering algorithm, forming neurons located on a regular, usually 1 or 2 dimensional grid. SOFM can detect regularities and correlations in their input and adapt their future responses to that input accordingly by learning to classify input vectors according to how they are grouped in the input space.
+
+[0047] In other words, SOFM learns to recognize groups of similar input vectors in such a way that neurons physically near each other in the neuron layer respond to similar input vectors. In a classical k-means method, an observation can be mapped to the cluster whose representative is nearest to the observation.
+
+[0048] This is what happens in SOFM, but additionally the training algorithm in SOFM attempts to map some structure to the representatives. In SOFM, a large number of clusters can be chosen, and arranged on a regular grid. The idea is that the representatives are spatially correlated, so that representatives at nearby points on the grid are more similar than those which are widely separated.
+
+[0049] In SOFM, the cluster representatives, which are the neurons in the layer of a SOFM, are initially assigned at random in some suitable distribution according to a topology function which dictates the structure of the map. Whenever an observation x is presented, the closest representative m j is found, which is identified as the winner. Then for all representatives i which are neighbors of j on the grid;
+
+[0000] m i ( t+ 1)= m i ( t )+ αh ij [x ( t )− m i ( t )], for oil neighbors i,
+
+[0000] where t denotes time, α is learning rate, and h ij is the neighborhood kernel around the winner neuron j. The learning rate α is allowed to change with time.
+
+[0050] The neighborhood function determines how strongly the neurons are connected to each other. An example of a neighborhood function is a constant over the whole neighborhood of the winner neuron. Another function of time-varying type is the Gaussian neighborhood function
+
+[0000] exp ( -  r j - r i  2 2  σ 2  ( t ) )
+
+[0000] where r j and r i are the locations of winner neuron j and its neighborhood neurons i on the map grid, respectively, and σ(t) is the neighborhood radius at time t.
+
+[0051] The neighborhood function and the number of neurons determine the granularity of the resulting mapping. The larger the area where neighborhood function has high values, the more rigid is the map.
+
+[0052] The larger the map, the more flexible it can become. This interplay determines the accuracy and generalization capability of SOFM.
+
+
+DESCRIPTION ON APPLICATION
+
+[0053] In this work, the CART2 data is segmented according to the wind turbine operation region. The operation region is defined by a control law as the control scheme is different at each region.
+
+[0054] FIG. 1 illustrates an example of wind turbine operation region data that can be utilized in one or more embodiments of the present disclosure. As shown in FIG. 1 , region 1 , the section to the left of 5 m/s wind speed, includes the times when the turbine is not operating and when it is starting up. Region 2 , shown by the section between the wind speeds of 5 to 14 m/s, is an operational mode in which it is desirable to capture as much power as possible from the wind.
+
+[0055] Region 3 operation occurs above rated wind speed (i.e., the wind speed above which maximum peak power is produced). The turbine must limit the fraction of the wind power captured so as not to exceed electrical and mechanical design loads.
+
+[0056] In embodiments of the present disclosure, the features used to detect the failure can be obtained from the same operational region. It is desired to decouple the real fault signatures from any signatures which are not caused by the fault but are similar to the ones when the fault exits.
+
+[0057] The differences in the operating condition, the changes on the operating condition, and the differences in the ambient condition are the typical examples resulting in signatures similar to the ones caused by a real fault. Thus in this work, the CART2 data is segmented along with the operation regions, and the focus to observe the fault signatures is concentrated in region 2 .
+
+[0058] Generally, the region of interest will be selected depending on the type of failure mode. For example, if a target failure mode is expected to exhibit the most distinguishable fault signatures during the turbine startup period, then the observation will need to be focused on the region 1 .
+
+[0059] Or, if a target failure mode is expected to exhibit the signatures at the earliest time during the maximum power operation, the region of interest will be region 3 for the purpose of incipient fault detection. In this work, a target failure mode can be the gearbox failure which needs to be observed from the wider range of speed variations, thus our region of interest is the region 2 as it represents the wider range of operations.
+
+[0060] Another part of data preprocessing can include the modification of the sampling rate. In one such example embodiment, the original CART2 data was collected, for example, at the sampling rate of 100 Hz (100 samples per second), as the main purpose of CART2 utilization is the test of control schemes.
+
+[0061] Without considering the cost required for the data acquisition, it is preferred to have such high frequency speed data not only from the perspective of the control but also from the standpoint of the fault detection and/or diagnosis.
+
+[0062] This is, for example, because the high frequency data contains the richer information or information that will not be available from the lower frequency data (i.e., more data points). The high frequency data will, in some implementations allow the system to address the faults that are not detectable due to the data quality limitations. In some embodiments, original data set (e.g., the high frequency data) is down-sampled to 1 Hz (1 samples per second). The benefits can, for example, be; 1) that the fault signatures are still observed well from the lower sampled data, and 2) as mentioned earlier, that SCADA data for the Condition Based Maintenance (CBM) purposes can be utilized, in some embodiments, and the sampling frequency of SCADA data is much slower, typically 1 sample per minute.
+
+[0063] In order to build a base line of data for forecasting the condition of a wind turbine data can be obtained from test turbines. For example, if it was reported that there was a gearbox related failure from CART2 data, the data measured at the time of the failure can be obtained and extensive data sets can be collected before and after the time of the failure.
+
+[0064] The measurements which are relevant to gearbox operation can be extracted from the whole set of data. For example, this information can include the power, the torque at both high speed shaft (HSS) and/or low speed shaft (LSS), the speed at high speed shaft (HSS) and/or low speed shaft (LSS), the oil temperature, and/or the oil pressure.
+
+[0065] In some embodiments, each individual measurement can be analyzed separately to see how they are different compared to a baseline condition and/or fault condition. Also the combination of individual measurements, for example, the ratio of individual measurement can be analyzed to observe any indications of the fault, in some embodiments.
+
+[0066] The changes against each other, rather than the changes of one item, for example, changes in HSS torque vs. power or the ratio of HSS torque to HSS speed vs. power, can be analyzed as well. From this process, the most indicative patterns for the gearbox fault can be identified, and they can be observed from the ratio of HSS torque or HSS speed vs. PE power, the ratio of HSS speed or LSS speed vs. power, the normalized oil temperature vs. power, as shown in FIG. 2 and FIG. 3 . In both figures, the circles represent the faulty data and the x's represent the normal, baseline data. In this manner, the data indicative of a fault can be identified. In some embodiments, this process can be used to improve baseline and/or fault detection data.
+
+[0067] FIG. 2 illustrates an example of variations of a ratio of HSS torque to HSS speed along with the power level data that can be utilized in one or more embodiments of the present disclosure. This figure shows a distinction between the fault and the baseline data, especially at a relatively lower power level (<400 kW) for the particular device on which the data was collected.
+
+[0068] Such data collection and analysis can help identify the regions of a data set that may be most helpful in identifying faults. This can be beneficial, for example in focus data analysis efforts in these data regions and/or in selecting data to be extracted for data analysis or in selecting data to be discarded from a larger data set.
+
+[0069] FIG. 3 illustrates variations of the ratio of HSS speed to LSS speed along with the power level data that can be utilized in one or more embodiments of the present disclosure. In this type of embodiment, the distinction between the fault and the baseline can still be observed, though the indication may not be as strong as the data utilized in FIG. 2 shows (e.g., the variation of the speed ratio from fault data is much larger across every power level and overlaps the variation of the baseline data). Such data collection and analysis can again be helpful to identify the regions of a data set that may be most beneficial in identifying faults.
+
+[0070] In some embodiments, based on these observations, the fault detection and isolation can be done using the PCA and SOFM. For example, the PCA can be used to detect anomalies in the data set and the SOFM can be used to isolate a fault.
+
+[0071] In some embodiments, alarms can be generated based on one or more indicators. Examples of suitable indicators include, but are not limited to, indicators from PCA based on Q-stat and/or T 2 stat, and/or an indicator from SOFM based on one or more clusters of data.
+
+[0072] In some embodiments, a training stage can be utilized wherein the system is calibrated based upon some initial data analysis. In some such embodiments, during the training stage, one or more sets of training can be prepared.
+
+[0073] For example, one set of data can, for instance, be composed of Power, HSS torque, and HSS speed, and another set composed of Power, HSS torque, HSS speed, and LSS speed. The first set can, for example, be intended to capture the fault indication observed from FIG. 2 , and the second set can, for example, be intended to capture both of the fault indications observed from FIG. 2 and FIG. 3 .
+
+[0074] In some embodiments, the one or more data sets can be used to train Auto-Associative Neural Networks (AANN). This data can be prepared to ensure that it is representing wide possible operation range within the region 2 defined earlier.
+
+[0075] In one example, the training (e.g., testing data) set includes data collected from operation of the device in which the data was collected during a number of time periods (e.g., October, January, December, November, February, March, April, and June over a time period of two years). In some such embodiments, the training data set for AANN is composed of baseline data only. In this manner, the baseline of the device analysis system can be defined and/or refined.
+
+[0076] In some embodiments, training can be conducted using multiple data sets to determine which set may produce the best fault detection results. For example, having trained a system based on two different sets of data (e.g., one set composed of Power, HSS torque, and HSS speed, and the other set composed of Power, HSS torque, HSS speed, and LSS speed), it is found that the AANN trained with the first set produces better performances resulting in less false alarms and more successful detection than the second set. In such an embodiment, the training can then be focused on using one set of data, if desired.
+
+[0077] In some embodiments, this testing can provide for inferences to be made regarding the testing and reasoning for one data sets success versus another data set. For example, the success of the first data set over the second above could be due to the wider spread of the speed ratio from the fault data shown in FIG. 3 and may make the fault and the normal data less separable.
+
+[0078] In some embodiments, the SOFM can also be trained. For example, when trained with the first and second data sets above, the better performance with the system trained with the first data set can also be observed with the training of SOFM.
+
+[0079] The data sets used for the training of SOFM can be the same or similar to those used for AANN training. For example, in some embodiments, a difference between the training set of SOFM and the training set of AANN can be that the SOFM training set includes the fault data. Thus, the SOFM training data set is the augmentation of the AANN training set with the addition of the fault data.
+
+
+RESULTS
+
+[0080] FIG. 4 illustrates an example of Q-stat and T 2 values obtained from AANN using the training data set that can be utilized in one or more embodiments of the present disclosure. The horizontal lines represent the threshold limits indicating anomalies when a sample arises above the limit. The training data represents the baseline.
+
+[0081] FIG. 5 illustrates an example of a result from another baseline case and such data can be utilized in one or more embodiments of the present disclosure. This data may not be seen through a training stage. This baseline data set covers all seasons and the result from this data set can be used to measure a false alarm rate. There are no samples arising above the thresholds, thus no false alarms would be generated based upon this data.
+
+[0082] FIG. 6 illustrates a result from data collected on a day when a gearbox failure occurred and such data can be utilized in one or more embodiments of the present disclosure. In this example data set, large values of both Q-stat and T 2 are observed. The samples of which Q-stat or T 2 values exceed a threshold indicate they are not representative of data that should be used to develop the AANN, which corresponds to the normal condition. This data can also be used in forming thresholds for detecting a fault condition and/or setting alarm thresholds, among other uses.
+
+[0083] FIG. 7 and FIG. 8 illustrate a result from data collected before the failure and such data can be utilized in one or more embodiments of the present disclosure. FIG. 7 is the data obtained 40 days before the failure and FIG. 8 is the data obtained 17 days before the failure.
+
+[0084] In this example, the data does not indicate the fault yet. The analysis on the consistency of the alarms as the time approaches closer to the failure time, or regarding how early the fault is detected can be achieved by analyzing the data collected in a time period around the day when the failure occurred. This time period for a particular type of event can be identified and/or refined based upon data collected from the occurrence or such events either on the device subject to this analysis or other devices that may provide similar results.
+
+[0085] In an example, in some instances, information can be provided from resources outside the system. For instance, if the log book were reviewed, information regarding the failure, may be identified which can be used to further precision the analysis of the system.
+
+[0086] For example, a log book may indicate that there was clunking noise heard while running the controller 14 days before the failure. This can be analyzed as to whether it is indicative of the start of the failure.
+
+[0087] FIG. 9 illustrates a result from the training of SOFM and such data can be utilized in one or more embodiments of the present disclosure. As mentioned above, the training set of SOFM can include not only the baseline data but also the fault data.
+
+[0088] The first part of the data, up to the samples at around 3500, is the baseline data and they are marked with x's. The second part of the data, corresponding to the samples after 3500, is the fault data and they are marked with o's.
+
+[0089] The y-axis represents the cluster number for the data. In such an embodiment, a clustering system having a number of clusters (e.g., 28 clusters) can be obtained after the training, and y-axis shows the cluster numbers from 1 to 28. As shown in the figure, there are no baseline samples which correspond to clusters number 17, 18, and 21, as only the samples among the fault data correspond to these clusters.
+
+[0090] This indicates that the clusters number 17, 18, and 21 are formed based on the fault data only, thus they represent the fault condition. Whereas the other clusters correspond with the baseline data, thus they represent the normal condition. Based on this information, the mapping of the cluster numbers into the conditions can be accomplished and the result is shown in FIG. 10 .
+
+[0091] FIG. 10 illustrates alarm trigger conditions based on the fault data and such data can be utilized in one or more embodiments of the present disclosure. The samples shown in FIG. 10 are the same as the second portion of the data marked using o's in FIG. 9 .
+
+[0092] Regarding the fault isolation, the SOFM can, for example, be used for the isolation purpose because the different clusters are formed representing different faults. In the example shown, though the SOFM is able to isolate the faults, it is trained with only one failure mode as that is the only failure history that is available. However, as more different failure modes are identified, and they are observable from the same set of parameters, a SOFM can demonstrate the isolation capability of those faults as well, in some embodiments.
+
+[0093] FIG. 11 illustrates the result from the data closest to the failure day among the data available and such data can be utilized in one or more embodiments of the present disclosure. As noted earlier, no fault is indicated yet.
+
+[0094] FIG. 12 illustrates a comparison among alarms triggers of several different indicators and such data can be utilized in one or more embodiments of the present disclosure. In the embodiment illustrated, three indicators are provided, (e.g., two indicators from AANN based on Q-stat and T 2 and one indicator from SOFM based on a number of clusters). In this example, it can be seen that the alarms are consistent among them (i.e. when T 2 triggers the other two also trigger). Compared to T 2 , earlier detection is possible from Q-stat and SOFM, in such embodiments.
+
+[0095] FIG. 13 illustrates a computing system that can be utilized in one or more embodiments of the present disclosure. Computing device 1320 can be, for example, a desktop computing device, a laptop computing device, or a portable handheld computing device, such as, for instance, a portable handheld mobile phone, media player, or scanner. However, embodiments of the present disclosure are not limited to a particular type of computing device. In some embodiments, computing device 1320 can be a part of a wind turbine control and/or monitoring system.
+
+[0096] As shown in FIG. 13 , computing device 1320 includes a user interface 1322 . User interface 1322 can be a graphic user interface (GUI) that can provide (e.g., display and/or present) and/or receive information (e.g., data and/or images) to and/or from a user (e.g., operator) of computing device 1320 .
+
+[0097] For example, user interface 1322 can include a screen that can provide information to a user of computing device 1320 and/or receive information entered into a display on the screen by the user. However, embodiments of the present disclosure are not limited to a particular type of user interface.
+
+[0098] In some embodiments, the data, which is, for example, input to the PCA and SOFM, can be provided to the computing device 1320 , for example, through a cable in an automated way. Data can be provided directly via a connection between the computing device 1320 to the wind turbine or indirectly from a database in which the wind turbine data is located.
+
+[0099] This could be accomplished, for instance in an on-line and/or off-line manner.
+
+[0100] For example, for an on-line operation, computing device 1320 can have a trigger condition for the data acquisition, and when the operation meets the trigger condition, then the PCA and/or SOFM can be performed and the results would be displayed. For instance, for and off-line operation, the data can be downloaded periodically and then processed accordingly (PCA and/or SOFM can be performed and the results displayed with the data collected during the operation of interest, like region 2 , for example).
+
+[0101] As shown in FIG. 13 , computing device 1320 includes a processor 1324 and a memory 1326 coupled to the processor 1324 . Memory 1326 can be volatile or nonvolatile memory. Memory 1326 can also be removable (e.g., portable) memory, or non-removable (e.g., internal) memory. For example, memory 1326 can be random access memory (RAM) (e.g., dynamic random access memory (DRAM) and/or phase change random access memory (PCRAM)), read-only memory (ROM) (e.g., electrically erasable programmable read-only memory (EEPROM) and/or compact-disk read-only memory (CD-ROM)), flash memory, a laser disk, a digital versatile disk (DVD) or other optical disk storage, and/or a magnetic medium such as magnetic cassettes, tapes, or disks, among other types of memory.
+
+[0102] Further, although memory 1326 is illustrated as being located in computing device 1320 , embodiments of the present disclosure are not so limited. For example, memory 1326 can also be located internal to another computing resource (e.g., enabling computer readable instructions to be downloaded over the Internet or another wired or wireless connection).
+
+[0103] Memory 1326 can also store executable instructions, such as, for example, computer readable instructions (e.g., software), for acquiring wind turbine data from a wind turbine or from a database or other memory store of wind turbine data in accordance with one or more embodiments of the present disclosure. Processor 1324 can execute the executable instructions stored in memory 1326 to acquire wind turbine data in accordance with one or more embodiments of the present disclosure.
+
+[0104] In some embodiments, a computer-readable non-transitory medium can be used for storing instructions for turbine fault analysis. These instructions can be executable by a processor of a computing device to cause the computing device to accomplish various tasks.
+
+[0105] For example, in some embodiments, the instructions can be executed to collect a first set of data associated with wind turbine performance, via a computing device. The first set of data can be analyzed to determine whether the first set of data can indicate a fault condition based upon a data value that satisfies a threshold value. A second set of data associated with wind turbine performance can be reviewed to determine if a fault condition exists based on a comparison of the second set of data and the threshold value.
+
+[0106] In various embodiments, the instructions can include instructions executable by the computer to analyze the first set of data to determine a baseline condition with respect to one or more performance characteristics. In some embodiments, the instructions include instructions executable by the computer to determine when a fault condition exists with respect to one or more performance characteristics.
+
+[0107] The one or more performance characteristics can, for example, include at least one of power, torque at a high speed shaft, torque at a low speed shaft, speed at the high speed shaft, speed at the low speed shaft, oil temperature, and/or oil pressure may be used, among other wind turbine performance characteristics that may be utilized.
+
+[0108] In some embodiments, such parameters can be beneficial in identifying different fault types or may be particularly advantageous in predicting a fault of a certain type. For example, when multivariate analysis is performed (e.g., the observation from some ratio vs. power), the results can be indicative of gearbox failure and can be particularly useful in predicting gearbox failure detection and isolation.
+
+[0109] In some embodiments, the instructions include instructions executable by the computer to analyze the first set of data to determine whether the first set of data can indicate a fault condition based upon data that satisfies a threshold value with respect to one or more performance characteristics. As with the above embodiments, the one or more performance characteristics include at least one of power, torque at a high speed shaft, torque at a low speed shaft, speed at the high speed shaft, speed at the low speed shaft, oil temperature, and/or oil pressure may be used, among other wind turbine performance characteristics that may be utilized.
+
+[0110] Some embodiments provide a computing device for turbine fault analysis. In various embodiments the computing device can, for example, include: a processor and memory, wherein the memory stores instructions, executable by the processor to cause the computing device to perform a number of functions.
+
+[0111] For example, some computing device embodiments can collect a first set of data associated with wind turbine performance. The first set of data can be analyzed using at least one of a self organizing feature map methodology and a principle component analysis methodology to determine whether the first set of data can indicate a fault condition. A second set of data associated with wind turbine performance can be reviewed to determine if the fault condition exists.
+
+[0112] In some embodiments, the analysis of the data using a self organizing feature map methodology, for example, utilized to detect an anomaly in the first set of data. The analysis of the first set of data using the principle component analysis methodology can be utilized, for example, to locate a fault based on the detection of the anomaly. The computing device can include instructions to train the computing device to analyze the data using at least one of a self organizing feature map methodology and a principle component analysis methodology to determine whether the data can indicate a fault condition, via an auto-associative neural network.
+
+[0113] Although specific embodiments have been illustrated and described herein, those of ordinary skill in the art will appreciate that any arrangement calculated to achieve the same techniques can be substituted for the specific embodiments shown. This disclosure is intended to cover any and all adaptations or variations of various embodiments of the disclosure.
+
+[0114] It is to be understood that the above description has been made in an illustrative fashion, and not a restrictive one. Combination of the above embodiments, and other embodiments not specifically described herein will be apparent to those of skill in the art upon reviewing the above description.
+
+[0115] The scope of the various embodiments of the disclosure includes any other applications in which the above structures and methods are used. Therefore, the scope of various embodiments of the disclosure should be determined with reference to the appended claims, along with the full range of equivalents to which such claims are entitled.
+
+[0116] In the foregoing Detailed Description, various features are grouped together in example embodiments illustrated in the figures for the purpose of streamlining the disclosure. This method of disclosure is not to be interpreted as reflecting an intention that the embodiments of the disclosure require more features than are expressly recited in each claim.
+
+[0117] Rather, as the following claims reflect, inventive subject matter lies in less than all features of a single disclosed embodiment. Thus, the following claims are hereby incorporated into the Detailed Description, with each claim standing on its own as a separate embodiment.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A computing device implemented method for turbine failure analysis, comprising:
+    collecting a first set of data associated with wind turbine performance, via a computing device;
+    analyzing the first set of data to determine whether the first set of data can indicate a fault condition;
+    and reviewing a second set of data associated with wind turbine performance to determine if a fault condition exists.
+
+2. The method of claim 1 , wherein the method further includes providing a notification to a user to take an action based upon the determination that the fault condition exists.
+
+3. The method of claim 2 , wherein the method further includes determining a type of fault condition that exists from a number of possible fault conditions.
+
+4. The method of claim 3 , wherein providing the notification includes information regarding a type of action to take based upon the determined type of fault condition.
+
+5. The method of claim 1 , wherein collecting a first set of data associated with wind turbine performance, via a computing device, includes collecting supervisor control and data acquisition type data from at least one of:
+    a set of wind turbine sensors, a computing device associated with a wind turbine, and a file in memory.
+
+6. The method of claim 1 , wherein analyzing the first set of data to determine whether the first set of data can indicate the fault condition includes analyzing one or more data items for a wind turbine operating under non-fault conditions.
+
+7. The method of claim 1 , wherein analyzing the first set of data to determine whether the first set of data can indicate the fault condition includes analyzing one or more data items for a wind turbine operating under non-fault conditions and one or more data items for a wind turbine operating under fault conditions.
+
+8. The method of claim 1 , wherein analyzing the first set of data to determine whether the first set of data can indicate the fault condition includes analyzing the first set of data using a clustering algorithm methodology.
+
+9. The method of claim 8 , wherein analyzing the first set of data using the clustering algorithm methodology includes analyzing the first set of data using a self organizing feature map methodology.
+
+10. The method of claim 1 , wherein analyzing the first set of data to determine whether the first set of data can indicate the fault condition includes analyzing the first set of data using a principal component analysis methodology.
+
+11. A computer-readable non-transitory medium storing instructions for turbine fault analysis, executable by a processor of a computing device to cause the computing device to:
+    collect a first set of data associated with wind turbine performance, via a computing device;
+    analyze the first set of data to determine whether the first set of data can indicate a fault condition based upon a data value that satisfies a threshold value;
+    and review a second set of data associated with wind turbine performance to determine if a fault condition exists based on a comparison of the second set of data and the threshold value.
+
+12. The computer-readable non-transitory medium of claim 11 , wherein the instructions include instructions executable by the processor to analyze the first set of data to determine a baseline condition with respect to one or more performance characteristics.
+
+13. The computer-readable non-transitory medium of claim 11 , wherein the instructions include instructions executable by the computer to determine when the fault condition exists with respect to one or more performance characteristics.
+
+14. The computer-readable non-transitory medium of claim 13 , wherein the one or more performance characteristics include at least one of power, torque at a high speed shaft, torque at a low speed shaft, speed at the high speed shaft, speed at the low speed shaft, oil temperature, and oil pressure.
+
+15. The computer-readable non-transitory medium of claim 11 , wherein the instructions include instructions executable by the processor to analyze the first set of data to determine whether the first set of data can indicate the fault condition based upon data that satisfies a threshold value with respect to one or more performance characteristics.
+
+16. The computer-readable non-transitory medium of claim 15 , wherein the one or more performance characteristics include at least one of power, torque at a high speed shaft, torque at a low speed shaft, speed at the high speed shaft, speed at the low speed shaft, oil temperature, and oil pressure.
+
+17. A computing device for turbine fault analysis, comprising:
+    a processor;
+    and memory, wherein the memory stores instructions, executable by the processor to cause the computing device to: collect a first set of data associated with wind turbine performance;
+    analyze the first set of data using at least one of a self organizing feature map methodology and a principle component analysis methodology to determine whether the first set of data can indicate a fault condition;
+    and review a second set of data associated with wind turbine performance to determine if the fault condition exists.
+
+18. The device of claim 17 , wherein the analysis of the first set of data using a self organizing feature map methodology is utilized to detect an anomaly in the first set of data.
+
+19. The device of claim 18 , wherein the analysis of the first set of data using the principle component analysis methodology is utilized to locate a fault based on the detection of the anomaly.
+
+20. The device of claim 17 , wherein the computing device includes instructions to train the computing device to analyze the data using a principle component analysis methodology to determine whether the data can indicate the fault condition, via an auto-associative neural network.

@@ -1,0 +1,286 @@
+Publication Number: US-2013073223-A1
+Title: Turbine-To-Turbine Prognostics Technique For Wind Farms
+Publication Date: 2013-03-21
+Filing Date: 2012-11-12
+Priority Date: 2010-05-13
+Application Number: US:13/674,200
+Inventors: Edzel R. Lapira; Hassan Al-Atat; Jay Lee
+Assignee: University of Cincinnati
+
+======================================================================
+ABSTRACT
+======================================================================
+Methods and systems for predicting an end of life of a wind turbine component including receiving environmental conditions indicative of natural surroundings of wind turbines within a wind turbine farm, receiving component performance metrics indicative of an operation of wind turbines within a wind turbine farm, and distributing the wind turbines into peer-clusters such that the wind turbines within each of the peer-clusters have similar environmental conditions. The methods and systems further include identifying a low performing wind turbine and a remaining portion of wind turbines within one of the peer-clusters based upon a predicted performance model, processing the component performance metrics of the low performing wind turbine, identifying a critical component of the low performing wind turbine and predicting the end of life of the critical component of the low performing wind turbine.
+
+======================================================================
+DESCRIPTION
+======================================================================
+CROSS REFERENCE TO RELATED APPLICATIONS
+
+[0001] The present application is a continuation of International Application No. PCT/US2011/036402 filed May 13, 2011, which claims the benefit of U.S. Provisional Application Ser. No. 61/334,302, titled “Turbine-to-Turbine Prognostic Technique for Wind Farms” filed May 13, 2010.
+
+
+TECHNICAL FIELD
+
+[0002] The present disclosure is generally directed to systems for managing maintenance of wind turbine farms.
+
+
+BACKGROUND
+
+[0003] Wind turbines are used nearly continuously to generate energy by harnessing the wind. Often times, wind turbines are placed in remote locations and typically operate without intervention from local personnel. Additionally, because wind turbines are often subjected to varied and dynamic environmental conditions (e.g., varied wind speeds, temperature, moisture, etc.), the components of the wind turbines are subject to a high amount of wear, which may not be easily monitored.
+
+[0004] To ensure the reliability of wind turbines in a wind turbine farm and, therefore, to maintain a high availability rate of the turbines and low operational and maintenance costs, predictive maintenance techniques that monitor and evaluate the performance of wind turbines may be used to forecast the health of the wind turbines themselves. However, variable such as geographic position and hardware modifications may prevent the direct comparison of wind turbines at a wind turbine farm. Accordingly, alternative systems for managing maintenance of wind turbine farms may be desired.
+
+
+SUMMARY
+
+[0005] In one embodiment, a method for predicting an end of life of a wind turbine component wherein a processor transforms electronic data into a prognostic evaluation including receiving environmental conditions indicative of natural surroundings of wind turbines within a wind turbine farm and receiving component performance metrics indicative of an operation of wind turbines within a wind turbine farm. The method further includes distributing the wind turbines into peer-clusters such that the wind turbines within each of the peer-clusters have similar environmental conditions, and identifying a low performing wind turbine and a remaining portion of wind turbines within one of the peer-clusters based upon a predicted performance model. The method further includes processing the component performance metrics of the low performing wind turbine and the remaining portion of wind turbines to extract fault condition indicators that correlate the component performance metrics to failure modes, identifying a critical component of the low performing wind turbine by contrasting the fault condition indicators of the low performing wind turbine with the remaining portion, and predicting the end of life of the critical component of the low performing wind turbine based upon the component performance metrics of the remaining portion of wind turbines.
+
+[0006] In another embodiment, a system for predicting an end of life of a wind turbine component including a processor for executing machine readable instructions electronically coupled to an electronic memory for storing the machine readable instructions, a wind turbine farm comprising wind turbines for generating energy from wind, environmental sensors located proximate to each of the wind turbines for detecting environmental conditions surrounding the wind turbines, and performance sensors located proximate to each of the wind turbines for detecting performance metrics correlated with the wind turbines. The processor is supplied with data from the environmental sensors and the performance sensors and executes the machine readable instructions to distribute the wind turbines into peer-clusters according to similarities in the environmental conditions and distinguish a low performing wind turbine from a remaining portion of the wind turbines within one of the peer-clusters based upon the performance metrics.
+
+[0007] In yet another embodiment, a wind turbine farm that predicts an end of life of a wind turbine component includes a plurality of wind turbines, each wind turbine comprising a generator coupled to a blade by a gearbox for generating energy from wind, environmental sensors located proximate to each of the wind turbines for detecting environmental conditions surrounding the wind turbines, and performance sensors located proximate to each of the wind turbines for detecting performance metrics correlated with the wind turbines. The wind turbine farm further includes gearbox sensors located proximate to each of the gearboxes for detecting gearbox performance metrics correlated with the wind turbines and a processor for executing machine readable instructions. The processor is supplied with data from the environmental sensors, the performance sensors, and the gearbox sensors and executes the machine readable instructions to distribute the wind turbines into peer-clusters according to similarities in the environmental conditions, distinguish a low performing wind turbine from a remaining portion of the wind turbines within one of the peer-clusters based upon the performance metrics, and predict an end of life of the gearbox from the low performing wind turbine according to differences in the gearbox performance metrics.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0008] The following detailed description of specific embodiments of the present disclosure can be best understood when read in conjunction with the drawings enclosed herewith.
+
+[0009] FIG. 1 depicts a schematic representation of a wind turbine farm according to one or more embodiments shown and described herein;
+
+[0010] FIG. 2 depicts a schematic representation of a wind turbine according to one or more embodiments shown and described herein;
+
+[0011] FIG. 3 depicts a schematic cross-sectional representation of a wind turbine according to one or more embodiments shown and described herein;
+
+[0012] FIG. 4 depicts a schematic representation of a wind turbine farm according to one or more embodiments shown and described herein;
+
+[0013] FIG. 5 depicts a schematic representation of a method for evaluating wind turbine performance according to one or more embodiments shown and described herein;
+
+[0014] FIG. 6 depicts a schematic representation of the method for evaluating wind turbine performance according to FIG. 5 ;
+
+[0015] FIG. 7 depicts a schematic representation of the method for evaluating wind turbine performance according to FIG. 5 ; and
+
+[0016] FIG. 8 depicts a schematic representation of the method for evaluating wind turbine performance according to FIG. 5 .
+
+[0017] The embodiments set forth in the drawings are illustrative in nature and not intended to be limiting of the disclosure defined by the claims. Moreover, individual features of the drawings and disclosure will be more fully apparent and understood in view of the detailed description.
+
+
+DETAILED DESCRIPTION
+
+[0018] The following text sets forth a broad description of numerous different embodiments of the present disclosure. The description is to be construed as exemplary only and does not describe every possible embodiment since describing every possible embodiment would be impractical, if not impossible, and it will be understood that any feature, characteristic, component, composition, ingredient, product, step or methodology described herein can be deleted, combined with or substituted for, in whole or part, any other feature, characteristic, component, composition, ingredient, product, step or methodology described herein. Numerous alternative embodiments could be implemented, using either current technology or technology developed after the filing date of this patent, which would still fall within the scope of the claims.
+
+[0019] Embodiments of the present disclosure are directed to methods and systems for predicting an end of life of a wind turbine component. The methods analyze data provided by sensors located at the wind turbines or which sense data indicative of wind turbines. Raw input data from the sensors may be introduced to a supervisory control and data acquisition (SCADA) of a wind turbine. The SCADA then may output the sensor data for external monitoring. The wind turbines may be arranged into peer-clusters based on the environmental conditions in which each of the wind turbines are operating. The low performing wind turbines within the peer-clusters are identified, and sensors monitoring the components of the wind turbines are analyzed to identify the critical components to which poor performance can be attributed. An estimation of expected life of the critical components may be made based on a physics-based model of an individual wind turbine. The methods of the present disclosure allow for the identification of critical components that are operating below optimal performance and a prediction of the end of life of those critical components, while not requiring development of a physics-based model to evaluate the entirety of the wind turbine farm.
+
+[0020] One embodiment of a system 100 for predicting the end of life of a wind turbine component is depicted in FIG. 1 . The system 100 may include an electronic control unit 108 that monitors and/or controls operation of at least one wind turbine 210 arranged in a wind turbine farm 200 . The electronic control unit 108 comprises a processor 110 for executing machine readable instructions and is electrically coupled to an electronic memory 120 for storing machine readable instructions. The electronic control unit 108 is in electrical communication with the processor 110 and the electronic memory 120 . The processor 110 may be an integrated circuit, a microchip, a computer, or any other computing device capable of executing machine readable instructions. The electronic memory 120 may be RAM, ROM, a flash memory, a hard drive, or any device capable of storing machine readable instructions. In the embodiments described herein, the processor 110 and the electronic memory 120 may be integral with the electronic control unit 108 . However, it is noted that the electronic control unit 108 , the processor 110 , and the electronic memory 120 may be discrete components in electrical communication with one another without departing from the scope of the present disclosure. As used herein, the phrase “in electrical communication” means that the components are capable of transmitting electrical or electromagnetic signals with one another via a conductive medium such as for example, terminal blocks, posts, solder joints, integrated circuit traces, wires, and the like.
+
+[0021] The processor 110 and/or the electronic memory 120 may be electronically coupled to a plurality of sensors originating from wind turbines 210 . Each of the wind turbines 210 are provided with environmental sensors 220 , performance sensors 230 , and component sensors 240 arranged along the wind turbines 210 or in close proximity to the wind turbines 210 . The environmental sensors 220 , the performance sensors 230 , and the component sensors 240 are generally used in regular operation of the wind turbines 210 , and input signals to a SCADA 300 . The SCADA 300 monitors and controls the wind turbines 210 during operation. The SCADA 300 may include control logic that allows the SCADA 300 to adjust the wind turbine 210 to manage power generation of the wind turbines 210 at various environmental conditions. In an alternative or in addition, data may be collected by the SCADA 300 and sent to an offline computer or a networked computer for processing according to the techniques described in the present disclosure.
+
+[0022] As depicted in FIG. 2 , the wind turbines 210 themselves may generally include a plurality of blades 213 having an airfoil shape. In one embodiment, the blades 213 are mounted within a hub 214 , which rotates about a nacelle 215 . The nacelle 215 may rotate to position the blades 213 such that the blades 213 face towards the direction of wind (i.e., yaw the position of the blades 213 ). Additionally, the blades 213 may include a feathering mechanism that changes the angle of pitch of the blades 213 relative to the direction of wind. The pitch of the blades 213 may be controlled to maximize power extraction by the blades 213 from the wind. Additionally, the pitch of the blades 213 may be moved away from an angle that maximizes power extraction in cases of high wind speeds to protect the various components of the wind turbine 210 . Orientation of the nacelle 215 and the pitch of the blades 213 may be controlled by the SCADA 300 .
+
+[0023] As schematically depicted in FIG. 3 , the blades 213 and the hub 214 is coupled to a generator 221 , located within the nacelle 215 . The generator 221 includes a rotor element and a stator element (not shown). Rotation of the rotor element within the stator element of the generator 221 creates electrical energy. The hub 214 may be coupled to the generator 221 through a gearbox 218 . The gearbox 218 may include a gear set that has gears with mating gear teeth. The gear set may increase the speed of rotation of the rotor element within the stator element, as compared to the speed of rotation of the blades 213 and the hub 214 . The gearbox 218 may be coupled to the generator 221 through an intermediate shaft 219 . The intermediate shaft transfers torque from the gearbox 218 to the generator 221 , and may include torque transferring features, for example, a splined interface or a key and keyway interface.
+
+[0024] The hub 214 , and therefore the blades 213 , may extend away from the generator 221 and/or the gearbox 218 along a shaft 216 . The shaft 216 be supported by one or more bearings 217 that allow rotation of the hub 214 and the generator 221 rotor element about the generator stator element, and/or maintain spacing of the rotor element and the stator element. The bearing 217 may be a rolling element bearing having an inner race, an outer race, and a plurality of rolling elements, for example balls, cylindrical rollers, tapered rollers, or spherical rollers, which are inserted between the inner race and the outer race.
+
+[0025] The environmental sensors 220 may measure characteristics of the environment surrounding the wind turbines 210 , including, but not limited to, wind speed, wind direction, ambient temperature, barometric pressure, humidity, or a combination thereof. The performance sensors 230 may include sensors that measure the electrical power generated by the wind turbines 210 . The component sensors 240 may measure status of the components of the wind turbines 210 , and may include, but are not limited to, blade pitch measurement, blade yaw measurement, accelerometers, tachometers, thermocouples, oil pressure sensors, oil temperature sensors, or oil degradation sensor. Component sensors 240 that measure status of the components of the gearbox 218 may be classified as gearbox sensors.
+
+[0026] As depicted in FIG. 4 , a plurality of wind turbines 210 may be arranged in geographic proximity to one another to form a wind turbine farm 200 . By localizing a plurality of wind turbines 210 in one location, costs associated with infrastructure and maintenance may be controlled.
+
+[0027] The maximum power performance of a wind turbine 210 may be calculated using a procedure described in the International Electrotechnical Commission Standard 61400-12. Energy generation of the wind turbine 210 is measured across a series of wind speed bins. The realistic power expectation may be calculated using by evaluating the following formula:
+
+[0000] P expected =½ πR 2 ρv 2 C p
+
+[0000] where R is the rotor radius of the wind turbine 210 , ρ is the air density, V is the wind speed, and C p is the power coefficient, which is determined experimentally for each of the series of wind speed bins. The power generated by a wind turbine 210 may therefore be compared with the realistic power expectation formula to determine if the wind turbine 210 is performing according to the expectation, or if the wind turbine 210 is performing below expectation. However, the power coefficient, and therefore the realistic power expectation, may vary due to a variety of causes, including age, condition, and manufacturing variations of the hardware components of the wind turbines 210 . Therefore, accurate calculation of the realistic power expectation for any one wind turbine 210 may require direct measurement of the power coefficient, which may be impractical or cost prohibitive, particularly for wind turbines 210 that are currently operated in the field.
+
+[0028] Further, it may not be practical to compare wind turbines 210 that are operating at different environmental conditions. For example, a wind turbine 210 located in a higher-velocity wind stream may have a higher rate of rotation than a wind turbine 210 located in a lower-velocity wind stream. As such, the wind turbine 210 located in a higher-velocity wind stream may have higher oil temperatures, higher slip ring temperatures, and larger vibration as measured at the bearings 217 and the gearbox 218 , if any. Additionally, if a wind turbine 210 operates at a rotational speed that corresponds with one of the natural frequencies of one of the components of the wind turbine 210 , the vibration as measured at the bearings 217 and the gearbox 218 , if any, may be larger than the vibration if the same wind turbine 210 were operated at a speed other than a speed corresponding to one of the natural frequencies of one of the components of the wind turbine 210 . Thus, direct comparison between two wind turbines 210 operating in different environmental conditions may not provide the desired results.
+
+[0029] Steps in the analysis of wind turbines 210 according to the methods and systems of the present disclosure are depicted in FIGS. 5-8 . First, the wind turbines 210 may be distributed into peer- clusters 212 in the steps of peer clustering 510 . Referring again to FIGS. 1 and 4 , the system 100 of the present disclosure processes input data from the SCADA 300 of the wind turbines 210 to first distribute the wind turbines 210 into peer- clusters 212 , such that the wind turbines 210 within each of the peer- clusters 212 have similar environmental conditions. The peer- clusters 212 may include wind turbines 210 that are arranged geographically independent from one another. Further, as depicted in FIG. 4 , the peer- clusters 212 may overlap one another, as the environmental conditions that some wind turbines 210 experience may fall within one or more peer- cluster 212 .
+
+[0030] Referring again to FIGS. 5-8 , to distribute the wind turbines 210 into peer- clusters 212 , the environmental conditions surrounding the wind turbines 210 are measured in the step evaluating environmental conditions 512 . Environmental conditions evaluated may include, but are not limited to, wind speed, wind direction, temperature, barometric pressure, humidity, or a combination thereof. The wind turbines 210 are distributed into peer- clusters 212 in the step of group wind turbines 514 based on similar data provided by the environmental sensors 220 . Each of the wind turbines 210 within a given peer- cluster 212 are denoted for later analysis in the step identifying peer- clusters 516
+
+[0031] With the wind turbines 210 distributed into peer- clusters 212 , the performance of each of the wind turbines 210 within each peer- cluster 212 may be processed through a performance assessment through steps of selection of the best unit 540 , i.e., identifying the best performing wind turbine 210 in any peer- cluster 212 . The power output and wind speed (e.g., when measured along a power curve) of the wind turbines 210 within the peer- cluster 212 may be collected and compared in the step of evaluate peer- clusters 542 . The wind turbine 210 having the highest performance value within the peer-cluster 212 (as identified in the step of calculate highest performing wind turbine 544 ) is selected as the baseline wind turbine 210 , to which other wind turbines 210 within the peer- cluster 212 may be compared. The wind turbines 210 having the low performance values within the peer-cluster 212 (e.g., the lowest performing wind turbine 210 or a selection of low performing wind turbines 210 ) may be identified as low performing wind turbines 210 , and may be targeted for maintenance. Data from the component sensors 240 of the highest performing wind turbine 210 within the peer- cluster 212 may be placed into electronic memory 120 of the electronic control unit 108 in a step of storing baseline unit weights 546 . This data from the component sensors 240 may be compared to other wind turbines 210 within the peer- cluster 212 .
+
+[0032] Each wind turbine 210 within the peer- cluster 212 may be assigned a performance value that corresponds to a predicted performance model for the wind turbines 210 . The performance value of the wind turbine 210 may be a comparison of the actual power generated by the wind turbine 210 to a realistic power expectation calculated using the realistic power expectation formula using the actual environmental data and a generic power coefficient. Thus, the signals output from the performance sensors 230 of the wind turbines 210 may be used to calculate a component performance metric.
+
+[0033] In order to determine which of the components of the wind turbines 210 may need to be replaced or repaired in a subsequent maintenance operation, wind turbines 210 are compared to their peer- cluster 212 in the steps of peer-to- peer comparison 570 . In the step of compare wind turbine component performance metrics 572 , component performance metrics may be assigned to the components of the low performing wind turbines 210 based on data gathered from the component sensors 240 . These component performance metrics may compare the data gathered from the component sensors 240 of the low performing wind turbines 210 to the data gathered from the component sensors 240 of the highest performing wind turbine 210 within the peer- cluster 212 . Further, the comparison of the component performance metrics may allow the step of compute health estimate 574 , which may provide an analytical tool to monitor and evaluate the energy generation performance of each of the wind turbines 210 , and calculate a probability of defect of a component.
+
+[0034] The steps of peer-to- peer comparison 570 may allow for the implementation of an analytical tool that assists with scheduling of maintenance procedures. In current wind turbine farm 200 implementations, wind turbines 210 that require repair may be taken off line from generating power for an extended period of time, as the costs of performing the required repairs may exceed the revenue that may be generated had the wind turbine 210 been operating. As wind turbine farms 200 are located in further remote areas, this may become increasingly common. Accordingly, the systems and methods of the current disclosure may include an algorithm that assists an operator with making a decision whether to initiate a repair and incur the associated costs, or if waiting to perform a repair operation would be more cost effective. Such an algorithm may predict a cost of not performing the maintenance procedure (i.e., lost revenue) and compare it with a predicted cost of performing the maintenance procedure. Additionally, if the operator of a wind turbine farm 200 elects to perform the maintenance procedure, the systems and methods of the current disclosure may be used to assist the operator with identifying wind turbines 210 that are likely to need maintenance in the future. Performing maintenance operations on multiple wind turbines 210 within a wind turbine farm 200 at the same time may reduce the overhead costs of operating the wind turbine farm 200 .
+
+[0035] Data from the environmental sensors 220 , the performance sensors 230 , and the component sensors 240 may be processed by the electronic control unit 108 using a variety of commonly available methods. The signals from the sensors may be processed using a time domain analysis, a frequency domain analysis, a time-frequency analysis, a wavelet/wavelet packet analysis, a principal component analysis, and the like. The signals obtained from the sensors may be processed to form a performance prediction, a health assessment model, and a health diagnosis.
+
+[0036] A performance prediction may assign a value to each individual wind turbine 210 that represents the power generating capacity of the wind turbine 210 to the highest performing wind turbine 210 . A performance prediction analysis may be conducted using, for example, an autoregressive moving average, an Elman recurrent neural network, fuzzy logic, a match matrix. and the like. A health assessment may assign a value to components of the wind turbine 210 that are measured by the component sensors 240 . A low value assigned in the health assessment may indicate maintenance is due. A health assessment may be conducted using, for example, logistic regression, statistical pattern recognition, feature map pattern matching (for example, Self-Organizing map), a neural network, a Gaussian Mixture Model, and the like. A health diagnosis may evaluate the data provided by the component sensors 240 of a low performing wind turbine 210 to establish which of the components within the wind turbine 210 are responsible for the poor performance. A health diagnosis may be conducted using, for example, a support vector machine, a feature map pattern matching (for example, Self-Organized Maps), a Bayesian Belief Network (BBN), a Hidden Markov Model (HMM), and the like. Some or all of these analysis models may be commercially available, for example, in MATHWORKS MATLAB® and associated Toolkits, or by any other analysis software.
+
+[0037] Examples of analysis models that may be used to process the performance assessment as discussed above, including the use of a Self-Organizing Map (SOM), a Gaussian Mixture Model (GMM), or a Neural Network, will now be discussed in greater detail below. A SOM is a variant of a neural network technique, which are used to model complex relationships between inputs and outputs. Generally, neurons within the network represent known data points of known inputs and outputs. When a new data point becomes available, the new data point is placed “proximate” to the nearest neurons. Pre-existing nodes in the neural network may provide an estimation of the predicted output of a system based on a given input.
+
+[0038] The term “self-organizing” refers to the ability of the SOM to learn and organize information without being giving the corresponding class labels. SOM learns the nature of the input training data and organizes the neurons with similar feature values next to each other on the map. When an SOM structure is trained using baseline data, a best matching unit (BMU) is located in the map when a new input is presented. The distance between the new input and the BMU may be used to assess the performance of the wind turbine 210 . A large distance value means that the new input is highly dissimilar from the trained baseline; a small distance value indicates the new input is close or similar to the baseline.
+
+[0039] An input vector x of n dimension is defined as:
+
+[0000] x=[x 1 ,x 2 , . . . ,x n ] T
+
+[0040] Each neuron i in the SOM having m total neurons, has a weight vector denoted by:
+
+[0000] ω i =[ω i1 ,ω i2 , . . . ,ω in ] T ,i= 1,2 , . . . ,m
+
+[0041] The BMU is the neuron whose weight vector has the smallest distance measure from the input vector. The simplest distance measure is the Euclidean distance. Hence, the square root of the inner product of x T ω i can be used to measure the distance between x and ω i . The BMU of the input vector can be denoted as ω C , which meets the following criterion:
+
+[0000] ∥ x−ω C ∥=min{∥ x−ω i ∥} i for all i= 1,2 , . . . ,m
+
+[0000] where ∥·∥ is the operator for calculating the distance between the input vector and the neuron. At each step of the SOM training process, the weights of the BMU or neurons in a predefined scope around the input vector are updated by the following equation:
+
+[0000] ω i ( t+ 1)=ω i ( t )+α( t ) h i,ω c ( t )( x−ω i ( t ))
+
+[0000] where ω i is the weight and t is the iteration step. α(t) is called the learning rate, which is similar to other neural networks. The learning rate starts at a large value at the initialization phase of the training and can be modified linearly, exponentially, or inversely proportionally to t. h i,ω C is a predefined neighborhood function. Simply, if the distance of the neuron weight is within a range of the neighborhood function, the value of h i,ω C is 1, which means that the weight of the neuron is to be updated. Otherwise, if the distance of the neuron weight is outside of the range of the neighborhood function, the value of h i,ω C is 0, which means that the weight of the neuron is not to be updated. In practice, a typical choice of the neighborhood function is a Gaussian function. The weight updating process is repeatedly carried out if a preset stop criterion, for example, a maximum number of iteration steps and threshold of the change of network error, is met.
+
+[0042] As discussed above, the distance between the input vector and the weight of the BMU in a trained SOM structure may be used as a performance indicator to quantitatively measure the degradation status. The distance between the input vector and the weight of the BMU is defined as minimum quantization error (MQE):
+
+[0000] MQE=∥ x−ω BMU ∥
+
+[0000] where x is the input vector and ω BMU is the weight vector of BMU. Data collected in normal operating conditions of the wind turbine 210 may be used to train a SOM structure as a baseline. Data obtained later can be used as input to the trained SOM structure. With all of the MQE values, the deviation of the input vector from the baseline may be evaluated and used as the performance indicator. If the input vector is close to the baseline, the MQE value is small. Otherwise, a large MQE value indicates a large deviation from the baseline, which may mean a degradation or abnormal situation has happened. Using this method, the multi-dimensional feature space is converted to a distance measure value (MQE) indicating the degradation status.
+
+[0043] Another model, a Gaussian Mixture Model (GMM) may be used to evaluate the performance of wind turbines 210 in a wind farm. GMM is a probabilistic method that is often used for clustering and density estimation purposes. As the wind turbine features are not normally distributed, traditional distance metrics may not be appropriate for use. GMM can be used to decompose a non-Gaussian feature set into a combination of normal functions.
+
+[0044] Using the feature set described above in reference to the SOM method, a mixture model, H(x), with n components may be mathematically described as:
+
+[0000] H  ( x ) = ∑ i = 1 n  p i  N  ( μ i , δ i )
+
+[0000] where p i is the weight of the ith mixture and N(μ i ,δ i ) corresponds to associated Gaussian distribution with mean vector μ i and covariance matrix δ i .
+
+[0045] One method to estimate the parameters of a GMM is the expectation maximization (EM) algorithm. Determining the GMM starts with clustering; the k-mean method may be utilized to determine the center of each GMM component. The clusters, which are candidate mixtures, are then solved with their mixture weights, p i , and the distribution parameters (μ i ,δ i ) using the EM technique.
+
+[0046] The EM algorithm is a two-step approach: expectation and maximization. In the expectation step, initial guesses for the parameters are made and then the “partial membership” of each data point in each of the clusters is calculated. In the maximization step, the component weight and distribution parameters are iteratively computed until the model converges. In each EM iteration, Bayesian Information Criterion (BIC) or the Akaike Information Criterion (AIC) is computed. The GMM object that optimizes either of the BIC or the AIC allows the analysis method to determine the optimal number of mixture components, n.
+
+[0047] With GMM objects as inputs, which may essentially be distributions, the appropriate distance measurement techniques may also be defined for two distributions. To determine the health confidence value (CV), which is a comparison (i.e., a distance) between the recent behavior distribution with a known normal behavior distribution, L 2 distance may be employed. The degree of similarity or the overlap between two Gaussian mixtures may be numerically obtained using L 2 distance. The computed value is normalized between 0 and 1, where the lower CV represents a larger distance between the two distributions and lower health status, or a degraded equipment performance condition.
+
+[0048] In yet another model, an Artificial Neural Network, also called parallel distribution processing systems, may be used. Neural networks consist of simple neurons arranged in a structured and systematic manner. Each neuron is a processing unit that weights its inputs, sums the weighted inputs, adds a bias to the calculation, and processes the input in a transfer function. A neural network may consist of several neurons in one or more layers. A neural network can also be configured to me multi-input and/or multi-output.
+
+[0049] In a network structure, the weight matrix constructs a relationship between the input and output vectors. The process of finding the optimum values for the weight matrix is called the training phase, where the error function is minimized. Updating the weight values are based on the network feedback, i.e., the difference between the target and the network output. Among several network designs, the feed-forward back-propagation neural network may be suited for this application. For example, a network having two layers where the first layer has N 1 neurons and the second layer has N 2 neurons, the weight matrix may be set up as an N 1 ×N 2 matrix. The weight value for the ith input of the jth neuron may then be updated according to:
+
+[0000] Δ   w ij  ( n ) = η  ( ∂ E  ( n ) ∂ w ij ) + αΔ   w ij  ( n - 1 )
+
+[0000] where E(n) is the difference between the target and the network output for the nth input, η is the learning rate, which controls the amount of change in the weights in each epoch, and α is called the momentum constant, which may be set to avoid being trapped in local minima.
+
+[0050] After successfully training the neural network with good condition data from the wind turbines 210 , degradation assessment may then be implemented by comparing the computed output with the actual measured equipment output. The difference between the two may be referred to as a “residue.” In theory, if the equipment being monitor is in a state of acceptable normal condition, the residual values should be small, approaching 0. If the equipment performance begins to degrade, the residues may increase in magnitude. This is an indirect technique demonstrating how neural networks may be used in fault detection or health assessment if actual failure modes cannot be directly modeled due to a lack of data during the conditions.
+
+[0051] A method may be used to minimize erratic results due to only a localized portion of the regime support being affected by degradation. Instead of computing the health value for each sample, the data is segmented to an acceptable, discrete time period, the duration of which depends on the frequency with which the performance assessment results are to be evaluated. For each segment, the residues r are computed using a traditional approach, but the CV k is computed according to the following equation:
+
+[0000] CV k = #   of   r ≥ r thres #   of   samples   in   k th   segment
+
+[0000] where r thres is a constant determined empirically and k is the segment index.
+
+[0052] The degradation of a wind turbine 210 and its components are indicated by the excess of certain features or combination of features over a prescribed threshold. Features may be extracted from sensor measurement and control signal. For example, the change of a power output profile over a wind speed spectrum may indicate the power generation capability degradation of a wind turbine 210 as a whole. Additionally, the increase of vibration level or temperature reading for a component, for example the gearbox 218 or the hub support bearings 217 , may imply that the component may be developing a mechanical defect.
+
+[0053] One embodiment of the method of predicting an end of life of a wind turbine component is presented below. As discussed above, distributing wind turbines 210 within a wind turbine farm 200 into peer- clusters 212 allows analysis of wind turbines 210 operating under similar environmental conditions. Consider a wind turbine farm 200 R=└r 1 , r 2 , . . . , r Y ┘ where the wind turbine farm 200 includes Y number of wind turbines 210 . Each wind turbine 210 in the wind turbine farm 200 has three attached vectors:
+
+[0000] O ( r i )=[ g 1,i ,g 2,i , . . . ,g v,i ]
+
+[0000] W ( r i )=[ h 1,i ,h 2,i , . . . ,h q,i ]
+
+[0000] F ( r i )=[ x 1,i ,x 2,i , . . . ,x n,i ]
+
+[0000] where O(r i ) is the v-dimensional vector associated with the performance variable of the wind turbines 210 ; W(r i ) is the q-dimensional vector associated with the different environmental conditions of the wind turbines 210 ; and F(r i ) is the n-dimensional vector consisting of the features of the wind turbines 210 that are indicative of component performance degradation.
+
+[0054] Because the component performance metrics vary as the environmental conditions in which the wind turbines 210 operate change, the environmental condition parameters described by W(r i ) may be partitioned. For situations where the environmental conditions are acceptably discrete and the number of operating conditions is known, clustering techniques such as k-means may be used. Peer- clusters 212 may be formed by comparing the environmental condition described by W(r i ) for one of the wind turbines 210 to all of the peer wind turbines 210 . A multivariate hypothesis testing process may be employed. This process is repeated until such time that all Y units belong to a cluster. Therefore the result of distributing wind turbines 210 into peer clusters is the structure C=[c 1 , c 2 , . . . , c z ] consisting of z clusters where each cluster c f ={r h,f |h=1, 2, . . . , p f εR} and p f is the number of wind turbines 210 in the peer- cluster 212 . Note that
+
+[0000] ∑ f = 1 z  p f = Y .
+
+[0000] It is expected that p f >1 for all z clusters.
+
+[0055] After aggregating wind turbines 210 into peer- clusters 212 , the highest performing wind turbines 210 within a peer- cluster 212 are selected for establishing a baseline to which other wind turbines 210 within the peer- cluster 212 may be compared. In one example, the performance variable of a given wind turbine 210 given in O(r i ) may represent the difference between actual power produced by the wind turbine 210 and the realistic power expectation based on the environmental conditions. For such an example, the highest performing wind turbine 210 has the smallest performance variable stored in O(r i ). Therefore, the highest performing wind turbine 210 in each peer-cluster c f will be identifiable, and is denoted as r h*,f . Within each peer-cluster c f , the highest performance wind turbine 210 may be compared to other wind turbines 210 using a distance measure D h,f . A normalized L 2 distance metric may be used to bound (D h,f ε{0,1}):
+
+[0000] D h , f = distance  ( O  ( r rh * , f ) ) , O  ( r h , f ) ) =  O  ( r h * , f ) · O  ( r h , f )  L   2  O  ( r h * , f )  L   2   O  ( r h , f )  L   2 for   h = 1 , …  , p f
+
+[0000] Therefore, after evaluating the threshold T beyond which the actual power produced by a wind turbine 210 is causes the wind turbine 210 to be identified as a lower performing wind turbine 210 , values greater than T can be set aside as weights ω f :
+
+[0000] ω f ={D c,f |c= 1 , . . . ,h f }
+
+[0000] Thus, each peer-cluster c f has a small subgroup of higher performing wind turbines 210 that may be used to create the peer-cluster baseline:
+
+[0000] c f,bl ={r c,f |c= 1 , . . . ,h f ;r c,f εc f ;h f <p f }.
+
+[0056] Dynamic environmental conditions prevent the use of pre-constructed performance degradation assessment models. Thus, use of local modeling, known as lazy or just-in-time learning, to utilize the most recent data provided by the SCADA 300 to create a degradation assessment model. Each peer-cluster c f constructs its own model M f,tr , which are a collection of individual models based on each peer-cluster baseline unit in c f,bl , as identified above. The peer-cluster modules use features for training the vector indicative of performance degradation, F(c f,bl ). The health value of each peer wind turbine 210 , CV h,f , is then computed by using a locally weighted averaging method using the similarity weights, ω f , that were discussed above:
+
+[0000] CV h , f = ∑ c = 1 h f  D c , f  CV h - c , f ∑ c = 1 h f  D c , f for   h = 1 , …  , p f
+
+[0000] where CV h-c,f is the health value of each peer wind turbine 210 computed by comparing the component performance metric with each baseline peer, r c,f , in the subgroup c f,bl :
+
+[0000] CV h-c,f =distance( F ( r c,f ), F ( r h,f )) for c= 1 , . . . ,h f
+
+[0057] The disclosed method aims to address wind turbine 210 condition monitoring when there are multiple environmental conditions. Thus, a multiple modeling approach may be used to decompose the component performance metric distribution into a mixture of Gaussians. Each peer-cluster c f , therefore, is represented by a model M f,tr , which can be derived by:
+
+[0000] M f , tr  ( F  ( c f , bl ) ) = M f , tr - c  ( x ) = ∑ i = 1 α  q i - c  h  ( x ; θ i - c ) for   c = 1 , …  , h f
+
+[0000] where q i-c represents the class weights of the training set for each baseline peer, α represents the number of working regimes for that baseline peer, and the expression h(x;θ i-c ) is a component probability distribution. Each wind turbine 210 within the peer-cluster will undergo the same density estimation process. The model testing M f,ts-h may be generated for each r h, f in each cluster c f :
+
+[0000] M f , ts - h  ( F  ( r h , f ) ) = M f , ts - h  ( x ) = ∑ j = 1 α  s j  h  ( x ; ϑj ) .
+
+[0058] Finally, the health, CV h,f , may be estimated for each wind turbine 210 within the peer cluster by using a similar locally weighted averaging method that applies the similarity weight, θ f , to individually computed health values when each baseline wind turbine 210 is compared to a peer wind turbine 210 using L 2 distance between the mixtures M f,tr-c and M f,ts-h :
+
+[0000] CV h , f = ∑ c = 1 h f  D c , f   M f , tr - c · M f , ts - h  L   2  M f , tr - c  L   2   M f , ts - h  L   2 ∑ c = 1 h f  D c , f for   h = 1 , …  , p f where  :  M f , tr - c · M f , ts - h  L   2 = ∑ i = 1 α  ∑ j = 1 α  q i - c  s j   h  ( x ; θ i - c )  h  ( x ; ϑ j ) 
+
+[0059] It should now be understood that turbine-to-turbine prognostics techniques as described hereinabove may allow for monitoring the performance and health of a wind turbine using data readily available from SCADAs that are on-board the wind turbines. The systems and methods described herein allow for wind turbines operating at similar environmental conditions at a wind farm to be compared with one another to determine if and when any of the wind turbines require maintenance. The improved ability to monitor performance of the wind turbines may decrease downtime, may target preventative maintenance to those wind turbines requiring repair, and may reduce the need for unnecessary repairs.
+
+[0060] Having described the disclosure in detail and by reference to specific embodiments thereof, it will be apparent that modifications and variations are possible without departing from the scope of the disclosure defined in the appended claims. More specifically, although some aspects of the present disclosure are identified herein as preferred or particularly advantageous, it is contemplated that the present disclosure is not necessarily limited to these preferred aspects of the disclosure.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A method for predicting an end of life of a wind turbine component wherein a processor transforms electronic data into a prognostic evaluation, the method comprising:
+    receiving environmental conditions indicative of natural surroundings of wind turbines within a wind turbine farm;
+    receiving component performance metrics indicative of an operation of wind turbines within a wind turbine farm;
+    distributing the wind turbines into peer-clusters such that the wind turbines within each of the peer-clusters have similar environmental conditions;
+    identifying a low performing wind turbine and a remaining portion of wind turbines within one of the peer-clusters based upon a predicted performance model;
+    processing the component performance metrics of the low performing wind turbine and the remaining portion of wind turbines to extract fault condition indicators that correlate the component performance metrics to failure modes;
+    identifying a critical component of the low performing wind turbine by contrasting the fault condition indicators of the low performing wind turbine with the remaining portion;
+    and predicting the end of life of the critical component of the low performing wind turbine based upon the component performance metrics of the remaining portion of wind turbines.
+
+2. The method of claim 1 further comprising building a health assessment model of the critical component, wherein the health assessment model is built with the component performance metrics of the remaining portion of wind turbines.
+
+3. The method of claim 2 , wherein the health assessment model comprises a logistic regression, a statistical pattern recognition, a feature map pattern matching, a neural network, a Gaussian mixture model, a support vector machine, a Bayesian belief network, a hidden Markov model, a self organizing map, or a combination thereof.
+
+4. The method of claim 1 further comprising receiving performance metrics indicative of performance of the wind turbines, wherein the low performing wind turbine is identified by evaluating the performance metrics of the wind turbines in the peer-clusters against the predicted performance model.
+
+5. The method of claim 1 , wherein the performance metrics comprise a comparison of power generation and wind speed.
+
+6. The method of claim 1 further comprising applying a distance measurement technique to determine a probability of defect.
+
+7. The method of claim 1 further comprising scheduling a maintenance procedure when a predicted cost of not performing the maintenance procedure is greater than the predicted cost of performing the maintenance procedure.
+
+8. The method of claim 1 , wherein the end of life is predicted by an autoregressive moving average, a recurrent neural network, a fuzzy logic, a match matrix, or a combination thereof.
+
+9. The method of claim 1 , wherein the environmental conditions comprise wind speed, wind direction, temperature, barometric pressure, humidity, or a combination thereof.
+
+10. The method of claim 1 , wherein the wind turbines comprise a bearing, a blade, and a generator.
+
+11. The method of claim 10 , wherein the component performance metrics are correlated to the bearing.
+
+12. The method of claim 10 , wherein the component performance metrics are correlated to a pitch of the blade.
+
+13. The method of claim 10 , wherein the component performance metrics are correlated to a yaw of the blade.
+
+14. The method of claim 10 , wherein the component performance metrics are correlated to a power output by the generator.
+
+15. A system for predicting an end of life of a wind turbine component, the system comprising:
+    a processor for executing machine readable instructions electronically coupled to an electronic memory for storing the machine readable instructions;
+    a wind turbine farm comprising wind turbines for generating energy from wind;
+    environmental sensors located proximate to each of the wind turbines for detecting environmental conditions surrounding the wind turbines;
+    and performance sensors located proximate to each of the wind turbines for detecting performance metrics correlated with the wind turbines;
+    wherein the processor is supplied with data from the environmental sensors and the performance sensors and executes the machine readable instructions to: distribute the wind turbines into peer-clusters according to similarities in the environmental conditions;
+    and distinguish a low performing wind turbine from a remaining portion of the wind turbines within one of the peer-clusters based upon the performance metrics.
+
+16. The system of claim 15 , wherein the processor further executes the machine readable instructions to predict an end of life of a wind turbine component from the low performing wind turbine according to differences in the component performance metrics.
+
+17. The system of claim 15 , wherein the environmental conditions and/or the performance metrics are processed by a time domain analysis, a frequency domain analysis, a time-frequency analysis, a wavelet/wavelet packet analysis, a principal component analysis, or a combination thereof.
+
+18. The system of claim 15 , wherein the component sensors are an accelerometer, a thermocouple, a tachometer, an oil pressure sensor, or an oil temperature sensor.
+
+19. A wind turbine farm that predicts an end of life of a wind turbine component comprising:
+    a plurality of wind turbines, each wind turbine comprising a generator coupled to a blade by a gearbox for generating energy from wind;
+    environmental sensors located proximate to each of the wind turbines for detecting environmental conditions surrounding the wind turbines;
+    performance sensors located proximate to each of the wind turbines for detecting performance metrics correlated with the wind turbines;
+    gearbox sensors located proximate to each of the gearboxes for detecting gearbox performance metrics correlated with the wind turbines;
+    and a processor for executing machine readable instructions, wherein the processor is supplied with data from the environmental sensors, the performance sensors, and the gearbox sensors and executes the machine readable instructions to: distribute the wind turbines into peer-clusters according to similarities in the environmental conditions;
+    distinguish a low performing wind turbine from a remaining portion of the wind turbines within one of the peer-clusters based upon the performance metrics;
+    and predict an end of life of the gearbox from the low performing wind turbine according to differences in the gearbox performance metrics.
+
+20. The wind turbine farm of claim 19 further comprising processing the gearbox performance metrics to extract fault condition indicators that correlate the gearbox performance metrics to failure modes.
+
+21. The wind turbine farm of claim 20 , wherein the failure modes are gear tooth breakage, hub rotating imbalance, bent shaft, bearing race defect, or bent key.

@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0005"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for a personal information and privacy consent management method claim from a closed corpus of 145 US patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "hard"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "data privacy and consent management"
+num_references = 145
+source_application = "US-2020210615-A1"
+corpus_source = "145 US search-report patent citations (SEA) of US-2020210615-A1"
+difficulty_explanation = "The 145-document corpus contains many GDPR/privacy compliance, consent management, and blockchain/database access-control patent publications. The agent must identify the single type-X reference disclosing a personal information manager that initializes a controller database serving as a privacy service contract defining events, stores personal information, registers a data processor for an event, validates data subject consent upon receiving an event request, and performs the event."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

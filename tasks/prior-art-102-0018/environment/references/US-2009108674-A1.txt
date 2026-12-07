@@ -1,0 +1,266 @@
+Publication Number: US-2009108674-A1
+Title: Power Supply Control Device and Method of Detecting Abnormality of Relay
+Publication Date: 2009-04-30
+Filing Date: 2007-04-23
+Priority Date: 2006-04-24
+Application Number: US:12/224,658
+Inventors: Masahito Ozaki; Kenji Uchida; Hisato Nishida
+Assignee: Toyota Motor Corp
+
+======================================================================
+ABSTRACT
+======================================================================
+When an ignition key is turn ON, an ECU drives a bidirectional DC/DC converter to charge a capacitor to a voltage Vth 1 . The ECU turns on a first relay only and diagnoses whether or not a second relay, which is off, is welded, based on a change in a voltage VL at that time. After the diagnosis on welding, the ECU turns on the second relay, and the capacitor is charged to a voltage level of a main power storage device.
+
+======================================================================
+DESCRIPTION
+======================================================================
+TECHNICAL FIELD
+
+[0001] The present invention relates to a power supply control device and a method of detecting abnormality of a relay, and in particular to a technique of a method of detecting abnormality of a system main relay.
+
+
+BACKGROUND ART
+
+[0002] Japanese Patent Laying-Open No. 2004-14242 discloses a technique of diagnosing abnormality of a control relay (system main relay) in a power supply circuit. A power supply control system disclosed in this publication includes a battery, first and second relays connected to positive and negative electrode sides of the battery, respectively, and a voltmeter measuring a voltage across terminals of the first and the second relays each provided on a side opposite to the battery.
+
+[0003] When the system is started up, with only one of the first and the second relays turned on, it is diagnosed whether or not the relay in an off state is welded, based on the voltage from the voltmeter.
+
+[0004] However, Japanese Patent Laying-Open No. 2004-14242 does not consider an inrush current that may flow when a relay is turned on. The power supply control system disclosed in the above publication has no precharge circuit such as a limiting resistor for preventing an inrush current. Therefore, when one of the first and the second relays is turned on, if the other relay is welded, a circuit is formed between the battery and a capacitor, and an inrush current may flow therethrough. Thereby, even the normal relay may also become welded.
+
+[0005] On the other hand, it is not preferable from the viewpoints of cost reduction and downsizing of the system and the like to provide a dedicated precharge circuit for precharging the capacitor.
+
+
+DISCLOSURE OF THE INVENTION
+
+[0006] The present invention has been made to solve the aforementioned problems, and one object of the present invention is to provide a power supply control device capable of diagnosing whether or not a system main relay is welded, without having a precharge circuit and without generating an inrush current.
+
+[0007] Another object of the present invention is to provide a method of detecting abnormality capable of diagnosing whether or not a system main relay is welded, without providing a precharge circuit and without generating an inrush current.
+
+[0008] According to the present invention, a power supply control device includes a direct current power supply, first and second relays, a capacitive element, a bidirectional converter, a voltage detection device, and a control device. The first relay is connected between one electrode of the direct current power supply and a first power line. The second relay is connected between the other electrode of the direct current power supply and a second power line. The capacitive element is connected between the first and second power lines. The bidirectional converter is connected between the first and second power lines in parallel with the capacitive element. The voltage detection device detects a voltage across the capacitive element. The control device controls the bidirectional converter to charge (precharge) the capacitive element using the bidirectional converter. The control device divides charging (precharging) of the capacitive element into two stages, and controls the bidirectional converter to charge the capacitive element to a prescribed voltage lower than a voltage of the direct current power supply in a first stage. Thereafter, the control device turns the first and second relays to an off state and an on state, respectively, and determines whether or not the first relay is welded based on a change in a detected voltage value from the voltage detection device at that time.
+
+[0009] Preferably, the prescribed voltage is set to a value higher than an upper limit of a voltage at which an inrush current is generated due to a voltage difference between the direct current power supply and the capacitive element when both of the first and second relays are turned on.
+
+[0010] Preferably, when the detected voltage value exceeds a first threshold voltage set between the prescribed voltage and the voltage of the direct current power supply, the control device determines that the first relay is welded.
+
+[0011] Preferably, the control device turns the first and second relays to an off state and an on state, respectively, controls the bidirectional converter again to charge the capacitive element to the voltage of the direct current power supply, and determines, when a time period taken for the detected voltage value to reach the voltage of the direct current power supply is shorter than a defined threshold time period, that the first relay is welded.
+
+[0012] Preferably, after the capacitive element is charged (precharged) to a level of the voltage of the direct current power supply in a second stage subsequent to the first stage, the control device turns the first and second relays to an on state and an off state, respectively, controls the bidirectional converter to discharge the capacitive element, and further determines whether or not the second relay is welded based on a change in the detected voltage value at that time.
+
+[0013] More preferably, when the detected voltage value does not fall below a second threshold voltage set to a level lower than the voltage of the direct current power supply, the control device determines that the second relay is welded.
+
+[0014] Further, according to the invention, a method of detecting abnormality of a relay is a method of detecting abnormality of a relay in a power supply device. The power supply device includes a direct current power supply, first and second relays, a capacitive element, a bidirectional converter, and a voltage detection device. The first relay is connected between one electrode of the direct current power supply and a first power line. The second relay is connected between the other electrode of the direct current power supply and a second power line. The capacitive element is connected between the first and second power lines. The bidirectional converter is connected between the first and second power lines in parallel with the capacitive element. The voltage detection device detects a voltage across the capacitive element. The method of detecting abnormality includes the steps of driving the bidirectional converter to charge (precharge) the capacitive element to a prescribed voltage lower than a voltage of the direct current power supply, turning the first and second relays to an off state and an on state, respectively, after the capacitive element is charged to the prescribed voltage, and determining whether or not the first relay is welded based on a change in a detected voltage value from the voltage detection device.
+
+[0015] Preferably, the prescribed voltage is set to a value higher than an upper limit of a voltage at which an inrush current is generated due to a voltage difference between the direct current power supply and the capacitive element when both of the first and second relays are turned on.
+
+[0016] Preferably, in the step of determining whether or not the first relay is welded, when the detected voltage value exceeds a first threshold voltage set between the prescribed voltage and the voltage of the direct current power supply, it is determined that the first relay is welded.
+
+[0017] Preferably, the method of detecting abnormality further includes the step of turning the first and second relays to an off state and an on state, respectively, and controlling the bidirectional converter again to charge the capacitive element to the voltage of the direct current power supply. In the step of determining whether or not the first relay is welded, when a time period taken for the detected voltage value to reach the voltage of the direct current power supply is shorter than a defined threshold time period, it is determined that the first relay is welded.
+
+[0018] Preferably, the method of detecting abnormality further includes the steps of charging (precharging) the capacitive element to a level of the voltage of the direct current power supply after the step of determining whether or not the first relay is welded, turning the first and second relays to an on state and an off state, respectively, after the capacitive element is charged, driving the bidirectional converter to discharge the capacitive element, and determining whether or not the second relay is welded based on a change in the detected voltage value when the capacitive element is discharged.
+
+[0019] More preferably, in the step of determining whether or not the second relay is welded, when the detected voltage value does not fall below a second threshold voltage set to a level lower than the voltage of the direct current power supply, it is determined that the second relay is welded.
+
+[0020] In the present invention, the bidirectional converter is connected between the first and second power lines in parallel with the capacitive element. Charging (precharging) of the capacitive element is divided into two stages. The capacitive element is charged to a prescribed voltage lower than the voltage of the direct current power supply using the bidirectional converter in the first stage, and thereafter it is determined whether or not the first relay is welded. As a result, a voltage difference between the direct current power supply and the capacitive element during diagnosis on welding is suppressed, and generation of an inrush current is prevented.
+
+[0021] Consequently, according to the present invention, whether or not a relay is welded can be diagnosed without providing a precharge circuit such as a limiting resistor, and without generating an inrush current.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0022] FIG. 1 is an entire block diagram of a load driving device including a power supply control device in accordance with a first embodiment of the present invention.
+
+[0023] FIG. 2 is a flow chart of control by an ECU shown in FIG. 1 when a system is started up.
+
+[0024] FIG. 3 is a timing chart of main signals and a voltage VL when the system is started up.
+
+[0025] FIG. 4 is a flow chart of control by the ECU shown in FIG. 1 when the system is stopped.
+
+[0026] FIG. 5 is a timing chart of the main signals and voltage VL when the system is stopped.
+
+[0027] FIG. 6 is a flow chart of control by an ECU in a second embodiment when the system is started up.
+
+[0028] FIG. 7 is a timing chart of the main signals and voltage VL when the system is started up in the second embodiment.
+
+
+BEST MODES FOR CARRYING OUT THE INVENTION
+
+[0029] Hereinafter, embodiments of the present invention will be described in detail with reference to the drawings, in which identical or corresponding parts will be designated by the same reference numerals, and the description thereof will not be repeated.
+
+
+FIRST EMBODIMENT
+
+[0030] FIG. 1 is an entire block diagram of a load driving device including a power supply control device in accordance with a first embodiment of the present invention. Referring to FIG. 1 , a load driving device 100 includes a main power storage device B 1 , a system main relay 10 , an up- converter 20 , an inverter 30 , power supply lines PL 1 and PL 2 , ground lines SL 1 and SL 2 , capacitors C 1 and C 2 , a bidirectional DC/ DC converter 40 , an auxiliary equipment power storage device B 2 , an ECU (Electronic Control Unit) 50 , and voltage sensors 72 , 76 , and 78 .
+
+[0031] Load driving device 100 is mounted in an electrically driven vehicle such as a hybrid vehicle or an electric vehicle. A motor generator 80 driven by load driving device 100 is coupled with drive wheels (not shown), and mounted in a vehicle as an electric motor driving the drive wheels. Motor generator 80 may be coupled with an engine (not shown), and mounted in a hybrid vehicle as a device operating as an electric motor capable of starting the engine and also operating as a generator driven by the engine.
+
+[0032] System main relay 10 includes relays SMR 1 and SMR 2 . Relay SMR 1 is connected between a positive electrode of main power storage device B 1 and power supply line PL 1 . Relay SMR 2 is connected between a negative electrode of main power storage device B 1 and ground line SL 1 .
+
+[0033] Capacitor C 1 is connected between power supply line PL 1 and ground line SL 1 . Bidirectional DC/ DC converter 40 is connected between power supply line PL 1 and ground line SL 1 in parallel with capacitor C 1 . Auxiliary equipment power storage device B 2 is connected to bidirectional DC/ DC converter 40 .
+
+[0034] Up- converter 20 is connected between a pair of power supply line PL 1 and ground line SL 1 and a pair of power supply line PL 2 and ground line SL 2 . Capacitor C 2 is connected between power supply line PL 2 and ground line SL 2 .
+
+[0035] Inverter 30 includes a U-phase arm, a V-phase arm, and a W-phase arm (not shown) connected in parallel between power supply line PL 2 and ground line SL 2 . Connection points between upper arms and lower arms in the U-phase arm, the V-phase arm, and the W-phase arm are connected to a U-phase coil, a V-phase coil, and a W-phase coil (not shown) of motor generator 80 , respectively.
+
+[0036] Main power storage device B 1 is a chargeable and dischargeable direct current power supply, and formed for example of a secondary battery such as a nickel hydride battery, a lithium ion battery, or the like. Main power storage device B 1 supplies electric power to capacitor C 1 via system main relay 10 . Main power storage device B 1 also supplies electric power to bidirectional DC/ DC converter 40 via system main relay 10 . Main power storage device B 1 is charged by receiving electric power supplied from up- converter 20 to power supply line PL 1 . A high-capacity capacitor may be used as main power storage device B 1 .
+
+[0037] Voltage sensor 72 detects a voltage VB of main power storage device B 1 , and supplies the detected voltage VB to ECU 50 . When a signal SE 1 from ECU 50 is activated, relay SMR 1 connects power supply line PL 1 with the positive electrode of main power storage device B 1 . When a signal SE 2 from ECU 50 is activated, relay SMR 2 connects ground line SL 1 with the negative electrode of main power storage device B 1 . Capacitor C 1 smoothes voltage variations between power supply line PL 1 and ground line SL 1 . Voltage sensor 76 detects a voltage VL across capacitor C 1 , and supplies the detected voltage VL to ECU 50 .
+
+[0038] Up- converter 20 up-converts a voltage supplied from capacitor C 1 based on a signal PWC from ECU 50 , and supplies the up-converted voltage to capacitor C 2 . Up- converter 20 also down-converts a voltage supplied from capacitor C 2 based on signal PWC from ECU 50 , and supplies the down-converted voltage to capacitor C 1 .
+
+[0039] Capacitor C 2 smoothes voltage variations between power supply line PL 2 and ground line SL 2 . Voltage sensor 78 detects a voltage VH across capacitor C 2 , and supplies the detected voltage VH to ECU 50 .
+
+[0040] Inverter 30 converts a direct current voltage supplied from capacitor C 2 into an alternating current voltage and supplies the alternating current voltage to motor generator 80 , based on a signal PWI from ECU 50 . Inverter 30 also converts an alternating current voltage generated by motor generator 80 into a direct current voltage and supplies the direct current voltage to capacitor C 2 , based on signal PWI from ECU 50 .
+
+[0041] Bidirectional DC/ DC converter 40 down-converts a direct current voltage supplied from power supply line PL 1 to a voltage level for auxiliary equipment and supplies the down-converted voltage to auxiliary equipment power storage device B 2 , based on a signal CTL 1 from ECU 50 . Bidirectional DC/ DC converter 40 also up-converts a direct current voltage supplied from auxiliary equipment power storage device B 2 and supplies the up-converted voltage to power supply line PL 1 , based on a signal CTL 2 from ECU 50 .
+
+[0042] Auxiliary equipment power storage device B 2 is a chargeable and dischargeable direct current power supply, and formed for example of a lead battery. Auxiliary equipment power storage device B 2 is charged by bidirectional DC/ DC converter 40 . Further, auxiliary equipment power storage device B 2 supplies electric power to bidirectional DC/ DC converter 40 .
+
+[0043] ECU 50 receives voltages VL and VH from voltage sensors 76 and 78 , respectively, and receives a torque control value TR and a motor revolution number MRN of motor generator 80 from an external ECU not shown. Based on these signals, ECU 50 generates signal PWC for driving up- converter 20 , and supplies the generated signal PWC to up- converter 20 .
+
+[0044] ECU 50 also generates signal PWI for driving motor generator 80 and supplies the generated signal PWI to inverter 30 , based on torque control value TR and a motor current of motor generator 80 and voltage VH. The motor current of motor generator 80 is detected by a current sensor not shown.
+
+[0045] Further, ECU 50 generates signal CTL 1 for driving bidirectional DC/ DC converter 40 , and supplies the generated signal CTL 1 to bidirectional DC/ DC converter 40 . Thereby, auxiliary equipment power storage device B 2 is charged by electric power from main power storage device B 1 or electric power generated by motor generator 80 .
+
+[0046] Further, when ECU 50 determines that an ignition key (not shown) is turned to an ON position based on a signal IG indicating a position of the ignition key, ECU 50 generates signal CTL 2 for driving bidirectional DC/ DC converter 40 , and supplies the generated signal CTL 2 to bidirectional DC/ DC converter 40 . Thereby, when a system is started up, capacitor C 1 is charged (precharged) from auxiliary equipment power storage device B 2 using bidirectional DC/ DC converter 40 .
+
+[0047] On this occasion, ECU 50 charges (precharges) capacitor C 1 in two stages, through a method described later. After performing the first stage charging, ECU 50 diagnoses whether or not relay SR 2 is welded. Then, after the diagnosis on welding is completed, the second stage charging is performed.
+
+[0048] Further, when ECU 50 determines that the ignition key is turned to an OFF position based on signal IG, ECU 50 generates signal CTL 1 for driving bidirectional DC/ DC converter 40 , and supplies the generated signal CTL 1 to bidirectional DC/ DC converter 40 . Thereby, when the system is stopped, electric charge in capacitor C 1 is discharged to auxiliary equipment power storage device B 2 using bidirectional DC/ DC converter 40 .
+
+[0049] On this occasion, ECU 50 diagnoses whether or not relay SMR 1 is welded in conjunction with the discharge of capacitor C 1 using bidirectional DC/ DC converter 40 , through a method described later.
+
+[0050] FIG. 2 is a flow chart of control by ECU 50 shown in FIG. 1 when the system is started up. The process of the flow chart is invoked from a main routine and executed at regular time intervals or every time when a prescribed condition is satisfied.
+
+[0051] Referring to FIG. 2 , ECU 50 determines whether or not the ignition key is turned to the ON position based on signal IG from the ignition key (step S 10 ). When ECU 50 determines that the ignition key is not turned to the ON position (NO in step S 10 ), ECU 50 terminates the process without performing a series of subsequent steps.
+
+[0052] When ECU 50 determines in step S 10 that the ignition key is turned to the ON position (YES in step S 10 ), ECU 50 generates signal CTL 2 and supplies it to bidirectional DC/ DC converter 40 . Thereby, bidirectional DC/ DC converter 40 is driven, and charging (precharging) of capacitor C 1 from auxiliary equipment power storage device B 2 is started. On this occasion, relays SMR 1 and SMR 2 of system main relay 10 are both off, and no electric charge is supplied from main power storage device B Ito capacitor C 1 . Then, ECU 50 activates signal CTL 2 until voltage VL reaches a preset voltage Vth 1 (step S 20 ).
+
+[0053] Voltage Vth 1 is determined based on an inrush current specification of system main relay 10 . Specifically, a level of voltage VL capable of turning on system main relay 10 can be determined based on a specification for an inrush current that may damage system main relay 10 and circuit impedance. Accordingly, voltage Vth 1 is determined to be higher than the voltage capable of turning on the relay.
+
+[0054] When voltage VL reaches voltage Vth 1 , ECU 50 deactivates signal CTL 2 to stop bidirectional DC/DC converter 40 (step S 30 ). Next, ECU 50 activates signal SE 1 to turn on relay SMR 1 (step S 40 ). Then, ECU 50 determines whether or not voltage VL exceeds a voltage Vth 2 (step S 50 ). Voltage Vth 2 is a threshold voltage for determining whether or not relay SMR 2 , which is off, is welded. Voltage Vth 2 is set between voltage Vth 1 and voltage VB.
+
+[0055] When it is determined in step S 50 that voltage VL is not more than voltage Vth 2 (NO in step S 50 ), it is determined that relay SMR 2 is off in a normal manner, and ECU 50 activates signal SE 2 to turn on relay SMR 2 (step S 60 ). Thereby, electric charge is supplied from main power storage device B 1 to capacitor C 1 , and capacitor C 1 is charged to voltage VB.
+
+[0056] No inrush current is generated when relay SMR 2 is turned on in step S 60 , because voltage VL (voltage Vth 1 ) is higher than the voltage capable of turning on the relay. Before relay SMR 2 is turned on in step S 60 , bidirectional DC/ DC converter 40 may be driven to charge capacitor C 1 to voltage VB.
+
+[0057] On the other hand, when it is determined in step S 50 that voltage VL exceeds voltage Vth 2 (YES in step S 50 ), it is determined that relay SMR 2 , which is off, is welded, and ECU 50 determines that relay SMR 2 is abnormal (step S 70 ).
+
+[0058] FIG. 3 is a timing chart of the main signals and voltage VL when the system is started up. Referring to FIG. 3 , when the ignition key is turned to the ON position at a time point t 0 , bidirectional DC/ DC converter 40 is driven, and charging (precharging) of capacitor C 1 from auxiliary equipment power storage device B 2 is started.
+
+[0059] When voltage VL reaches voltage Vth 1 at a time point t 1 , bidirectional DC/ DC converter 40 is once stopped, and relay SMR 1 is turned on. On this occasion, if relay SMR 2 is off in a normal manner, no electric charge is supplied from main power storage device B 1 to capacitor C 1 , and thus there is no increase in voltage VL (a solid line) even when relay SMR 1 is turned on.
+
+[0060] On the other hand, if relay SMR 2 is welded, electric charge is supplied from main power storage device B 1 to capacitor C 1 when relay SMR 1 is turned on, causing an increase in voltage VL (a dashed line). When voltage VL exceeds voltage Vth 2 , it is determined that relay SMR 2 is abnormal.
+
+[0061] When it is determined that relay SMR 2 is normal, relay SMR 2 is turned on at a time point t 2 , and capacitor C 1 is charged (precharged) to voltage VB.
+
+[0062] Whether or not relay SMR 1 is welded is diagnosed when the system is stopped.
+
+[0063] FIG. 4 is a flow chart of control by ECU 50 shown in FIG. 1 when the system is stopped. The process of the flow chart is also invoked from the main routine and executed at regular time intervals or every time when a prescribed condition is satisfied.
+
+[0064] Referring to FIG. 4 , ECU 50 determines whether or not the ignition key is turned to the OFF position based on signal IG (step S 110 ). When ECU 50 determines that the ignition key is not turned to the OFF position (NO in step S 110 ), ECU 50 terminates the process without performing a series of subsequent steps.
+
+[0065] When ECU 50 determines in step S 110 that the ignition key is turned to the OFF position (YES in step S 110 ), ECU 50 deactivates signal SE 1 to turn off relay SMR 1 (step S 120 ). Next, ECU 50 generates signal CTL 1 and supplies it to bidirectional DC/ DC converter 40 . Thereby, bidirectional DC/ DC converter 40 is driven, and discharging from capacitor C 1 to auxiliary equipment power storage device B 2 is started (step S 130 ).
+
+[0066] During the discharging from capacitor C 1 , ECU 50 determines whether or not voltage VL falls below a voltage Vth 3 (step S 140 ). Voltage Vth 3 is a threshold voltage for determining whether or not relay SMR 1 , which is off, is welded. Voltage Vth 3 is set to a level lower than voltage VB.
+
+[0067] When it is determined in step S 140 that voltage VL falls below voltage Vth 3 (YES in step S 140 ), ECU 50 determines that relay SMR 1 is off in a normal manner. Then, when voltage VL falls below a voltage 5V indicating that capacitor C 1 has been fully discharged (YES in step S 150 ), ECU 50 deactivates signal CTL 1 to stop bidirectional DC/DC converter 40 (step S 160 ). Thereafter, ECU 50 deactivates signal SE 2 to turn off relay SMR 2 (step S 170 ), completing a series of steps.
+
+[0068] On the other hand, when it is determined in step S 140 that voltage VL does not fall below voltage Vth 3 (NO in step S 140 ), it is determined that relay SMR 1 , which is off, is welded, and ECU 50 determines that relay SMR 1 is abnormal (step S 180 ). Then, ECU 50 advances the process to step S 170 .
+
+[0069] FIG. 5 is a timing chart of the main signals and voltage VL when the system is stopped. Referring to FIG. 5 , when the ignition key is turned to the OFF position at a time point t 1 , relay SMR 1 is turned off. Then, bidirectional DC/ DC converter 40 is driven, and discharging from capacitor C 1 to auxiliary equipment power storage device B 2 is started.
+
+[0070] If relay SMR 1 is off in a normal manner, voltage VL is decreased after time point t 1 , and when voltage VL falls below voltage Vth 3 , it is determined that relay SMR 1 is normal. Thereafter, when voltage VL falls below voltage 5V (not shown) at a time point t 2 , bidirectional DC/ DC converter 40 is stopped, and relay SMR 2 is turned off.
+
+[0071] As described above, in the first embodiment, precharging of capacitor C 1 is divided into two stages. Capacitor C 1 is charged to voltage Vth 1 using bidirectional DC/ DC converter 40 in the first stage, and thereafter it is diagnosed whether or not relay SMR 2 is welded. As a result, a voltage difference between main power storage device B 1 and capacitor C 1 during the diagnosis on welding is suppressed, and generation of an inrush current is prevented. Consequently, according to the first embodiment, whether or not system main relay 10 is welded can be diagnosed without providing a precharge circuit such as a limiting resistor, and without generating an inrush current.
+
+[0072] Further, according to the first embodiment, since capacitor C 1 is discharged using bidirectional DC/ DC converter 40 when the system is stopped, capacitor C 1 can be discharged quickly. Furthermore, since electric charge is discharged to auxiliary equipment power storage device B 2 , waste of electric power can be suppressed. In addition, whether or not the other relay SMR 1 is welded can be diagnosed in conjunction with the discharge of capacitor C 1 using bidirectional DC/ DC converter 40 .
+
+
+SECOND EMBODIMENT
+
+[0073] A second embodiment has a configuration similar to that of the first embodiment except for the method of determining whether or not the relay is welded when the system is started.
+
+[0074] FIG. 6 is a flow chart of control by an ECU 50 A in the second embodiment when the system is started up. The process of the flow chart is also invoked from the main routine and executed at regular time intervals or every time when a prescribed condition is satisfied.
+
+[0075] Referring to FIG. 6 , the process shown in the flow chart includes steps S 52 and S 54 instead of step S 50 in a series of steps shown in FIG. 2 . Specifically, when the first stage precharging is performed in step S 20 and relay SMR 1 is turned on in step S 40 , ECU 50 A generates signal CTL 2 , supplies it to bidirectional DC/ DC converter 40 , and activates signal CTL 2 until when voltage VL reaches voltage VB (step S 52 ).
+
+[0076] During the second stage precharging in step S 52 , ECU 50 A measures a time period Δt from when relay SMR 1 is turned on to when voltage VL reaches voltage VB. Then, ECU 50 A determines whether or not time period Δt is shorter than a preset threshold time period ΔTth (step S 54 ).
+
+[0077] Threshold time period ΔTth is set to be shorter than a charging time period expected to take when capacitor C 1 is charged from voltage Vth 1 to voltage VB using bidirectional DC/ DC converter 40 . For example, taking a measurement error of time period Δt into consideration, threshold time period ΔTth is set to be shorter than the expected charging time period by the error.
+
+[0078] When it is determined in step S 54 that time period Δt is not less than threshold time period ΔTth (NO in step S 54 ), it is determined that relay SMR 2 is off in a normal manner, and ECU 50 A advances the process to step S 60 .
+
+[0079] On the other hand, when it is determined in step S 54 that time period Δt is shorter than threshold time period ΔTth (YES in step S 54 ), it is determined that relay SMR 2 , which is off, is welded and thereby electric charge is supplied from main power storage device B 1 to capacitor C 1 and causes an increase in voltage VL in a short period of time. Then, ECU 50 A advances the process to step S 70 .
+
+[0080] After the ignition key is turned on, capacitor C 1 may be precharged continuously until voltage VL reaches voltage VB, and relay SMR 1 may be turned on when voltage VL reaches voltage Vth 1 . However, taking a delay in the operation of relay SMR 1 into consideration, it is preferable to once precharge capacitor C 1 to voltage Vth 1 , turn on relay SMR 1 , and start the second stage precharging, as described above.
+
+[0081] Other functions of ECU 50 A are the same as those of ECU 50 in the first embodiment.
+
+[0082] FIG. 7 is a timing chart of the main signals and voltage VL when the system is started up in the second embodiment. Referring to FIG. 7 , when the ignition key is turned to the ON position at a time point to, bidirectional DC/ DC converter 40 is driven, and charging (precharging) of capacitor C 1 from auxiliary equipment power storage device B 2 is started.
+
+[0083] When voltage VL reaches voltage Vth 1 at a time point t 1 , bidirectional DC/ DC converter 40 is once stopped. Then, relay SMR 1 is turned on at a time point t 2 , and bidirectional DC/ DC converter 40 is driven again. On this occasion, if relay SMR 2 is off in a normal manner, capacitor C 1 is charged by bidirectional DC/ DC converter 40 , and charging of capacitor C 1 is terminated at a time point t 3 (a solid line).
+
+[0084] On the other hand, if relay SMR 2 is welded, electric charge is supplied from main power storage device B 13 to capacitor C 1 when relay SMR 1 is turned on, and voltage VL is immediately increased to voltage VB (a dashed line). Therefore, time period Δt from when relay SMR 1 is turned on to when voltage VL reaches voltage VB is measured, and when time period Δt is significantly shorter than a time period (t 3 −t 2 ) generally taken when relay SMR 2 is normal, it is determined that relay SMR 2 is abnormal.
+
+[0085] Thereafter, when voltage VL reaches voltage VB at time point t 3 and it is determined that relay SMR 2 is normal, relay SMR 2 is turned on at a time point t 4 .
+
+[0086] As described above, in the second embodiment, whether or not relay SMR 2 is welded is diagnosed while capacitor C 1 is precharged. Specifically, in the first embodiment, precharging of capacitor C 1 is stopped during the diagnosis on welding of relay SMR 2 , and if there is no increase in voltage VL, it is determined that relay SMR 2 is normal. In contrast, in the second embodiment, whether or not relay SMR 2 is welded is diagnosed based on a time period for which voltage VL is increased during the second stage precharging. Therefore, in comparison with the first embodiment, system startup time can be shortened.
+
+[0087] Although it has been described in the embodiments described above that ECU 50 or 50 A monitors voltage VL and bidirectional DC/ DC converter 40 operates based on signals CTL 1 and CTL 2 supplied from ECU 50 or 50 A, ECU 50 or 50 A may set a target voltage (such as voltage Vth 1 or voltage VB) for bidirectional DC/ DC converter 40 , and bidirectional DC/ DC converter 40 may control voltage VL to be the target voltage.
+
+[0088] Further, although it has been described in the embodiments described above that whether or not relay SMR 1 is welded is diagnosed when the system is stopped, the diagnosis on welding of relay SMR 1 may be performed when the system is started, subsequent to the diagnosis on welding of relay SMR 2 . However, since the diagnosis on welding of relay SMR 1 involves discharging of capacitor C 1 , it is efficient to diagnose whether or not relay SMR 1 is welded when the system is stopped, at which capacitor C 1 is discharged, as in the embodiments described above.
+
+[0089] Further, although it has been described in the embodiments described above that whether or not relay SMR 2 is welded is diagnosed when the ignition key is turned on, and whether or not relay SMR 1 is welded is diagnosed when the ignition key is turned off, the diagnosis on welding of relay SMR 1 may be performed when the ignition key is turned on, and the diagnosis on welding of relay S 2 is performed when the ignition key is turned off.
+
+[0090] Further, although it has been described above that load driving device 100 includes up- converter 20 , the present invention is also applicable to a load driving device not including up- converter 20 .
+
+[0091] In the above description, main power storage device B 1 corresponds to a “direct current power supply” in the present invention, and capacitor C 1 corresponds to a “capacitive element” in the present invention. Further, power supply line PL 1 and ground line SL 1 correspond to a “second power line” and a “first power line” in the present invention, respectively, and relays SMR 1 and SMR 2 correspond to a “second relay” and a “first relay” in the present invention, respectively. Furthermore, bidirectional DC/ DC converter 40 corresponds to a “bidirectional converter” in the present invention, and ECUs 50 and 50 A each correspond to a “control device” in the present invention.
+
+[0092] It should be understood that the embodiments herein disclosed are by way of illustration in all respects and not to be taken by way of limitation. The scope of the present invention is defined not by the above description of the embodiments but by the appended claims, and is intended to include all the modifications within the meaning and the scope equivalent to those of the claims.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A power supply control device, comprising:
+    a direct current power supply;
+    a first relay connected between one electrode of said direct current power supply and a first power line;
+    a second relay connected between the other electrode of said direct current power supply and a second power line;
+    a capacitive element connected between said first and second power lines;
+    a bidirectional converter connected between said first and second power lines in parallel with said capacitive element;
+    a voltage detection device detecting a voltage across said capacitive element;
+    and a control device controlling said bidirectional converter to charge said capacitive element using said bidirectional converter, said control device dividing charging of said capacitive element into two stages, controlling said bidirectional converter to charge said capacitive element to a prescribed voltage lower than a voltage of said direct current power supply in a first stage, thereafter turning said first and second relays to an off state and an on state, respectively, determining whether or not said first relay is welded based on a change in a detected voltage value from said voltage detection device at that time.
+
+2. The power supply control device according to claim 1 , wherein said prescribed voltage is set to a value higher than an upper limit of a voltage at which an inrush current is generated due to a voltage difference between said direct current power supply and said capacitive element when both of said first and second relays are turned on.
+
+3. The power supply control device according to claim 1 , wherein when said detected voltage value exceeds a first threshold voltage set between said prescribed voltage and the voltage of said direct current power supply, said control device determines that said first relay is welded.
+
+4. The power supply control device according to claim 1 , wherein said control device turns said first and second relays to an off state and an on state, respectively, controls said bidirectional converter again to charge said capacitive element to the voltage of said direct current power supply, and determines, when a time period taken for said detected voltage value to reach the voltage of said direct current power supply is shorter than a defined threshold time period, that said first relay is welded.
+
+5. The power supply control device according to claim 1 , wherein after said capacitive element is charged to a level of the voltage of said direct current power supply in a second stage subsequent to said first stage, said control device turns said first and second relays to an on state and an off state, respectively, controls said bidirectional converter to discharge said capacitive element, and further determines whether or not said second relay is welded based on a change in said detected voltage value at that time.
+
+6. The power supply control device according to claim 5 , wherein when said detected voltage value does not fall below a second threshold voltage set to a level lower than the voltage of said direct current power supply, said control device determines that said second relay is welded.
+
+7. A method of detecting abnormality of a relay in a power supply device, said power supply device including:
+    a direct current power supply;
+    a first relay connected between one electrode of said direct current power supply and a first power line;
+    a second relay connected between the other electrode of said direct current power supply and a second power line;
+    a capacitive element connected between said first and second power lines;
+    a bidirectional converter connected between said first and second power lines in parallel with said capacitive element;
+    and a voltage detection device detecting a voltage across said capacitive element, said method of detecting abnormality comprising the steps of: driving said bidirectional converter to charge said capacitive element to a prescribed voltage lower than a voltage of said direct current power supply;
+    turning said first and second relays to an off state and an on state, respectively, after said capacitive element is charged to said prescribed voltage;
+    and determining whether or not said first relay is welded based on a change in a detected voltage value from said voltage detection device.
+
+8. The method of detecting abnormality according to claim 7 , wherein said prescribed voltage is set to a value higher than an upper limit of a voltage at which an inrush current is generated due to a voltage difference between said direct current power supply and said capacitive element when both of said first and second relays are turned on.
+
+9. The method of detecting abnormality according to claim 7 , wherein, in the step of determining whether or not said first relay is welded, when said detected voltage value exceeds a first threshold voltage set between said prescribed voltage and the voltage of said direct current power supply, it is determined that said first relay is welded.
+
+10. The method of detecting abnormality according to claim 7 , further comprising the step of turning said first and second relays to an off state and an on state, respectively, and controlling said bidirectional converter again to charge said capacitive element to the voltage of said direct current power supply, wherein, in the step of determining whether or not said first relay is welded, when a time period taken for said detected voltage value to reach the voltage of said direct current power supply is shorter than a defined threshold time period, it is determined that said first relay is welded.
+
+11. The method of detecting abnormality according to claim 7 , further comprising the steps of:
+    charging said capacitive element to a level of the voltage of said direct current power supply after the step of determining whether or not said first relay is welded;
+    turning said first and second relays to an on state and an off state, respectively, after said capacitive element is charged;
+    driving said bidirectional converter to discharge said capacitive element;
+    and determining whether or not said second relay is welded based on a change in said detected voltage value when said capacitive element is discharged.
+
+12. The method of detecting abnormality according to claim 11 , wherein, in the step of determining whether or not said second relay is welded, when said detected voltage value does not fall below a second threshold voltage set to a level lower than the voltage of said direct current power supply, it is determined that said second relay is welded.

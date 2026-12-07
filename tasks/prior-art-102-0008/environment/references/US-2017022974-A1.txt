@@ -1,0 +1,221 @@
+Publication Number: US-2017022974-A1
+Title: Operating wind turbines
+Publication Date: 2017-01-26
+Filing Date: 2016-07-18
+Priority Date: 2015-07-20
+Application Number: US:15/212,584
+Inventors: Sergi ROMA
+Assignee: Alstom Renewable Technology
+
+======================================================================
+ABSTRACT
+======================================================================
+Methods are provided of operating first and second wind turbines in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine. These methods include determining parameters of the wind at first wind turbine and at second wind turbine. These methods further include determining a value of a parameter of a previously determined wake model to determine a current wake model. This value is determined based on the parameters of the wind at first wind turbine and at second wind turbine. These methods still further include optimizing the operation of the first and second wind turbines based on the current wake model. Control systems are also provided which are suitable for performing any of the methods of operating wind turbines. Wind farms are also provided including any of the control systems.
+
+======================================================================
+DESCRIPTION
+======================================================================
+BACKGROUND
+
+[0001] The present disclosure relates to methods of operating a first wind turbine and a second wind turbine in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine. The present disclosure further relates to control systems for operating a plurality of wind turbines, and to wind farms including any of such control systems.
+
+[0002] Modern wind turbines are commonly used to supply electricity into the electrical grid. Wind turbines generally include a rotor with a rotor hub and a plurality of blades. The rotor is set into rotation under the influence of the wind on the blades. The rotation of a rotor shaft drives a generator rotor either directly (“directly driven”) or through the use of a gearbox. The gearbox (if present), the generator and other systems are usually mounted in a nacelle on top of a wind turbine tower.
+
+[0003] Wind turbines are often grouped together in so-called wind farms. In the present disclosure, a wind farm is to be regarded as a cluster of two or more wind turbines. In a wind farm there may be a relatively short distance between wind turbines. Thus, action of the wind on one wind turbine may produce a wake which may be received by another wind turbine. A wake received by a wind turbine may cause loads (particularly vibrations) and/or a reduction of electrical power production in this wind turbine. These loads may damage components of the wind turbine, and this damage may reduce the life and/or the performance of the wind turbine. Therefore, in a wind farm, monitoring is carried out in order to determine possible wake situations and the wind turbines are operated in order to minimize negative effects caused by the wakes.
+
+[0004] Currently, it is known that some wake management strategies are defined by simulating operational conditions (e.g. loads, generated power, etc.) for a theoretical layout and parameters of the wind. For every wind turbine in the layout, a set of adjustments in the operation of the wind turbine (e.g. stops, curtailments) is defined for predetermined wind directions in order to perform an operation of the wind turbine as optimal as possible. Optimal operation may be in terms of e.g. producing maximum power, minimizing loads, etc. depending on the main goal pursued at each moment. These adjustments are entered in a control system (e.g. a SCADA control system) which applies them in the wind farm by e.g. sending suitable control signals to e.g. the corresponding pitch systems, brakes, etc.
+
+[0005] An optimizing algorithm may be used to improve the performance of at least part of the wind farm based on the interaction between wind turbines. Wake effects may be detected and evaluated by using one or more theoretical wake models including empirical factors (parameters, constants, etc.) which are predefined based on previous experience at existing wind farms (e.g. from operational data collected from before installation of the wind farm). This way of computing wakes may produce results that greatly diverge from what is actually happening between wind turbines due to variations of characteristics of the environment. For instance, the air density may vary, the geography may change due to e.g. trees growing and/or constructions erected in the vicinity of the wind turbines, etc. Furthermore, the models themselves, which are based on existing wind farms, may not be appropriate for the wind farm under consideration as particular conditions of the existing wind farms may not be applicable. This divergence may cause deficient operation of the wind turbines and the wind farm as a whole.
+
+[0006] It is an object of the present disclosure to provide methods and systems for operating wind turbines that at least partially reduce at least one of the aforementioned drawbacks, leading to improved performance of the wind turbines as a whole.
+
+
+BRIEF DESCRIPTION
+
+[0007] In a first aspect, a method is provided of operating a first wind turbine and a second wind turbine in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine. The method includes determining one or more parameters of the wind at the first wind turbine, and determining one or more parameters of the wind at the second wind turbine.
+
+[0008] The method further includes determining a value of a parameter of a theoretical wake model to determine a current wake model. This value is determined based on the one or more parameters of the wind at the first wind turbine, and on the one or more parameters of the wind at the second wind turbine. The method still further includes optimizing the operation of the first and second wind turbines based on the current wake model.
+
+[0009] In some examples, the method may further include determining a divergence between a previously determined wake model and the current wake model, and verifying whether the divergence exceeds a predefined threshold. In the case of a negative result of the verification, the previously determined wake model may be taken as the current wake model.
+
+[0010] The previously determined wake model may be either a wake model determined in a previous execution (or iteration) of the method (i.e. based on real parameters of the wind at the first and second wind turbines) or a baseline wake model. For example, the previously determined wake model may be the wake model that has been determined most recently in a preceding execution (or iteration) of the method.
+
+[0011] The baseline wake model may refer to a wake model that has been predetermined based on data other than real parameters of the wind (at the first and second wind turbines) because e.g. no execution of the method has still been performed. The baseline wake model may have been determined based on e.g. data from other wind farms. Once a first execution (or iteration) of the method has been performed, the baseline wake model may not be used anymore. In this case, a wake model determined in a previous iteration or execution of the method may be used instead of the baseline wake model.
+
+[0012] Determining parameters of the wind at first and second wind turbines may include determining wind speed and/or wind turbulence and/or wind direction at first and second wind turbines. Other parameters are also possible.
+
+[0013] Obtained wind speeds may be used to calculate a value of wind speed deficit, which may be compared to a wind speed deficit obtained from a wake model such as e.g. Jensen model. Similarly, obtained wind turbulences may be used to calculate a value of added wind turbulence, which may be compared to an added turbulence obtained from a wake model such as e.g. Frandsen model.
+
+[0014] The current wake model may be determined from a theoretical wake model based on real operational data (parameters of the wind) determined at first and second wind turbines participating in the wake. The real operational data may include e.g. wind speed at first and second wind turbines, from which a real speed deficit may be calculated. A theoretical wake model may include an analytical function expressing the speed deficit depending on a factor (or constant). Determining the current wake model may include calculating a value for the factor/constant that makes the analytical function (of the theoretical wake model) to produce a speed deficit substantially equal to the “measured” real speed deficit. Hence, the current wake model may be seen as a particular version of the theoretical wake model including the recalculated factor/constant. Which parameter or property of the wind is to be taken into account depends on the theoretical model used for describing wake behaviour.
+
+[0015] For example, Jensen model includes an analytical function mathematically expressing the speed deficit depending on variables, such as e.g. rotor diameter and thrust coefficient, and on a predefined decay constant. A new value for the decay constant of the Jensen model may be calculated that produces the real speed deficit calculated from the real wind speeds measured at first and second wind turbines. Other theoretical wake models may include other analytical functions including other empirical factors or constants that may also be recalculated based on real parameters of the wind. For instance, Frandsen turbulence model includes an analytical function mathematically expressing added wind turbulence. Other wake models that can be used in the context of the suggested method are e.g. Larsen model and Ainslie model.
+
+[0016] These theoretical wake models (Jensen, Frandsen, Larsen, Ainslie, etc.) are well known in the technical field of the present disclosure, so no further details will be provided herein about them.
+
+[0017] The proposed method of operating first and second wind turbines is based on determining a current wake model depending on real parameters of the wind measured at first and second wind turbines. Then, the current wake model may be inputted in an optimization process to optimize the operation of the wind turbines. An aspect of the method may thus be that wind turbines are operated more optimally because wake is modeled depending on real operational data (parameters of the wind) rather than on predefined data. In some examples, determining a current wake model describing the behaviour of a wake in a certain wind farm may be done in real-time.
+
+[0018] At least some of the parameters of the wind at any of the first and second wind turbines may be determined depending on one or more measurements from a LIDAR associated with the wind turbine. The LIDAR may be arranged in the vicinity of the wind turbine in e.g. a frontal position, such that parameters of the wind received by the wind turbine may be reliably measured.
+
+[0019] At least some of the parameters of the wind at any of the first and second wind turbines may also be determined depending on one or more operational characteristics of the wind turbine. These operational characteristics may include at least one of: pitch angle, yaw angle, rotor speed, rotor torque and generated power. Wind turbines may include sensors configured to obtain measures that permit determining such operational characteristics when required.
+
+[0020] At least some of the parameters of the wind at any of the first and second wind turbines may also be determined depending on one or more loads measured at the wind turbine. Wind turbines may include load sensors through which the load measurements are obtained.
+
+[0021] A particular wind parameter may be determined through any one of the previously described manners or through a combination thereof. In this latter case, the different values obtained for the wind parameter may be averaged such that a more reliable value of the parameter is obtained. The different values of the parameter may be suitably weighted in the averaging depending on an estimated reliability of the algorithm used to determine every value of the wind parameter.
+
+[0022] According to examples, the first and second wind turbines may be operated by controlling one or more operational parameters of the wind turbine. Optimum values of the operational parameters (to be controlled) may be obtained either from one or more matrices (or lookup tables), or from one or more functions, or from a combination of both. Optimum values of the operational parameters may be those that maximize parameters of an optimization objective depending on parameters of the current wake model. For example, optimum values of the operational parameters may be those that maximize e.g. the generation of power or the reduction of loads depending on the current wake model.
+
+[0023] In some examples, methods of operating a plurality of wind turbines may be provided. These methods may include detecting one or more pairs of the wind turbines having a first wind turbine and a second wind turbine in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine. These methods may further include operating, for at least some of the detected pairs of wind turbines, the first and second wind turbines of the pair of wind turbines by performing any of the methods of operating first and second wind turbines described before. At least one of the pairs of wind turbines may be detected depending on a previously determined wake model for the first and second wind turbines of the pair of wind turbines, so that the detection may be based on more real data and therefore may be more reliable. The previously determined wake model may be the wake model determined in the most recent execution (or iteration) of the method.
+
+[0024] In a second aspect, control systems are provided for operating a plurality of wind turbines which e.g. may be comprised in a wind farm. These control systems include a processor and a memory. The memory stores computer executable instructions that, when executed, cause the processor to perform any of the previous methods of operating a plurality of wind turbines.
+
+[0025] In a third aspect, wind farms are provided including a plurality of wind turbines and any one of the previously described control systems.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0026] Non-limiting examples of the present disclosure will be described in the following, with reference to the appended drawings, in which:
+
+[0027] FIG. 1 is a schematic representation of an example of a wind farm.
+
+[0028] FIG. 2A is a schematic representation of a wake situation between first and second wind turbines wherein wind speed deficit is caused on second wind turbine.
+
+[0029] FIG. 2B is a schematic representation of a wake situation between first and second wind turbines wherein added wind turbulence is caused on second wind turbine.
+
+[0030] FIG. 3 is a flow chart of an example of a method of operating a plurality of wind turbines.
+
+
+DETAILED DESCRIPTION
+
+[0031] FIG. 1 is a schematic representation of a wind farm according to an example. This wind farm may include a plurality of wind turbines T 1 -T 8 , which are conceptually represented in the figure as circles. Each or some of these wind turbines may have different types of sensors (not shown) such as e.g. load sensors, LIDARs, yaw sensors, etc. The wind farm may also include an example of a control system 10 for operating all or part of the wind turbines T 1 -T 8 as a whole. The wind turbines T 1 -T 8 may be theoretically distributed within the wind farm according to a theoretical layout. In some examples, a met pole may be included in the wind park for measuring wind and ambient conditions (e.g. temperature, wind direction, turbulence, wind speed, humidity etc.).
+
+[0032] The control system 10 may be connected 12 with the wind turbines T 1 -T 8 , such that the control system 10 may receive measurements (e.g. load measurements, wind measurements, yaw measurements, etc.) from sensors associated with some or all of the wind turbines T 1 -T 8 . The control system 10 may also send, through the connection 12 , proper signals (e.g. set points) to the wind turbines T 1 -T 8 for adjusting their operation as a whole. The control system 10 may include a memory and a processor. The memory may store computer program instructions executable by the processor. The instructions may include functionality to execute one or more examples of a method of operating a plurality of wind turbines, which are described in other parts of the description. The control system 10 may further include a repository 11 for obtaining and storing data related to wind turbines T 1 -T 8 , such as e.g. the layout of the wind farm, distances between wind turbines, dimensions of the wind turbines, theoretical wake models, control strategies, etc.
+
+[0033] Each or some of the wind turbines T 1 -T 8 may have an individual controller configured to operate the wind turbine depending on individual parameters and control signals (set points) received from the control system 10 . These individual controllers may control operational parameters (pitch angle, rotor speed, rotor torque, etc.) of the wind turbine in such a way that set points from the control system 10 and individual requirements are satisfied.
+
+[0034] FIG. 2A is a schematic representation of a wind farm similar to the one of FIG. 1 , wherein a wake situation/scenario is illustrated between first and second wind turbines resulting in a wind speed deficit. In this figure, it is shown that presence of the wind turbine T 8 may affect the wind 200 so that a wake 205 is generated that affects the wind turbine T 7 . Thus, wind passing through the rotor of the wind turbine T 8 is shown suffering a reduction of its speed 202 . Wind passing surrounding the rotor of wind turbine T 8 is shown maintaining its wind speed substantially unchanged 201 , but this is not necessarily the case.
+
+[0035] The wind with substantially unchanged speed 203 is shown passing surrounding the rotor of wind turbine T 7 . The wind with reduced speed 204 is shown influencing the rotor of the wind turbine T 7 , such that e.g. less power is generated by the wind turbine T 7 . An excessively reduced wind speed 204 may cause the stop of the wind turbine T 7 . An objective of an example of a method of operating first and second wind turbines T 7 , T 8 may be maximizing power generation by the wind turbines T 7 , T 8 as a whole, and this may be achieved by e.g. avoiding the stop of the wind turbines T 7 , T 8 . Taking this aim into account, the method may suitably vary the operation of the wind turbine T 8 in such a way that the wind speed 204 is less reduced so that the stop of the wind turbine T 7 is avoided. Turbines T 7 , T 8 may thus be operated by the proposed method in such a way that their performance is improved as a whole.
+
+[0036] Jensen model is an example of theoretical wake model which describes the wind speed deficit schematically illustrated by FIG. 2A .
+
+[0037] FIG. 2B is a schematic representation of a wind farm similar to the one of FIG. 1 , wherein a turbulence increase (added turbulence) is illustrated between first and second wind turbines as a result of the wake effect. It is shown that the presence of the wind turbine T 8 may affect the wind 206 so that a wake 211 is generated that affects the wind turbine T 7 . The wind 206 is represented with a certain level of turbulence through slightly wavy arrows. Wind passing through the rotor of the wind turbine T 8 is shown with an increased turbulence 208 . Wind passing surrounding the rotor of the wind turbine T 8 is shown maintaining its level of turbulence substantially unchanged 207 , but this is not necessarily the case.
+
+[0038] The wind without added turbulence 209 is shown passing surrounding the rotor of the wind turbine T 7 . The wind with added turbulence 210 is shown influencing the rotor of the wind turbine T 7 , such that e.g. higher loads are suffered by the wind turbine T 7 . Excessively increased wind turbulence 210 may cause too high loads on the wind turbine T 7 and its individual operation may be varied accordingly with the aim of reducing such loads. This variation of the individual operation may cause a reduction of power generation or even the stop of the wind turbine T 7 . An objective of an example of a method of operating first and second wind turbines T 7 , T 8 may be maximizing power generation by the wind turbines T 7 , T 8 as a whole. This objective may be achieved by avoiding the reduction of power generation by wind turbine T 7 and/or the stop of the wind turbine T 7 . Taking this goal into account, the method may cause operation of the wind turbine T 8 in such a way that e.g. the added turbulence 208 and its affectation on the wind turbine T 7 are attenuated. Turbines T 7 , T 8 may thus be operated by the proposed method in such a way that their performance is improved as a whole. Alternatively, an objective of an example of a method of operating first and second wind turbines T 7 , T 8 may be limiting loads suffered by T 7 .
+
+[0039] Frandsen model is an example of theoretical wake model which models the effect of added turbulence schematically illustrated by FIG. 2B .
+
+[0040] FIG. 3 is a flow chart of an example of a method of operating a wind farm according to an implementation. The method may be initiated at initial block 300 which may be triggered upon reception of a user request, as a result of an automatic triggering, upon detection of a triggering condition, etc.
+
+[0041] At block 301 , parameters representative of weather conditions at the wind farm site may be obtained from a reference mast or similar arranged at wind farm level. Parameters of the wind (speed and direction) may be systematically measured and obtained, whereas other parameters (wind turbulence, temperature or density) might optionally also be acquired.
+
+[0042] These data may be stored in a Database (DB) 315 for later use, such as e.g. for empirical analysis of wind farm data. If just a short time has elapsed since the last execution of block 301 , recent data on parameters of the wind and possibly other aspects may be obtained from DB 315 instead of from the reference mast.
+
+[0043] At block 302 , wake situations in the wind farm may be identified from the ambient data obtained at block 301 and one or more surrogate models associated with the wind farm from DB 315 . Situations in that wind conditions (i.e. wind speed and wind direction) are such that a first wind turbine causes a wake affecting a second wind turbine may be detected by processing data from block 301 and data from DB 315 . Surrogate model may include geometrical data, i.e. layout of the wind farm including distribution of wind turbines, distances between wind turbines, dimensions of wind turbines, etc. Surrogate model may further include wake model(s) that can be used to model and estimate presence and relevance of wake situations substantially in real time.
+
+[0044] As commented in other parts of the description, a theoretical wake model may include parameters characterizing e.g. wind turbines and their distribution, and empirical factors theoretically conditioning the occurrence and magnitude of wakes. The empirical factors may be predefined based on previous experience (empirical data) from known wind farms, thus resulting in a baseline wake model. Block 302 may produce a set of pairs of wind turbines with a wake between them which may distort the operation and power generation of the wind farm as a whole.
+
+[0045] Alternatively to using the baseline wake model, a wake model determined in a previous execution of the method may be retrieved from DB 315 and used instead of the baseline wake model for identifying wake situations. A previous execution (or iteration) of the proposed method may have produced a wake model from current real wind data determined at first and second wind turbines and may have stored the previously determined wake model in DB 315 for later use. The wake model retrieved from DB 315 may be the one generated most recently for the first and second wind turbines that are being processed. In that sense, note that different areas of a wind farm may have varying characteristics, so different wake models may be applicable to each of those differentiated areas.
+
+[0046] At block 303 , one of the pairs of wind turbines detected at previous block 302 may be selected to be processed in subsequent blocks.
+
+[0047] At block 304 , one or more wind parameters may be determined at first wind turbine which is creating the wake. At block 305 , one or more wind parameters may be determined at second wind turbine which is receiving the wake. In both blocks 304 , 305 , the one or more wind parameters may include one of the wind speed, wind turbulence and wind direction.
+
+[0048] Wind speed and/or wind turbulence at a wind turbine may be determined depending on measurements from a LIDAR associated with the wind turbine. Individual controller of a wind turbine may operate the wind turbine by controlling operational parameters such as e.g. pitch angle, yaw angle, rotor speed, torque and generated power based on measurements obtained at the wind turbine. Wind speed and/or wind turbulence may be indirectly determined at a wind turbine from at least some of the operational parameters controlled by the individual controller of the wind turbine. A wind turbine may also include load sensors for determining loads on the wind turbine. Wind speed and/or wind turbulence may be indirectly determined at a wind turbine from load measurements provided by the load sensors.
+
+[0049] At block 306 , a previously determined wake model having a parameter with a predetermined value for the first and second wind turbines may be retrieved from DB 315 . The previously determined wake model may be either a baseline wake model or a wake model determined in a previous execution or iteration of the method.
+
+[0050] At block 307 , a current wake model may be determined by calculating a value of the parameter of the theoretical wake model based on the obtained wind parameter(s) at first and second wind turbines.
+
+[0051] Based on the real wind parameter(s) determined at first and second wind turbines, a real (experimental) magnitude may be obtained. In most cases, this real magnitude may refer to wind speed deficit on the second wind turbine. As commented with respect to FIG. 2A , wind speed deficit is obtainable from the Jensen wake model. In other cases, the obtained real magnitude may refer to added wind turbulence on the second wind turbine, i.e. an amount of added turbulence received by the downwind (second) wind turbine from the upwind (first) wind turbine. As commented with respect to FIG. 2B , added wind turbulence may be determined by using the Frandsen wake model.
+
+[0052] A value of a constant or factor of the theoretical wake model may be calculated. The calculation of the constant or factor may be performed based on the real (experimental) magnitude obtained from the real wind parameter(s) determined at first and second wind turbines. In the case of using the Jensen model, the constant to be calculated may be the “decay constant” which depends on predefined data (roughness of the ground surface and height of the wind turbine tower) in the analytical function of the model. The Jensen model may thus be used to calculate the decay constant in such a way that the analytical function produces a wind speed deficit substantially equal to the obtained real magnitude of the wind speed deficit (depending on real wind speed at first and second wind turbines). This calculated decay constant may be used in subsequent calculations of the proposed method, such as e.g. those aimed at optimizing the operation of first and second wind turbines.
+
+[0053] At block 308 , the previously determined wake model (obtained from DB 315 ) and the current wake model (determined from current real wind data) may be compared.
+
+[0054] At block 309 , a verification of whether the comparison performed at block 308 produces a divergence that exceeds a predefined threshold may be performed. In case of positive result of the verification, the method may continue to block 311 at which the current wake model (determined from current real wind data) is provided to block 312 of optimizing the operation of first and second wind turbines. In case of negative result of the verification, the method may continue to block 310 at which the previously determined wake model is taken as the current wake model and therefore provided to block 312 of optimizing the operation of first and second wind turbines.
+
+[0055] At block 311 , the current wake model (determined from current real wind data) may be also provided to DB 315 for its storage, so that later executions or iterations of the method may re-use the wake model at block 306 . An aspect of this re-utilization of wake models determined in previous executions or iterations of the method is that wakes may be estimated based on more real conditions.
+
+[0056] In the case that the previously determined wake model and the current wake model (obtained from current real wind data) slightly differ from each other, the previously determined wake model may be taken as the current wake model and therefore used in subsequent calculations. Since the previously determined wake model has been already used (in previous executions of the method) its selection for subsequent calculations may require relatively less computational effort.
+
+[0057] At block 312 , operation of first and second wind turbines may be optimized taking into account the current wake model, which may have been obtained from current real wind data (at first and second wind turbines) or may be the previously determined wake model, depending on the result of the verification performed at block 309 . Optimum operating parameters, such as e.g. pitch, torque, rpms, yaw, etc. may be generated for both first and second wind turbines depending on the current wake model. The optimization may be performed depending on an objective, such as e.g. maximizing power generation, maximizing loads reduction, etc. This optimization may be performed by using matrices or look-up tables having input and output parameters. Input parameters may include those parameters characterizing the current operational state of wind turbines, the operational objective to be achieved, etc. Output parameters may include those operating parameters (pitch, torque, rpms, etc.) to be controlled for operating the wind turbine.
+
+[0058] In the case of using the Jensen wake model, the decay constant of the current wake model may be one of the input parameters such that output parameters may be determined depending on the decay constant. Any known optimizing algorithm may be used to select the most optimum output parameters according to the objective to be achieved which is represented in the matrices (or look up tables) in the form of input parameters.
+
+[0059] Alternatively to using matrices with input and output parameters, suitable analytical function(s) may be used for optimizing the operation of first and second wind turbines. In this sense, output parameters to be controlled (for operating the wind turbine) may be expressed as a function of input parameters such as e.g. factor or constant of the corresponding wake model. For example, in the case of using Jensen model, an output parameter (pitch, rpms, torque . . . ) may be expressed as a function of the decay constant and other parameters such as e.g. variables characterizing the objective to be achieved (maximum power, maximum loads reduction, . . . ). Any known optimizing algorithm may be used to optimize such analytical functions.
+
+[0060] Once optimum operating parameters have been obtained, corresponding control signals (or set points) may be sent to wind turbine actuators to operate the first and second wind turbines according to the obtained optimum operating parameters.
+
+[0061] At block 313 , a verification of whether all the pairs of wind turbines detected at block 302 have been processed (at blocks 303 - 312 ) may be performed. In case of negative result of the verification, the method may loop back to block 303 in order to select a next pair of wind turbines to be processed. In case of positive result of the verification, the method may continue to final block 314 .
+
+[0062] At block 314 , the method may end its execution. From this point, the initial block 300 may be triggered again in order to perform a new iteration or execution of the method, such that the method may continuously iterate under a given frequency, for example.
+
+[0063] Although only a number of examples have been disclosed herein, other alternatives, modifications, uses and/or equivalents thereof are possible. Furthermore, all possible combinations of the described examples are also covered. Thus, the scope of the present disclosure should not be limited by particular examples, but should be determined only by a fair reading of the claims that follow.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A method of operating a first wind turbine and a second wind turbine in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine, the method comprising:
+    determining one or more parameters of the wind at the first wind turbine;
+    determining one or more parameters of the wind at the second wind turbine;
+    based on the one or more parameters of the wind at the first wind turbine, and on the one or more parameters of the wind at the second wind turbine, determining a value of a parameter of a theoretical wake model to determine a current wake model;
+    and optimizing the operation of the first and second wind turbines based on the current wake model.
+
+2. The method of operating a first and a second wind turbine according to claim 1 , wherein determining the one or more parameters of the wind at the first wind turbine comprises determining first wind speed at the first wind turbine;
+    wherein determining the one or more parameters of the wind at the second wind turbine comprises determining second wind speed at the second wind turbine;
+    and wherein the value of the parameter of the theoretical wake model is determined depending on the first and second wind speeds denoting a wind speed deficit caused by the wake on the second wind turbine.
+
+3. The method of operating a first and a second wind turbine according to claim 1 , wherein determining the one or more parameters of the wind at the first wind turbine comprises determining first wind turbulence at the first wind turbine;
+    wherein determining the one or more parameters of the wind at the second wind turbine comprises determining second wind turbulence at the second wind turbine;
+    and wherein the value of the parameter of the theoretical wake model is determined depending on the first and second wind turbulences denoting an added wind turbulence caused by the wake on the second wind turbine.
+
+4. The method of operating a first and a second wind turbine according to claim 1 , wherein the one or more parameters of the wind at the first wind turbine are determined based on one or more measurements from a LIDAR associated with the first wind turbine, and/or the one or more parameters of the wind at the second wind turbine are determined based on one or more measurements from a LIDAR associated with the second wind turbine.
+
+5. The method of operating a first and a second wind turbine according to claim 1 , wherein the one or more parameters of the wind at the first wind turbine are determined based on one or more operational characteristics of the first wind turbine, and/or the one or more parameters of the wind at the second wind turbine are determined based on one or more operational characteristics of the second wind turbine;
+    wherein the one or more operational characteristics comprise at least one of:
+    pitch angle, yaw angle, rotor speed, rotor torque and generated power.
+
+6. The method of operating a first and a second wind turbine according to claim 1 , wherein the one or more parameters of the wind at the first wind turbine are determined based on one or more loads measured at the first wind turbine, and/or the one or more parameters of the wind at the second wind turbine are determined based on one or more loads measured at the second wind turbine.
+
+7. The method of operating a first and a second wind turbine according to claim 1 , further comprising:
+    determining a divergence between a previously determined wake model and the current wake model;
+    verifying whether the divergence exceeds a predefined threshold;
+    and in the case of a negative result of the verification, taking the previously determined wake model as the current wake model.
+
+8. The method of operating a first and a second wind turbine according of claim 7 , wherein the previously determined wake model is a wake model determined in a previous execution of determining a value of a parameter of a theoretical wake model to determine a current wake model.
+
+9. The method of operating a first and a second wind turbine according to claim 1 , wherein the first and second wind turbines are operated by controlling one or more operational parameters of the wind turbine;
+    and wherein optimizing the operation of the first and second wind turbines comprises obtaining optimum values of the operational parameters from one or more matrices or lookup tables that define possible values of the operational parameters depending on at least possible values of one or more parameters of an optimization objective and possible values of one or more parameters of the current wake model;
+    wherein the optimum values of the operational parameters are those that maximize the parameters of the optimization objective depending on the parameters of the current wake model.
+
+10. The method of operating a first and a second wind turbine according to claim 1 , wherein the first and second wind turbines are operated by controlling one or more operational parameters of the wind turbine;
+    and wherein optimizing the operation of the first and second wind turbines comprises obtaining optimum values of the operational parameters from one or more functions that define the operational parameters depending on at least one or more parameters of an optimization objective and one or more parameters of the current wake model;
+    wherein the optimum values of the operational parameters are those that maximize the parameters of the optimization objective depending on the parameters of the current wake model.
+
+11. A method of operating a plurality of wind turbines, the method comprising:
+    detecting one or more pairs of the wind turbines having a first wind turbine and a second wind turbine in a situation wherein presence of the first wind turbine affects the wind so that a wake is generated that affects the second wind turbine;
+    operating, for at least some of the detected pairs of wind turbines, the first and second wind turbines of the pair of wind turbines by performing a method of operating first and second wind turbines according to claim 1 .
+
+12. The method of operating a plurality of wind turbines according to claim 11 , wherein at least one of the pairs of wind turbines is detected using a previously determined wake model.
+
+13. A control system for operating a plurality of wind turbines, comprising a processor and a memory;
+    wherein the memory stores computer executable instructions that, when executed, cause the processor to perform a method of operating a plurality of wind turbines according to claim 12 .
+
+14. A wind farm comprising a plurality of wind turbines and a control system according to claim 13 .
+
+15. A control system for operating a plurality of wind turbines, comprising a processor and a memory;
+    wherein the memory stores computer executable instructions that, when executed, cause the processor to perform a method of operating a plurality of wind turbines according to claim 11 .
+
+16. A wind farm comprising a plurality of wind turbines and a control system according to claim 15 .
+
+17. A wind farm comprising:
+    a first wind turbine;
+    a second wind turbine;
+    and at least one processor, wherein the at least one processor is configured to: determine one or more parameters of wind at the first wind turbine;
+    determine one or more parameters of the wind at the second wind turbine;
+    based on the one or more parameters of the wind at the first wind turbine, and on the one or more parameters of the wind at the second wind turbine, determine a value of a parameter of a theoretical wake model to determine a current wake model;
+    and optimize the operation of the first and second wind turbines based on the current wake model.
+
+18. The wind farm of claim 17 , further comprising:
+    at least one LIDAR associated with at least one of the first wind turbine or the second wind turbine;
+    wherein the at least one processor is configured to at least one of determine the one or more parameters of the wind at the first wind turbine based on one or more measurements from the at least one LIDAR and/or determine the one or more parameters of the wind at the second wind turbine based on the one or more measurements from the at least one LIDAR.

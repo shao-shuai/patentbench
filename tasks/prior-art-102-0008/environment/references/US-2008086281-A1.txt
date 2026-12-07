@@ -1,0 +1,238 @@
+Publication Number: US-2008086281-A1
+Title: Control system for wind turbine
+Publication Date: 2008-04-10
+Filing Date: 2006-11-30
+Priority Date: 2006-10-10
+Application Number: US:11/606,445
+Inventors: Richard A. Santos
+Assignee: Ecotecnia SCCL
+
+======================================================================
+ABSTRACT
+======================================================================
+A control system for a wind turbine comprises: a sensor arrangement for capturing measures related to the turbine operation and fatigue accumulation; an upper level controller, which, on the basis of a statistical treatment of said measures, calculates optimized control settings at discrete points of time; a measurement module which processes said measures into instantaneous values; and a lower level controller that receives said control settings and said instantaneous values and calculates instantaneous optimal commands to control turbine actuators. The lower level controller comprises a continuous-time damage model which calculates the rate at which damage is accumulated at any time, and an optimal controller which controls operational states of the turbine, either by directly giving feedback of the instantaneous values to the actuators, or by generating a turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem.
+
+======================================================================
+DESCRIPTION
+======================================================================
+CROSS-REFERENCE TO RELATED APPLICATIONS
+
+[0001] This application claims priority to European Patent Application No. EP06122043 filed Oct. 10, 2006.
+
+
+FIELD OF THE INVENTION
+
+[0002] The present invention relates to a control system for a wind turbine that comprises a sensor arrangement for capturing measures related to the turbine activity and an upper level controller which, on the basis of a statistical treatment of said measures, calculates optimized values at discrete points of time for at least one operational state of the turbine. The invention also relates to a wind turbine comprising such a control system.
+
+[0003] The invention also relates to a method for controlling a wind turbine that comprises capturing measures related to the turbine activity and adjusting operational states of the wind turbine with turbine actuators.
+
+
+BACKGROUND OF THE INVENTION
+
+[0004] The energy output of a wind turbine depends on the rotor diameter. However, the mechanical stresses of the elements of the turbine structure (such as rotor, nacelle, and tower) increase quadratically with the rotor diameter. This is a serious drawback, especially when the wind speed is high, because larger rotors normally require lowering the switch-off speed, i.e., the wind speed over which the turbine stresses become unacceptable and the rotational speed of the rotor, and hence the turbine output, has to be decreased. Thus, it is important to control the rotor speed in order to limit the turbine structure fatigue.
+
+[0005] The conventional current wind turbine design mindset treats the wind turbine structure and the wind turbine controller as separate entities. The controller normally is used to maximize power production below rated wind speed, and in higher wind speeds it maintains constant rotor velocity and power output. The turbine mechanical structure is then designed to support a fixed lifespan subject to the predicted lifetime loads. Unfortunately, during the operational life of a wind turbine, it may be discovered that the mechanical fatigue loads are either higher than predicted or the material fatigue properties are not as durable as anticipated, resulting in a shorter than expected lifetime for the turbine.
+
+[0006] US Patent Application Publication No. US 2003/0127862 A1, which is hereby incorporated by reference to the same extent as though fully disclosed herein, discloses a control system for a wind power plant that comprises sensors for the detection of measurement values, such as rotor speed, pitch angle, or wind speed, which are used for direct or indirect quantification of the current loading and stress of the turbine occurring in dependence on the local and meteorological conditions. An electronic signal processing system is also provided, operative to the effect that the power reduction required in the optimized condition of the wind power plant will be restricted to obtain optimum long-term economical efficiency under the current operating conditions, both in cases of winds in the range of the nominal wind velocity and in cases of high wind velocities.
+
+[0007] In the art, the detected measurement values, or states, are processed into statistical data. See, for example, “The Statistical Variation of Wind Turbine Fatigue Loads”, Riso National Laboratory, Roskilde, Okla., 1998., which is incorporated herein by reference to the same extent as though fully disclosed herein. The statistical operating data are converted into statistical stress data from which a stress distribution is derived. The control process is performed when the local or meteorological conditions undergo a relatively large change, or after a turbine cycle (hysteresis loop) is completed. At these times, which typically are on the order minutes or hours or even days, optimized values of the operational parameters or states of the turbine are set according to the optimized statistical data. In this way, statistically averaged aspects of the turbine structure are considered in the control of the turbine. However, there remains a risk that mounting damage may go undetected until it has severely curtailed the lifespan of the wind turbine, or, on the other hand, the wind turbine may be running for significant periods at below the optimum power level, either of which adversely affects the economics of the turbine. Thus, a wind turbine control system that provides for optimizing the economics of the turbine both with respect to power output and turbine structure would be highly desirable.
+
+
+BRIEF SUMMARY OF THE INVENTION
+
+[0008] It is an object of the present invention to adjust the wind turbine control so as to maximize its energy output while maintaining the design life of the turbine or even extending it.
+
+[0009] The values measured by the turbine sensors are normally called states. This set of states represents the current “state” of the turbine. There are wind states and also states that may be controlled, such as:
+
+[0014] According to an aspect of the invention, the control system for a wind turbine comprises a measurement module which processes the measurements captured by the sensor arrangement into instantaneous values, and a lower level controller which receives said instantaneous values and the optimized values calculated by the upper level controller and calculates optimized values at anytime for at least one state of the turbine.
+
+[0015] Thus, the inventive control system includes a two level control design: an upper level controller followed by a lower level controller, wherein the upper level controller performs a slow optimization based on statistical analysis of the operational states and fatigue damage states of the turbine and generates discrete control system settings, and the lower level controller performs a fast optimization based on instantaneous sensor values and control system settings and generates control inputs for the turbine actuators. The lower level controller is constantly running to reduce fatigue under all conditions.
+
+[0016] Advantageously, the lower level controller comprises a continuous-time damage computing module which calculates the rate at which damage in selected parts of the turbine structure is accumulated at any time, which may be referred to as the damage rate state. The continuous-time damage computing module allows determining the actual damage the turbine is suffering at any instant of time.
+
+[0017] Preferably, the lower level controller comprises a wind turbine structural computing module which calculates a distribution of stresses in the wind turbine structure at any time, known as the stress state of the turbine. This stress distribution is input to the continuous-time damage computing module for being processed into instantaneous damage rate states.
+
+[0018] In an embodiment, the lower level controller comprises an internal load computing module which calculates a distribution of internal mechanical loads in the wind turbine structure, known as the load states of the turbine. This load distribution is input to the wind turbine structural computing module for being processed into instantaneous stress states.
+
+[0019] In an embodiment, the lower level controller comprises an aeroelastic wind turbine computing module which determines the operational states (i.e., the behavior) of the wind turbine subject to wind inflow and control inputs. The turbine operational states are input to the internal load computing module for being processed into instantaneous load states.
+
+[0020] In an embodiment, the lower level controller comprises a wind disturbance computing module which determines wind inflow upwind of the turbine, determines current wind disturbances, and calculates future predicted wind inflows and wind disturbances. The wind inflow disturbances are input to the aeroelastic wind turbine computing module for being processed into instantaneous operational states of the turbine.
+
+[0021] Preferably, at least one of said lower lever controller computing modules receives instantaneous values from the measurement module. In this way, the wind disturbance computing module may be input with instantaneous wind measurements, the aeroelastic wind turbine computing module may be input with instantaneous operational measurements, or the wind turbine structural computing module may be input with instantaneous load measurements.
+
+[0022] Advantageously, the lower level controller comprises an optimal controller which receives states from at least one of the lower lever controller computing modules. Said optimal controller directly controls the wind turbine actuators, in order to optimally follow the desired reference trajectory.
+
+[0023] In an embodiment, the optimal controller controls at least one of the operational, load, stress or damage states of the turbine by directly giving feedback of the instantaneous values to the turbine actuators. With this type of controller, the optimal control system gains are calculated offline, and the sensor signals are used for direct linear or non-linear feedback.
+
+[0024] In an embodiment, the optimal controller controls at least one of the operational, load, stress or damage states of the turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem. With this type of controller, the wind turbine aeroelastic, structural, and damage dynamics are used as an internal model within the control system. The sensors update the internal model to account for internal model errors.
+
+[0025] Advantageously, the upper level controller calculates control settings that are sent to the lower level controller, which calculates an optimum control input sequence to be sent to the turbine actuators. The control settings are, for instance, weighting matrices, reference trajectory, and system constraints, and the optimal control inputs are calculated at anytime for each of the turbine actuators.
+
+[0026] There maybe three or more weighting matrices, such as:
+
+[0030] The system constraints limit the turbine states to realizable levels. Examples maybe: limiting pitch angle between 0 and 90 degrees, limiting the generator speed to remain under a maximum level (1900 rpm for example). They may also include limiting the damage rate below a specified value.
+
+[0031] The reference trajectory defines the desired closed-loop behavior of the wind turbine states (“closed-loop behavior” means that the turbine states depend not just on time but also on the control inputs). When these trajectories are considered constant over time, they may be referred to as “set points”. For example, when the winds are high, the reference trajectory is to maintain the generator at 1800 rpm (a set point) and the low speed shaft torque constant (another set point). Another example is that the nacelle acceleration should always be zero (yet another set point).
+
+[0032] According to another aspect of the invention, the wind turbine comprises a control system with the above features disclosed in this section.
+
+[0033] According to another aspect of the invention, the method for controlling a wind turbine comprises the steps of processing the sensor measures into instantaneous values, and calculating optimized values at anytime for at least one state of the turbine on the basis of said instantaneous values.
+
+[0034] In an embodiment, the method for controlling a wind turbine comprises the step of calculating the rate at which damage in selected parts of the turbine structure is accumulated at anytime.
+
+[0035] In an embodiment, the method for controlling a wind turbine comprises the step of calculating a distribution of stresses in the wind turbine structure at anytime.
+
+[0036] In an embodiment, the method for controlling a wind turbine comprises the step of calculating a distribution of internal mechanical loads in the wind turbine structure.
+
+[0037] In an embodiment, the method for controlling a wind turbine comprises the step of determining the operational states of the wind turbine subject to wind inflow and control inputs.
+
+[0038] In an embodiment, the method for controlling a wind turbine comprises the steps of determining wind inflow upwind of the turbine, determining current wind disturbances, and calculating future predicted wind inflows and wind disturbances.
+
+[0039] In an embodiment, the method for controlling a wind turbine comprises the step of controlling at least one of the operational, load, stress, or damage states of the turbine by directly giving feedback of the instantaneous states to the turbine actuators.
+
+[0040] In an embodiment, the method for controlling a wind turbine comprises the step of controlling at least one of the operational, load, stress, or damage states of the turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem.
+
+[0041] In an embodiment, the method for controlling a wind turbine comprises the step of calculating control settings that are used to calculate an optimum control input sequence to be sent to the turbine actuators. As stated before, the control settings are calculated by the upper level controller and the optimum control input sequence is calculated by the lower level controller.
+
+[0042] The invention provides a control system for a wind turbine that comprises a sensor arrangement for capturing measures related to the turbine activity, and an upper level controller which, on the basis of a statistical treatment of the measures, calculates optimized values at discrete points of time for at least one operational state of the turbine, characterized in that the control system also comprises a measurement module which processes the measures into instantaneous values, and a lower level controller which receives the instantaneous values and the optimized values calculated by upper level controller and calculates optimized values at any time for at least one state of the turbine. Preferably, the lower level controller comprises a continuous-time damage computing module which calculates the rate at which damage in selected parts of the turbine structure is accumulated at any time. Preferably, the lower level controller comprises a wind turbine structural computing module which calculates a distribution of stresses in the wind turbine structure at any time. Preferably, the lower level controller comprises an internal load computing module which calculates a distribution of internal mechanical loads in the wind turbine structure. Preferably, the lower level controller comprises an aeroelastic wind turbine computing module which determines the operational states of wind turbine subject to wind inflow and operational actions. Preferably, the lower level controller comprises a wind disturbance computing module which determines wind inflow upwind of turbine, determines current wind disturbances, and calculates future predicted wind inflows and wind disturbances. Preferably, the lower level controller includes a plurality of computing modules selected from the group consisting of: a continuous-time damage computing module; a wind turbine structural computing module; an internal load computing module; an aeroelastic wind turbine computing module; and a wind disturbance computing module; and at least one of the lower lever controller computing modules receives instantaneous values from the measurement module. Preferably, the lower level controller comprises an optimal controller which receives results from at least one of the lower lever controller computing modules. Preferably, the optimal controller controls at least one of the operational, load, stress, or damage states of turbine by directly giving feedback of the instantaneous values to turbine actuators. Preferably, the optimal controller controls at least one of the operational, load, stress, or damage states of turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem. Preferably, the upper level controller calculates control settings that are sent to the lower level controller, which calculates an optimum control input sequence to be sent to turbine actuators.
+
+[0043] The invention also provides a wind turbine comprising a control system that comprises a sensor arrangement for capturing measures related to the turbine activity, and an upper level controller which, on the basis of a statistical treatment of the measures, calculates optimized values at discrete points of time for at least one operational state of the turbine, characterized in that the control system also comprises a measurement module which processes the measures into instantaneous values, and a lower level controller which receives the instantaneous values and the optimized values calculated by upper level controller and calculates optimized values at anytime for at least one state of the turbine.
+
+[0044] The invention also provides a method for controlling a wind turbine, the method comprising: capturing measures related to the activity of the turbine; processing the measures into instantaneous values; and calculating optimized values at any time for at least one state of the turbine on the basis of the instantaneous values. Preferably, the calculating comprises calculating the rate at which damage in selected parts of the turbine structure is accumulated. Preferably, the calculating comprises calculating a distribution of stresses in the wind turbine structure. Preferably, the calculating comprises calculating a distribution of internal mechanical loads in the wind turbine structure. Preferably, the calculating comprises determining the operational states of the wind turbine subject to wind inflow and control inputs. Preferably, the capturing comprises: determining wind inflow upwind of the turbine, and determining current wind disturbances; and the calculating comprises calculating future predicted wind inflows and wind disturbances. Preferably, the method further comprises controlling at least one of the operational load, stress, or damage states of the turbine by directly giving feedback of the instantaneous values to the turbine actuators. Preferably, the calculating comprises controlling at least one of the operational, load, stress, or damage states of the turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem. Preferably, the calculating comprises calculating control settings that are used to calculate an optimum control input sequence to be sent to turbine actuators.
+
+[0045] In another aspect, the invention provides a control system for a wind turbine that comprises a sensor arrangement for capturing measures related to the turbine activity, a measurement module which processes the measures into instantaneous values, and a lower level controller which receives the instantaneous values and calculates instantaneous optimized values for at least one structural state of the turbine. Preferably, the at least one structural state comprises a state selected from the group consisting of: the rate at which damage in a selected part of the wind turbine structure is accumulated; a distribution of stresses in the wind turbine structure; or a distribution of internal mechanical loads in the wind turbine structure.
+
+[0046] The system according to the invention permits including long-term economic factors to be used in controlling the wind turbine in real-time, eliminates the risk that mounting damage may go undetected until it has severely curtailed the lifespan of the wind turbine, and permits the power output of the turbine to be optimized in a continuous fashion. Numerous other features, objects, and advantages of the invention will become apparent from the following description when read in conjunction with the accompanying drawings.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0047] Some particular embodiments of the present invention will be described in the following, only by way of non-limiting example, with reference to the appended drawings, in which:
+
+[0048] FIG. 1 is a block diagram showing an embodiment of a control system for wind turbines.
+
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+[0049] To the left of the block diagram of the sole FIGURE is shown a schematic representation of the wind inflow and wind disturbance A, a wind turbine structure D and its wind sensors B, turbine operational sensors E, and load or damage sensors H. The operational values of turbine D are adjusted by wind turbine actuators G, which maybe, among others, the full span blade pitch, the nacelle yaw actuator, and the electrical generator. Future aerodynamic control actuators may be employed to improve control performance.
+
+[0050] The wind inflow sensors may include mechanical, laser, or acoustic devices. Turbine operational sensors E may include rotor speed, pitch angle, generator electric torque, generator electric power, acceleration of the tower head, or various temperatures and safety sensors. Damage sensors H may include electrical strain gauges, fiber optic strain gauges, load cells, or conditioning monitoring equipment intended to indirectly or directly measure damage on critical structural components of the wind turbine.
+
+[0051] On the upper right-hand side of the drawing is an upper level controller U. The upper level controller U comprises a wind inflow database O, a turbine performance database I, a structural fatigue database K, a wind inflow statistical model P, a turbine performance statistical model J, a structural fatigue model M, and a forecaster/optimizer N. The functions of each are described below.
+
+[0052] Between the sensor arrangement and the upper level controller is a statistical processor C that processes the measures captured by the sensors into statistical data, which are input to the upper level controller U.
+
+[0053] Wind inflow database O records the statistical data measured by the various wind inflow sensors B. Stored variables will vary by the type of sensors used but may include states of hub height statistics, turbulence intensity, vertical and horizontal wind shear, and atmospheric stability.
+
+[0054] Turbine performance database I stores the operational states of the turbine as functions of the wind inflow conditions and the applied turbine control settings. Stored variables may include electrical power, generator speed, pitch position, pitch actuator, duty cycle, gearbox temperature, nacelle acceleration levels, etc.
+
+[0055] Structural fatigue database K stores the damage rate state and accumulated damage state statistics for each critical structural component as a function of the wind inflow conditions and the applied turbine control settings.
+
+[0056] Wind inflow statistical model P is used to generate statistical distributions of each of the measured wind inflow states.
+
+[0057] Turbine performance statistical model J processes operational states as multi-variable regressions of the stored database variables mentioned above. The regression variables are wind inflow statistics and control system states.
+
+[0058] Structural fatigue model M processes damage rate states and accumulated damage states as multi-variable regressions of the stored database variables mentioned above. The regression variables are wind inflow statistics and turbine control system settings.
+
+[0059] Upper level forecaster/optimizer N uses wind inflow statistical model P, turbine performance statistical model L, and structural fatigue model M to generate an objective function that represents the revenue that the turbine would see in the rest of its fatigue life as a function of the control system variables. It then uses a numerical optimizer that determines the best control settings to produce the most revenue within its remaining fatigue life. As mentioned previously, the control settings may include weighting matrices, reference trajectory and system constraints.
+
+[0060] The lower right-hand block in the diagram represents a lower level controller L that directly controls the wind turbine actuators. The lower level controller L comprises a wind disturbance model Q, an aeroelastic turbine model R, an internal load model S, a turbine structural model T, a continuous-time damage model V, and an optimal controller X The functions of each are described below.
+
+[0061] Between the sensor arrangement and the lower level controller is an instantaneous measurement processor F that processes the measures captured by the sensors into instantaneous values or states, which are input to lower level controller L. The term “instantaneous” is to be understood as “at anytime”, in contrast with “at discrete points of time”.
+
+[0062] Wind disturbance model Q uses the instantaneous wind inflow measures from measurement processor F to represent current system disturbances or future predicted disturbances which the controller may minimize or reject.
+
+[0063] Aeroelastic turbine model R represents the behavior of the wind turbine (i.e., its operational states) subject to the wind inflow disturbances and the controlled actuator inputs. The model may be used offline to generate optimal feedback gains in the case of an optimal offline controller, or may be included as part of an objective function when using an online optimized control strategy. Aeroelastic turbine model R may be a simple linearized model of the turbine operational states or a fully nonlinear elastic simulation.
+
+[0064] Internal load model S accepts the operational states of aeroelastic turbine model R and calculates the internal mechanical load states on main load paths of the wind turbine structure.
+
+[0065] Wind turbine structural model T receives the internal mechanical load states from internal load model S and generates a stress spatial distribution states for the turbine structure using mathematical models representing the wind turbine structure. Wind turbine structural model T may use simple factors applied to the processed mechanical loads or complete multi-axial results determined from finite element models.
+
+[0066] Continuous-time damage model V accepts the above calculated stress states and material fatigue properties and determines the rate at which damage is accumulated in each critical point, the damage rate states, of the wind turbine structure. The resulting signal maybe used for direct feedback in the case of an offline optimal controller, or may be used as part of an objective function when used in an online optimal controller.
+
+[0067] Online/offline optimal controller X uses the above-mentioned lower level controller models to directly control wind turbine actuators G. It also uses the control settings of the limited optimization performed by optimizer N of upper level controller U.
+
+[0068] Optimal controller X may operate according to two different control procedures:
+
+[0071] One way of implementing the offline optimal control system is by solving the State-Dependent Ricatti Equations (SDRE), where the gains of the system are calculated in real time as a function of the instantaneous damage rate states and the accumulated damage states. This procedure may include a non-linear feedback control.
+
+[0072] One way of implementing the online optimal control system is by means of a Model Predictive Control (MPC), both linear and non-linear. This procedure uses the wind disturbance prediction to anticipate the wind inflow over the short-term prediction horizon.
+
+[0073] In general, in MPC an open-loop sequence of finite-horizon optimal control commands is firstly determined (an open-loop optimal sequence is the result of an offline optimization). Then, the first command, corresponding to the current time, is applied by the controller. At the next control update, rather than applying the second command in the open-loop optimal sequence, the finite horizon optimization is completely redone using a new estimate of the relevant states (by measurement or calculation). In this way, the open-loop finite-horizon optimal control problem becomes a closed-loop problem (i.e., an online optimization). The optimization horizon is said to “recede” because the controller never applies the commands corresponding to the end of the horizon.
+
+[0074] In other words, an open-loop optimal sequence is a sequence of optimal control inputs over the control horizon calculated at the beginning of each controller time step, and a closed-loop optimal sequence is a sequence of optimal feedback functions that have to be repeatedly computed over the control horizon. Anyway, the control system provides an optimum control input sequence to be sent to the wind turbine actuators.
+
+[0075] In the invention an internal optimization is preferably run at least once every millisecond inside the lower level controller, in order to choose the optimal control strategy. The lower level controller runs constantly to reduce the wind turbine fatigue under all conditions. This means that it is run at least once every five seconds, and more preferably at least once a second. In the most preferred embodiments, it is run every millisecond, and more preferably, it is run from at least three times each millisecond, and most preferably, five or more times per millesecond.
+
+[0076] The data from the sensors are passed directly at high rate to lower level controller L to be used in direct or indirect feedback, and/or is processed into statistical data to be sent at a slower rate to upper level controller U to be stored and used for forecasting.
+
+[0077] As explained, the control settings are passed from the upper level controller to the lower level controller and comprise weighting variables, system constraints, and reference trajectories that tell the lower level controller how to form the objective function and under what constraints the lower level controller must operate.
+
+[0078] The fast control of lower level controller L maybe executed on the order of tens of milliseconds to hundreds of milliseconds, while the slow control of upper level controller U is executed on the order of tens of seconds to minutes. For convenience, the fast optimization performed by lower level controller L may be termed “continuous” (which then would mean on the order of tens to hundreds of milliseconds, for instance, from 10 to 900 milliseconds), and the slow optimization performed by upper level controller U maybe termed “discrete” (which then would mean on the order of tens of seconds to minutes, for instance, from 20 seconds to 10 minutes).
+
+[0079] Summing up the main features of the invention, a control system for a wind turbine comprises: a sensor arrangement (B, E, H) for capturing measures related to the turbine operation and fatigue accumulation; an upper level controller (U), which, on the basis of a statistical treatment of said measures, calculates optimized control settings at discrete points of time; a measurement module (F) which processes said measures into instantaneous values, and a lower level controller (L) that receives said control settings and said instantaneous values and calculates instantaneous optimal commands to control turbine actuators (G). The lower level controller comprises a continuous-time damage model (V) which calculates the rate at which damage is accumulated at anytime, and an optimal controller (X) which controls operational states of the turbine, either offline or online.
+
+[0080] There has been described a wind turbine control system that incorporates turbine structure economics into the continuous control of the turbine. It should be understood that the particular embodiments shown in the drawing and described within this specification are for purposes of example and should not be construed to limit the invention, which will be described in the claims below. Further, it is evident that those skilled in the art may now make numerous uses and modifications of the specific embodiments described, without departing from the inventive concepts. Equivalent structures and processes may be substituted for the various structures and processes described; the subprocesses of the inventive method may, in some instances, be performed in a different order, or a variety of different materials and elements may be used. Consequently, the invention is to be construed as embracing each and every novel feature and novel combination of features present in and/or possessed by the wind turbine and control methods described.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A control system for a wind turbine that comprises a sensor arrangement for capturing measures related to the turbine activity, and an upper level controller which, on the basis of an statistical treatment of said measures, calculates optimized values at discrete points of time for at least one operational state of the turbine, characterized in that said control system also comprises a measurement module which processes said measures into instantaneous values, and a lower level controller which receives said instantaneous values and the optimized values calculated by upper level controller and calculates optimized values at any time for at least one state of said turbine.
+
+2. A control system for a wind turbine according to claim 1 wherein said lower level controller comprises a continuous-time damage computing module which calculates the rate at which damage in selected parts of the turbine structure is accumulated at any time.
+
+3. A control system for a wind turbine according to claim 1 wherein said lower level controller comprises a wind turbine structural computing module which calculates a distribution of stresses in the wind turbine structure at any time.
+
+4. A control system for a wind turbine according claim 1 wherein said lower level controller comprises an internal load computing module which calculates a distribution of internal mechanical loads in the wind turbine structure.
+
+5. A control system for a wind turbine according to claim 1 wherein said lower level controller comprises an aeroelastic wind turbine computing module which determines the operational states of wind turbine subject to wind inflow and operational actions.
+
+6. A control system for a wind turbine according to claim 1 wherein said lower level controller comprises a wind disturbance computing module which determines wind inflow upwind of turbine, determines current wind disturbances, and calculates future predicted wind inflows and wind disturbances.
+
+7. A control system for a wind turbine according to claim 1 wherein said lower level controller includes a plurality of computing modules selected from the group consisting of:
+    a continuous-time damage computing module;
+    a wind turbine structural computing module;
+    an internal load computing module;
+    an aeroelastic wind turbine computing module;
+    and a wind disturbance computing module;
+    and at least one of said lower lever controller computing modules receives instantaneous values from said measurement module.
+
+8. A control system for a wind turbine according to claim 7 wherein said lower level controller comprises an optimal controller which receives results from at least one of said lower lever controller computing modules.
+
+9. A control system for a wind turbine according to claim 8 wherein said optimal controller controls at least one of the operational, load, stress, or damage states of turbine by directly giving feedback of the instantaneous values to turbine actuators.
+
+10. A control system for a wind turbine according to claim 8 wherein said optimal controller controls at least one of the operational, load, stress, or damage states of turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem.
+
+11. A control system for a wind turbine according to claim 8 wherein said upper level controller calculates control settings that are sent to said lower level controller, which calculates an optimum control input sequence to be sent to turbine actuators.
+
+12. A wind turbine comprising a control system as claimed in claim 1 .
+
+13. A method for controlling a wind turbine, said method comprising:
+    capturing measures related to the activity of said turbine;
+    processing said measures into instantaneous values;
+    and calculating optimized values at any time for at least one state of the turbine on the basis of said instantaneous values.
+
+14. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises calculating the rate at which damage in selected parts of the turbine structure is accumulated.
+
+15. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises calculating a distribution of stresses in the wind turbine structure.
+
+16. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises calculating a distribution of internal mechanical loads in the wind turbine structure.
+
+17. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises determining the operational states of the wind turbine subject to wind inflow and control inputs.
+
+18. A method for controlling a wind turbine according to claim 13 , wherein said capturing comprises:
+    determining wind inflow upwind of the turbine, and determining current wind disturbances;
+    and said calculating comprises calculating future predicted wind inflows and wind disturbances.
+
+19. A method for controlling a wind turbine according to claim 13 , and further comprising controlling at least one of the operational load, stress, or damage states of the turbine by directly giving feedback of said instantaneous values to the turbine actuators.
+
+20. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises controlling at least one of the operational, load, stress, or damage states of the turbine by generating a wind turbine performance objective function which is continuously optimized by repeatedly solving a receding horizon optimization problem
+
+21. A method for controlling a wind turbine according to claim 13 , wherein said calculating comprises calculating control settings that are used to calculate an optimum control input sequence to be sent to turbine actuators.
+
+22. A control system for a wind turbine that comprises a sensor arrangement for capturing measures related to the turbine activity, a measurement module which processes said measures into instantaneous values, and a lower level controller which receives said instantaneous values and calculates instantaneous optimized values for at least one structural state of said turbine.
+
+23. A control system for a wind turbine as in claim 22 wherein said at least one structural state comprises a state selected from the group consisting of:
+    the rate at which damage in a selected part of said wind turbine structure is accumulated;
+    a distribution of stresses in said wind turbine structure;
+    or a distribution of internal mechanical loads in said wind turbine structure.

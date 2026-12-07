@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0008"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for a wind-turbine fleet control method claim from a closed corpus of 96 US patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "hard"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "wind turbine fleet control"
+num_references = 96
+source_application = "US-2018363627-A1"
+corpus_source = "Patent Citations of the source application on Google Patents, excluding family-to-family citations"
+difficulty_explanation = "The 96-document corpus contains many wind-farm supervisory controllers, fault-detection models, and wind-turbine power optimization methods. The anticipating reference uses different terminology from the claim (for example, predicting power generation from a model of other measured parameters and comparing expected vs. measured values to detect abnormal operation and adjust turbines rather than literally calling the metric a 'reliability parameter'), so simple keyword grep is insufficient."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

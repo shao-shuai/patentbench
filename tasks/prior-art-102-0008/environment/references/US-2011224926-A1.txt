@@ -1,0 +1,242 @@
+Publication Number: US-2011224926-A1
+Title: System, device, and method for estimating possible power output of wind turbines
+Publication Date: 2011-09-15
+Filing Date: 2010-12-06
+Priority Date: 2010-12-06
+Application Number: US:12/961,269
+Inventors: Mahesh A. Morjaria; Vineel Gujjar
+Assignee: Individual
+
+======================================================================
+ABSTRACT
+======================================================================
+A method for use in calculating a possible power output of a wind turbine. A series of performance data samples is acquired. Each performance data sample includes a meteorological condition and a power output indicated at a first time by one or more sensors associated with a wind turbine. A transfer function is calculated based at least in part on the series of performance data samples. The transfer function relates power output to the meteorological condition. A possible power output is calculated based on the transfer function and at least one meteorological condition indicated by the one or more sensors at a second time
+
+======================================================================
+DESCRIPTION
+======================================================================
+BACKGROUND OF THE INVENTION
+
+[0001] The subject matter described herein relates generally to operating wind turbines and, more particularly, to determining a possible power output of one or more wind turbines when the wind turbines are operating in a curtailed state.
+
+[0002] Wind turbines utilize wind energy to generate or produce electrical power. Multiple wind turbines may be installed at a site to form a wind farm. At times, the operator of a wind farm may operate wind turbines in the farm at a curtailed level of operation (i.e., less than a maximum level of operation). For example, curtailed operation may be necessary to meet a maximum power output requested by the operator of a power grid to which the wind farm is connected.
+
+[0003] The wind farm operator may be entitled by a contractual, regulatory, or other obligation to compensation for revenue lost due to curtailment. Accordingly, the grid operator may wish to accurately estimate such lost revenue. Further, the wind farm operator may wish to determine an amount of excess capacity for power production when one or more wind turbines is operating in a curtailed state.
+
+
+BRIEF DESCRIPTION OF THE INVENTION
+
+[0004] In one aspect, a method for use in calculating a possible power output of a wind turbine is provided. The method includes acquiring a series of performance data samples. Each performance data sample includes a meteorological condition and a power output indicated at a first time by one or more sensors associated with a wind turbine. A transfer function is calculated by a computing system based at least in part on the series of performance data samples. The transfer function relates power output to the meteorological condition. A possible power output is calculated by the computer system based on the transfer function and at least one meteorological condition indicated by the one or more sensors at a second time.
+
+[0005] In another aspect, a device for use in calculating a possible power output of a wind turbine is provided. The device includes a sensor interface that is configured to receive an operating condition and a power output at a plurality of first times from one or more sensors associated with a wind turbine. The device also includes a memory device that is coupled in communication with the sensor interface and configured to store a series of performance data samples that include an operating condition and a power output. The device further includes a processor that is coupled in communication with the memory device and programmed to calculate a transfer function relating power output to the operating condition based at least in part on the series of performance data samples, and to calculate a possible power output based on the transfer function and an operating condition received by the sensor interface at a second time.
+
+[0006] In yet another aspect, one or more computer-readable storage media having computer-executable instructions embodied thereon are provided. When executed by at least one processor, the computer-executable instructions cause the processor to calculate a transfer function relating power output of a wind turbine to a meteorological condition based at least in part on a series of performance data samples. Each performance data sample includes a power output of the wind turbine and a meteorological condition of the wind turbine that are indicated while the wind turbine is operated in a non-curtailed state. The computer-executable instructions further cause the processor to calculate a possible power output of the wind turbine based at least in part on the transfer function and a meteorological condition of the wind turbine indicated while the wind turbine is operated in a curtailed state.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0007] FIG. 1 is a perspective view of an exemplary wind turbine.
+
+[0008] FIG. 2 is a block diagram illustrating an exemplary wind turbine controller for use with the wind turbine shown in FIG. 1 .
+
+[0009] FIG. 3 is a block diagram illustrating an exemplary computing device.
+
+[0010] FIG. 4 is a block diagram illustrating an exemplary computing system for use in determining a possible power output of one or more wind turbines, such as the wind turbine shown in FIG. 1 .
+
+[0011] FIG. 5 is a flowchart of an exemplary method for use in calculating a possible power output of a wind turbine, such as the wind turbine shown in FIG. 1 .
+
+[0012] FIG. 6 is a graph illustrating power output of a wind turbine, such as the wind turbine shown in FIG. 1 , relative to wind speed.
+
+[0013] FIG. 7 is a flowchart of an exemplary method for determining a difference between actual power output and possible power output of the wind turbine site shown in FIG. 4 .
+
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+[0014] The embodiments described herein facilitate determining a difference between a possible or potential power output and an actual, measured power output for one or more wind turbines. Possible power output may be calculated using a transfer function that relates power output to one or more operating conditions. Operating conditions include, without limitation, meteorological conditions, mechanical conditions, and any other factors that may affect wind turbine power output. A meteorological condition may include, for example, a wind speed, a wind direction, an air temperature, an air density, a humidity level, and/or an air pressure.
+
+[0015] In an exemplary embodiment, a transfer function is created from data sampled while a wind turbine is operating in a normal, non-curtailed state. The transfer function may be calculated repeatedly, such that the transfer function reflects changes in the relationship between power output and an operating condition over time. The same operating conditions used to create the transfer function may be used in combination with the transfer function to estimate a possible power production of a wind turbine operating in a curtailed state. Accordingly, embodiments described herein enable a possible power calculation to be applied when a wind turbine is curtailed, and further enable the accuracy of the possible power calculation to be evaluated and/or improved when the wind turbine is not curtailed. When the wind turbine is not curtailed, both predicted and measured power outputs may be available. Moreover, the methods described may be applied to a plurality of wind turbines within a wind farm.
+
+[0016] An exemplary technical effect of the methods, system, and apparatus described herein includes at least one of: (a) acquiring a series of performance data samples, wherein each performance data sample of the plurality of performance data samples includes an operating condition and a power output indicated at a first time by one or more sensors associated with a wind turbine; (b) calculating a transfer function based at least in part on the series of performance data samples, wherein the transfer function relates power output to the operating condition; and (c) calculating a possible power output based on the transfer function and at least one operating condition indicated by the one or more sensors at a second time.
+
+[0017] FIG. 1 is a perspective view of an exemplary wind turbine 100 . Wind turbine 100 includes a nacelle 102 that houses a generator (not shown in FIG. 1 ). Nacelle 102 is mounted on a tower 104 (only a portion of tower 104 is shown in FIG. 1 ). Tower 104 may have any suitable height that facilitates operation of wind turbine 100 as described herein. In an exemplary embodiment, wind turbine 100 also includes a rotor 106 that includes three rotor blades 108 coupled to a rotating hub 110 . Alternatively, wind turbine 100 may include any number of rotor blades 108 that enable operation of wind turbine 100 as described herein. In an exemplary embodiment, wind turbine 100 includes a gearbox (not shown) that is rotatingly coupled to rotor 106 and to the generator.
+
+[0018] In some embodiments, wind turbine 100 includes one or more sensors 120 and/or control devices 135 (shown in FIG. 2 ). Sensors 120 sense or detect wind turbine operating conditions. For example, sensor(s) 120 may include a wind speed and/or a direction sensor (e.g., an anemometer), an ambient air temperature sensor, an air density sensor, an atmospheric pressure sensor, a humidity sensor, a power output sensor, a blade pitch sensor, a turbine speed sensor, a gear ratio sensor, and/or any sensor suitable for use with wind turbine 100 . Each sensor 120 is located according to its function. For example, an anemometer may be positioned on an outside surface of nacelle 102 , such that the anemometer is exposed to air surrounding wind turbine 100 . Each sensor 120 generates and transmits one or more signals corresponding to a detected operating condition. For example, an anemometer transmits a signal indicating a wind speed and/or a wind direction. Moreover, each sensor 120 may transmit a signal continuously, periodically, or only once, for example, though other signal timings are also contemplated.
+
+[0019] Control devices 135 are configured to control an operation of wind turbine 100 and may include, without limitation, a brake, a relay, a motor, a solenoid, and/or a servomechanism. A control device 135 may adjust a physical configuration of wind turbine 100 , such as an angle or pitch of rotor blades 108 and/or an orientation of nacelle 102 or rotor 106 with respect to tower 104 .
+
+[0020] FIG. 2 is a block diagram illustrating an exemplary wind turbine controller 200 for use with wind turbine 100 . Wind turbine controller 200 includes a processor 205 for executing instructions and a memory device 210 configured to store data, such as computer-executable instructions and operating conditions.
+
+[0021] Wind turbine controller 200 also includes a communication interface 215 . Communication interface 215 is configured to be coupled in signal communication with one or more remote devices, such as another wind turbine controller 200 and/or a computing device (shown in FIG. 3 ).
+
+[0022] In some embodiments, wind turbine controller 200 includes one or more sensor interfaces 220 . Sensor interface 220 is configured to be communicatively coupled to one or more sensors 120 , such as a first sensor 125 and a second sensor 130 , and may be configured to receive one or more signals from each sensor 120 . Sensor interface 220 facilitates monitoring and/or operating wind turbine 100 . For example, wind turbine controller 200 may monitor operating conditions (e.g., wind speed, wind direction, rotor speed, and/or power output) of wind turbine 100 based on signals provided by sensors 120 . Memory device 210 may be configured to store the operating conditions. For example, a history of operating conditions may be stored in memory device 210 .
+
+[0023] In some embodiments, wind turbine controller 200 also includes a control interface 225 , which is configured to be communicatively coupled to one or more control devices 135 , such as a first control device 140 and a second control device 145 . In one embodiment, wind turbine control interface 225 is configured to operate control device 135 including a brake to prevent rotor 106 (shown in FIG. 1 ) from rotating. In addition, or in the alternative, wind turbine control interface 225 may operate a control device 135 including a blade pitch servomechanism to adjust one or more rotor blades 108 (shown in FIG. 1 ) to a desired and/or predetermined pitch. The brake and the blade pitch servomechanism may be operated by the same control device 135 or a first control device 135 and a second control device 135 .
+
+[0024] In some embodiments, wind turbine controller 200 is configured to operate control devices 135 to achieve a desired noise level and/or a desired power output. For example, wind turbine 100 may be operated in a curtailed state by adjusting the blade pitch to reduce power output.
+
+[0025] FIG. 3 is a block diagram illustrating an exemplary computing device 300 . Computing device 300 includes a processor 305 for executing instructions. In some embodiments, executable instructions are stored in a memory device 310 . Memory device 310 is any device allowing information, such as executable instructions and/or other data, to be stored and retrieved.
+
+[0026] In some embodiments, computing device 300 includes at least one presentation device 315 for presenting information to user 320 . Presentation device 315 is any component capable of conveying information to user 320 . Presentation device 315 may include, without limitation, a display device (e.g., a liquid crystal display (LCD), organic light emitting diode (OLED) display, or “electronic ink” display) and/or an audio output device (e.g., a speaker or headphones). In some embodiments, presentation device 315 includes an output adapter, such as a video adapter and/or an audio adapter. An output adapter is operatively coupled to processor 305 and configured to be operatively coupled to an output device, such as a display device or an audio output device. In some embodiments, presentation device 315 is configured to present wind turbine information, such as the possible and/or actual power output of one or more wind turbines 100 (shown in FIG. 1 ) to user 320 .
+
+[0027] In some embodiments, computing device 300 includes an input device 325 for receiving input from user 320 . Input device 325 may include, for example, a keyboard, a pointing device, a mouse, a stylus, a touch sensitive panel (e.g., a touch pad or a touch screen), a gyroscope, an accelerometer, a position detector, and/or an audio input device. A single component, such as a touch screen, may function as both an output device of presentation device 315 and input device 325 . Computing device 300 also includes a communication interface 330 , which is configured to be communicatively coupled to one or more wind turbine controllers 200 and/or one or more other computing devices 300 .
+
+[0028] Stored in memory device 310 are, for example, computer-readable instructions for calculating a transfer function relating power output to one or more operating conditions, calculating a possible power output, providing a user interface to user 320 via presentation device 315 , and/or receiving and processing input from input device 325 . In addition, or alternatively, memory device 310 may be configured to store operating conditions, power output measurements, a transfer function, and/or any other data suitable for use with the methods described herein.
+
+[0029] FIG. 4 is a block diagram illustrating an exemplary computing system 400 for use in determining a possible power output of one or more wind turbines 100 . System 400 includes a network 405 . For example, network 405 may include, without limitation, the Internet, a local area network (LAN), a wide area network (WAN), a wireless LAN (WLAN), a mesh network, and/or a virtual private network (VPN).
+
+[0030] In an exemplary embodiment, a wind turbine site 410 includes a plurality of wind turbines 100 , each of which includes a wind turbine controller 200 . One or more computing devices 300 (shown in FIG. 3 ), such as a site monitor 415 , are configured to be coupled in signal communication with wind turbine controllers 200 via network 405 .
+
+[0031] In an exemplary embodiment, site monitor 415 is positioned at wind turbine site 410 . Alternatively, site monitor 415 may be positioned outside wind turbine site 410 . For example, site monitor 415 may be communicatively coupled to and may interact with wind turbine controllers 200 at a plurality of wind turbine sites 410 .
+
+[0032] Each of site monitor 415 and wind turbine controller 200 includes a processor, as shown in FIGS. 2 and 3 . A processor may include a processing unit, such as, without limitation, an integrated circuit (IC), an application specific integrated circuit (ASIC), a microcomputer, a programmable logic controller (PLC), and/or any other programmable circuit. A processor may include multiple processing units (e.g., in a multi-core configuration). Each of site monitor 415 and wind turbine controller 200 is configurable to perform the operations described herein by programming the corresponding processor. For example, a processor may be programmed by encoding an operation as one or more executable instructions and providing the executable instructions to the processor in a memory device (also shown in FIGS. 2 and 3 ) that is coupled to the processor. A memory device may include, without limitation, one or more random access memory (RAM) devices, one or more storage devices, and/or one or more computer-readable media.
+
+[0033] In some embodiments, one or more operating condition sensors 420 are coupled in communication with site monitor 415 and/or wind turbine controllers 200 (e.g., via network 405 ). Operating condition sensors 420 are configured to indicate an operating condition, such as a meteorological condition at a corresponding geographic position. For example, operating condition sensors 420 may be configured to indicate a wind speed and/or a wind direction. An operating condition sensor 420 may be positioned apart from wind turbines 100 to facilitate reducing interference from wind turbines 100 with the operating condition indicated by operating condition sensor 420 . For example, wind turbines 100 may affect airflow, and therefore wind speed, within the vicinity of wind turbines 100 . In addition, or alternatively, it may be assumed that interference by wind turbines 100 with measured operating conditions is relatively consistent, such that methods described herein are not adversely affected by such interference.
+
+[0034] FIG. 5 is a flowchart of an exemplary method 500 for use in calculating a possible power output of a wind turbine. FIG. 6 is a graph 600 illustrating power output of a wind turbine relative to wind speed.
+
+[0035] Referring to FIGS. 4 and 5 , in the exemplary embodiment, a reference transfer function is determined 505 for a wind turbine 100 . The reference transfer function may be determined 505 experimentally based on one or more wind turbines 100 that are similar to the first wind turbine. For example, wind turbines 100 may be considered similar based on having the same model designation and/or similar or identical components.
+
+[0036] The reference transfer function represents an expected relationship between an operating condition (e.g., a meteorological condition, such as wind speed) and power output of wind turbine 100 . Referring also to FIG. 6 , a reference power curve 605 illustrates an expected relationship between wind speed and power output.
+
+[0037] In operation, the power output of a wind turbine 100 may deviate from reference power curve 605 due to various factors, such as wind speed measurement errors, turbine manufacturing variations, and site-specific conditions (e.g., local geography). Wind conditions such as air density, temperature, and turbulence may also cause the actual relationship between wind speed and power output to change over time. Accordingly, method 500 facilitates creating an adaptive transfer function with parameters that are estimated from observed data.
+
+[0038] In an exemplary embodiment, wind turbine controller 200 acquires 510 a series of performance data samples. Each performance data sample includes an operating condition (e.g., a measured wind speed, in meters/second) and a power output (e.g., in kilowatts). The operating condition and the power output are associated with a time at which the values were indicated by a sensor 120 . Performance data samples are represented by data points 610 in graph 600 .
+
+[0039] In some embodiments, wind turbine controller 200 filters 515 performance data samples. For example, wind turbine controller 200 may identify statistical outliers, such as operating condition values that are more than a predetermined number of standard deviations (e.g., 3 or 5) from a mean value and/or may identify unreasonable values outside a predetermined range (e.g., a wind speed below 0 meters/second or above 20 meters/second). Such statistical outliers and unreasonable values may be filtered 515 from the acquired performance data samples and disregarded.
+
+[0040] Wind turbine controller 200 calculates 520 a transfer function based at least in part on the performance data samples. The transfer function represents a model of wind turbine performance and relates power output to the operating condition(s) included in the performance data samples.
+
+[0041] In the exemplary embodiment, v i and p i are wind speed and power output measurements, respectively, at time instance i. The reference transfer function is applied to the wind speeds to obtain an intermediate prediction of power output k i , as shown in Equation 1.
+
+[0000] k i =f ( v i ) (Eq. 1)
+
+[0042] In Equation 1, f( ) represents the reference transfer function determined 505 by wind turbine controller 200 . The power output may be estimated by a linear regression model using Equation 2.
+
+[0000] {circumflex over (p)} i =a i +b i k i (Eq. 2)
+
+[0043] In Equation 2, {circumflex over (p)} i is an estimated (or predicted) value of p i . a i and b i are regression parameter values, at the end of time instance i, estimated from the data. In effect, the modified power curve model may represent the reference transfer function with a turbine-specific linear correction to the generic estimate. In one embodiment, the model parameters are initialized to the default values of a 0 =0 and b 0 =1. As observed, or sensor-indicated, data becomes available, wind turbine controller 200 updates the a and b parameter values, effectively learning a transfer function specific to corresponding wind turbine 100 . The parameters may be estimated by an online update equation, as described below.
+
+[0044] In an exemplary embodiment, v 1 , v 2 , . . . v i . . . v n and p 1 , p 2 , . . . p i . . . , p n represent the wind speed and power output measurements at time instances 1, 2, . . . i . . . , and n, respectively. The wind speeds are translated to generic power output estimates k 1 , k 2 , . . . k i . . . , k n using the reference transfer function, as shown in Equation 1. According to a linear regression formulation, at the end of n time instances, the parameter values a n and b n may be estimated using a least squares solution, as shown in Equations 3 and 4.
+
+[0000] b n = SSxy n SSxx n ( Eq .  3 ) a n = p _ n - b n  k _ n ( Eq .  4 )
+
+[0045] The terms in Equation 3 may be expanded as shown in Equations 5 and 6.
+
+[0000] SSxy n = 1 n  ∑ i = 1 n  k i  p i - k _ n  p _ n ( Eq .  5 ) SSxx n = 1 n  ∑ i = 1 n  k i 2 - k _ n 2 ( Eq .  6 )
+
+[0046] An average of a quantity x is denoted by x (note the “bar” symbol on top of the variable). Accordingly, k n and p n in Equations 5 and 6 are averages of estimated power output and actual power output, respectively, at the end of n time instances. In an exemplary embodiment, such average values may be calculated using Equations 7 and 8.
+
+[0000] p _ n = 1 n  ∑ i = 1 n  p i ( Eq .  7 ) k _ n = 1 n  ∑ i = 1 n  k i ( Eq .  8 )
+
+[0047] Based on the definitions above, Equations 5 and 6 may be expressed as Equations 9 and 10, which include terms defined by Equations 11 and 12.
+
+[0000] SSxy n = 1 n  U n - k _ n  p _ n ( Eq .  9 ) SSxx n = 1 n  V n - k _ n 2 ( Eq .  10 ) U n = ∑ i = 1 n  k i  p i ( Eq .  11 ) V n = ∑ i = 1 n  k i 2 ( Eq .  12 )
+
+[0048] When a performance data sample including a set of measurements v n+1 and p n+1 become available at time instance (n+1), wind turbine controller 200 calculates a new power output estimate k n+1 =f(v n+1 ) using Equation 1. In order to apply Equations 3 and 4 and obtain updated values a n+1 and b n+1 , wind turbine controller 200 calculates updated values SSxy n+1 and SSxx n+1 . Equations 13-15 are a derivation of an exemplary function for determining SSxy n+1 .
+
+[0000] SSxy n + 1 = 1 n + 1  ∑ i = 1 n + 1  k i  p i - k _ n + 1  p _ n + 1 ( Eq .  13 ) SSxy n + 1 = 1 n + 1  ( ∑ i = 1 n  k i  p i + k n + 1  p n + 1 ) - k _ n + 1  p _ n + 1 ( Eq .  14 ) SSxy n + 1 = 1 n + 1  ( U n + k n + 1  p n + 1 ) - n  k _ n + k n + 1 n + 1  n  p _ n + p n + 1 n + 1 ( Eq .  15 )
+
+[0049] Thus, according to Equation 15, by maintaining the values of U n , k n , p n , and n, wind turbine controller 200 can compute the updated value of SSxy n+1 . The parameters U n , k n , p n , and n may be referred to as auxiliary parameters.
+
+[0050] Equation 16 is an exemplary function for determining SSxx n+1 .
+
+[0000] SSxx n + 1 = 1 n + 1  [ V n + k n + 1 2 ] - ( n  k _ n + k n + 1 n + 1 ) 2 ( Eq .  16 )
+
+[0051] In the exemplary embodiment, with SSxy n+1 and SSxx n+1 determined, wind turbine controller 200 executes Equations 3 and 4 to calculate updated model parameters a n+1 and b n+1 . In such an embodiment, the average indicated power output p n may be updated with a new value p n+1 as shown in Equation 17.
+
+[0000] p _ n + 1 = n  p _ n + p n + 1 n + 1 = ( n n + 1 )  p _ n + ( 1 n + 1 )  p n + 1 ( Eq .  17 )
+
+[0052] Some embodiments facilitate weighted averaging of p n . For example, the effect of performance data samples may be weighted based on age. Equation 18 is an exemplary function for applying age-based weighting to p n .
+
+[0000] p n+1 =(1−α) p n +αp n+1 (Eq. 18)
+
+[0053] In Equation 18, α is a constant, chosen from the range of zero to one, that represents a “forgetting factor”, and causes older indicated values to have progressively less and less influence on the model parameters. Such weighting may be incorporated into any functions that include average values (e.g., Equations 15 and 16, which include U n and V n ). Applying age-based weighting enables the transfer function calculated 520 by wind turbine controller 200 to “track” changes in the relationship between power output and wind speed by giving higher weight to more recent observations.
+
+[0054] Higher values of α (i.e., closer to 1) may be selected to cause the model to quickly adapt to the observed power curve. Very low values of α, on the other hand, may restrict how quickly the model adapts to changes in the relationship between an operating condition and power output. In some embodiments, α is selected based on how quickly such changes are expected to occur at site 410 .
+
+[0055] Referring again to FIG. 6 , a fitted power curve 615 represents the calculated power transfer function. As shown in FIG. 6 , fitted power curve 615 tracks data points 610 more closely than reference power curve 605 does. Further, the calculations described above require wind turbine controllers 200 to store calculated values, as opposed to a large collection of raw data. Accordingly, an accurate, wind turbine-specific transfer function may be provided without imposing significant data storage requirements on wind turbine controllers 200 .
+
+[0056] In the exemplary embodiment, wind turbine controller 200 calculates 520 the transfer function based on performance data samples acquired 510 at times when wind turbine 100 is operated in a normal, non-curtailed state. As such, the calculated transfer function represents the relationship between a maximum power output of wind turbine 100 and an operating condition.
+
+[0057] At another time when wind turbine 100 is operated in a curtailed state (e.g., by adjusting a blade pitch to reduce power output), wind turbine controller 200 acquires 525 one or more operating conditions that correspond to the operating conditions used to calculate 510 the transfer function. In some embodiments, acquiring 525 an operating condition includes acquiring 525 a plurality of samples of the operating condition and calculating an average of the sampled values The operating condition samples may be filtered, as described above with respect to filtering 515 performance data samples.
+
+[0058] Wind turbine controller 200 calculates 530 a possible power output for the time corresponding to the operating condition(s) acquired 525 by wind turbine controller 200 based on the transfer function and the acquired operating condition(s). The possible power output represents an estimated power output that would have been produced by wind turbine 100 at the time corresponding to the operating condition(s) if wind turbine 100 had been operated in a non-curtailed state.
+
+[0059] While the description above refers specifically to wind speed, the methods provided herein are operable with any operating conditions affecting power output of wind turbine 100 . Further, such operating conditions may be combined into a compound operating condition. For example, a wind force may be calculated at least in part by multiplying wind speed by air density.
+
+[0060] FIG. 7 is a flowchart of an exemplary method 700 for determining a difference between actual power output and possible power output of wind turbine site 410 . Referring to FIGS. 4 and 7 , in an exemplary embodiment, method 700 is performed by site monitor 415 and/or wind turbine controllers 200 .
+
+[0061] For each wind turbine 100 in site 410 , a possible power output of wind turbine 100 is determined 705 . For example, each wind turbine controller 200 may calculate 500 (shown in FIG. 5 ) a possible power output of a corresponding wind turbine 100 and transmit the possible power output of wind turbine 100 to site monitor 415 . Alternatively, site monitor 415 may receive performance data samples and/or operating conditions from one or more wind turbine controllers 200 and calculate 500 the possible power output.
+
+[0062] The possible power output of each wind turbine 100 is added 710 to a total possible power output, and a total indicated power output for wind turbines 100 is determined 715 . For example, site monitor 415 may receive an indicated power output from each wind turbine controller 200 and add the received power outputs to calculate a total indicated power output. Alternatively, site monitor 415 may receive an indication of a total power output from a sensor 420 . For example, the total power output may be indicated at a point where wind turbines 100 are coupled to a transmission line and/or an electrical grid (not shown).
+
+[0063] Site monitor 415 calculates 720 the difference between the total possible power output and the total indicated power output. In one embodiment, site monitor 415 calculates 720 the difference between the total possible power output and the total indicated power output for a duration in which wind turbines 100 are operated in a curtailed state.
+
+[0064] The difference calculated 720 by site monitor 415 represents an excess power output capacity of site 410 . In some embodiments, the excess capacity may be used to determine compensation that is due to the site operator as a result of curtailing operation of wind turbines 100 .
+
+[0065] Embodiments provided herein facilitate efficiently updating a transfer function relating power output of a wind turbine to one or more operating conditions as new measurement data becomes available, without requiring all historical measurements to be stored. Accordingly, the accuracy of possible power output estimations for the wind turbine may be increased. Further, the methods provided herein may be practiced with respect to a plurality of wind turbines in a wind turbine site to determine a total possible power output of the site.
+
+[0066] While the embodiments described illustrate the use of an online, adaptive transfer function learning model, other methods may be used in combination with or in the alternative to the methods described. For example, the transfer function parameters may be updated using recursive least squares, neural networks, and/or adaptive filter techniques.
+
+[0067] The methods described herein may be encoded as executable instructions embodied in a computer-readable medium including, without limitation, a memory device of a computing device. Such instructions, when executed by a processor, cause the processor to perform at least a portion of the methods described herein.
+
+[0068] Exemplary embodiments of a wind turbine control system are described above in detail. The system, devices, wind turbine, and included assemblies are not limited to the specific embodiments described herein, but rather each component may be utilized independently and separately from other components described herein.
+
+[0069] This written description uses examples to disclose the invention, including the best mode, and also to enable any person skilled in the art to practice the invention, including making and using any devices or systems and performing any incorporated methods. The patentable scope of the invention is defined by the claims, and may include other examples that occur to those skilled in the art. Such other examples are intended to be within the scope of the claims if they have structural elements that do not differ from the literal language of the claims, or if they include equivalent structural elements with insubstantial differences from the literal language of the claims.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A method for use in calculating a possible power output of a wind turbine, the method comprising:
+    acquiring a series of performance data samples, wherein each performance data sample of the plurality of performance data samples includes a meteorological condition and a power output indicated at a first time by one or more sensors associated with a wind turbine;
+    calculating by a computing system a transfer function based at least in part on the series of performance data samples, wherein the transfer function relates power output to the meteorological condition;
+    and, calculating by the computing system a possible power output based on the transfer function and at least one meteorological condition indicated by the sensors at a second time.
+
+2. A method in accordance with claim 1 , wherein acquiring the series of performance data samples comprises acquiring performance data samples while the wind turbine is operated in a non-curtailed state.
+
+3. A method in accordance with claim 1 , wherein calculating a possible power output comprises calculating a possible power output based on a meteorological condition that is indicated while the wind turbine is operated in a curtailed state.
+
+4. A method in accordance with claim 1 , wherein calculating a transfer function comprises calculating a transfer function that relates power output to wind speed, and calculating a possible power output comprises calculating a possible power output based at least in part on a wind speed indicated by a wind speed sensor.
+
+5. A method in accordance with claim 4 , wherein calculating a transfer function comprises calculating a transfer function that further relates power output to air density, and calculating a possible power output comprises calculating a possible power output based further on an air density.
+
+6. A method in accordance with claim 1 , wherein calculating a transfer function based on the series of performance data samples comprises weighting each performance data sample of the series of performance data samples based on an age of the performance data sample.
+
+7. A method in accordance with claim 1 , wherein the wind turbine is a first wind turbine, and calculating a transfer function comprises modifying a reference transfer function that is based on one or more wind turbines that are similar to the first wind turbine.
+
+8. A method in accordance with claim 1 , wherein the possible power output is an individual possible power output of a first wind turbine of a plurality of wind turbines, the method further comprising:
+    calculating a transfer function corresponding to each wind turbine of the plurality of wind turbines based on a series of performance data samples associated with the wind turbine;
+    calculating an individual possible power output of each wind turbine based on the corresponding transfer function and the meteorological condition indicated at the second time;
+    and, calculating a total possible power output of the plurality of wind turbines based on the individual possible power outputs.
+
+9. A device for use in calculating a possible power output of a wind turbine, the device comprising:
+    a sensor interface configured to receive an operating condition and a power output at a plurality of first times from one or more sensors associated with a wind turbine;
+    a memory device coupled in communication with the sensor interface and configured to store a series of performance data samples that include an operating condition and a power output;
+    and, a processor coupled in communication with the memory device and programmed to: calculate a transfer function relating power output to the operating condition based at least in part on the series of performance data samples;
+    and, calculate a possible power output based on the transfer function and an operating condition received by the sensor interface at a second time.
+
+10. A device in accordance with claim 9 , wherein the processor is programmed to calculate a transfer function by calculating a transfer function relating power output to at least one meteorological condition.
+
+11. A device in accordance with claim 9 , wherein the processor is programmed to calculate a transfer function at least in part by weighting each performance data sample of the plurality of data samples based on an age of the performance data sample.
+
+12. A device in accordance with claim 9 , wherein the processor is programmed to calculate the transfer function based at least in part on performance data samples corresponding to first times at which the wind turbine is operated in a non-curtailed state.
+
+13. A device in accordance with claim 12 , wherein the processor is programmed to calculate the possible power output based on an operating condition received at a second time at which the wind turbine is operated in a curtailed state.
+
+14. A device in accordance with claim 9 , further comprising a communication interface coupled to the processor and configured to transmit the possible power output to a site monitor, wherein the site monitor calculates a total possible power output for a plurality of wind turbines in a site based at least in part on the transmitted possible power output.
+
+15. One or more computer-readable storage media having computer-executable instructions embodied thereon, wherein when executed by at least one processor, the computer-executable instructions cause at least one processor to:
+    calculate a transfer function relating power output of a wind turbine to a meteorological condition based at least in part on a series of performance data samples, wherein each performance data sample of the series of performance data samples includes a power output of the wind turbine and a meteorological condition of the wind turbine that are indicated while the wind turbine is operated in a non-curtailed state;
+    and, calculate a possible power output of the wind turbine based at least in part on the transfer function and a meteorological condition of the wind turbine indicated while the wind turbine is operated in a curtailed state.
+
+16. One or more computer-readable storage media in accordance with claim 15 , wherein when executed by the processor, the computer-executable instructions further cause the processor to calculate a difference between the possible power output of the wind turbine and an indicated power output of the wind turbine.
+
+17. One or more computer-readable storage media in accordance with claim 15 , wherein when executed by the processor, the computer-executable instructions further cause the processor to:
+    calculate a transfer function associated with each wind turbine of a plurality of wind turbines based at least in part on a series of performance data samples corresponding to each wind turbine;
+    and, calculate a possible power output of each wind turbine based at least in part on the transfer function associated with the wind turbine and a meteorological condition indicated while the wind turbine is operated in a curtailed state.
+
+18. One or more computer-readable storage media in accordance with claim 17 , wherein when executed by the processor, the computer-executable instructions further cause the processor to calculate a total possible power output based on the calculated possible power output of each wind turbine.
+
+19. One or more computer-readable storage media in accordance with claim 18 , wherein when executed by the processor, the computer-executable instructions further cause the processor to calculate a difference between the total possible power output and a total indicated power output of the plurality of wind turbines.
+
+20. One or more computer-readable storage media in accordance with claim 15 , wherein when executed by the processor, the computer-executable instructions cause the processor to calculate a transfer function by calculating a transfer function relating power output of the wind turbine to wind speed.

@@ -1,0 +1,228 @@
+Publication Number: US-2019173390-A1
+Title: Power conversion device
+Publication Date: 2019-06-06
+Filing Date: 2018-11-20
+Priority Date: 2017-12-05
+Application Number: US:16/196,049
+Inventors: Kazuki TAKEGAWA; Satoshi Ishibashi; Kazuhiko Otsuka; Masaya Takahashi
+Assignee: Honda Motor Co Ltd
+
+======================================================================
+ABSTRACT
+======================================================================
+In inverter control for supplying power to a motor, a power conversion device includes a temperature sensor for detecting a temperature of the inverter, a voltage sensor for detecting a voltage between terminals of a capacitor that smooths the voltage between terminals between the power source and the inverter, an inverter controller for controlling the inverter, a rotation speed sensor for detecting a rotation speed of the motor, an electric current sensor for detecting electric current supplied to the motor and a discharge determination instruction controller for giving an instruction for discharging electric charges accumulated in the capacitor, in which, control of reducing the rotation speed of the motor and discharge control of the capacitor are performed in accordance with the temperature of the inverter, the rotation speed of the motor and the electric current supplied to the motor.
+
+======================================================================
+DESCRIPTION
+======================================================================
+BACKGROUND OF THE INVENTION
+
+
+FIELD OF THE INVENTION
+
+[0001] The present invention relates to a power conversion device, and particularly relates to a power conversion device including a device that controls discharge of electric charges accumulated in a capacitor.
+
+
+DESCRIPTION OF RELATED ART
+
+[0002] A power conversion device includes a boost converter that boosts a DC voltage supplied from a chargeable/dischargeable DC power source, a primary smoothing capacitor that smooths a voltage between the DC power supply and the boost converter, an inverter that converts a high-pressure DC voltage outputted from the boost converter into an AC voltage and a secondary smoothing capacitor that smooths a voltage between the boost converter and the inverter, having a function of supplying the AC voltage outputted from the inverter to a motor.
+
+[0003] In a vehicle provided with the power conversion device, electric charges accumulated in the secondary smoothing capacitor are discharged immediately when the vehicle collides or an engine is stopped for preventing electrical shock. The discharge is performed by three-phase ON control of the inverter so that all switching devices in an upper arm and all switching devices in a lower arm in plural switching devices of the inverter are in an ON state. However, a voltage of the secondary smoothing capacitor is increased due to an induced voltage from the motor when the motor is rotating at the time of the control, therefore, a discharging time may be elongated and a temperature of the inverter may be increased to a limit temperature of driving.
+
+[0004] Accordingly, in the description of Patent Literature 1, three-phase ON control is stopped when the temperature of an inverter reaches a threshold value or more obtained by subtracting an estimated increased temperature in the discharge control from the limit temperature of driving during execution of the three-phase ON control for suppressing voltage increase due to the induced voltage from the motor.
+
+[0005] However, in the technique proposed in Patent Literature 1, there is a problem that an action for a case where it is difficult to detect the rotation speed of the motor is not considered and thus it is difficult to execute the discharge control when the rotation speed is not detected. There is also a problem that gradual reduction of temperature and elongated execution time of discharge control occuring after the three-phase ON control is stopped are not considered, furthermore, there is a problem that determination for stopping the three-phase ON control is made in an early stage as a threshold for determining the stop of the three-phase ON control is set to a lower value than the limit temperature of driving.
+
+
+[PATENT LITERATURE 1] JP-A-2016-111754
+
+
+SUMMARY OF THE INVENTION
+
+[0006] In view of the above problems, an object of the present invention is to provide a power conversion device capable of continuing operation without stopping operation even when a sensor is not normal under the control of reducing the rotation speed of the motor and during rapid discharge after the vehicle collision or after the engine stop, and capable of discharging high-pressure electric charges accumulated in the secondary smoothing capacitor without causing a failure due to temperature increase in inverter devices.
+
+[0007] A power conversion device connected between a power source and a motor according to the present invention includes an inverter for converting a voltage outputted from the power source into an AC voltage, a temperature sensor for detecting a temperature of the inverter, a capacitor that smooths a voltage between terminals between the power source and the inverter, a voltage sensor for detecting the voltage between terminals of the capacitor, an inverter controller for controlling the inverter, a rotation speed sensor for detecting a rotation speed of the motor, an electric current sensor for detecting electric current supplied to the motor, and a discharge determination instruction section for giving an instruction for discharging electric charges accumulated in the capacitor, in which, after control of reducing the rotation speed of the motor is performed in accordance with the temperature of the inverter, the rotation speed of the motor and the electric current supplied to the motor, discharge control of the capacitor is performed.
+
+[0008] In the power conversion device according to the present invention, the control of reducing the rotation speed of the motor and the discharge operation of electric charges accumulated in the capacitor can be completed while avoiding a failure of the inverter due to the increase in temperature.
+
+[0009] The foregoing and other object, features, aspects, and advantages of the present invention will become more apparent from the following detailed description of the present invention when taken in conjunction with the accompanying drawings.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0010] FIG. 1 is a configuration diagram showing a power conversion device according to an embodiment;
+
+[0011] FIG. 2 is a circuit diagram showing a configuration of a boost converter of the power conversion device;
+
+[0012] FIG. 3 is a circuit diagram showing a configuration of an inverter of the power conversion device;
+
+[0013] FIG. 4 is a flowchart showing control of reducing a rotation speed and rapid discharge control in the power conversion device according to the embodiment;
+
+[0014] FIG. 5 is a flowchart showing the control of reducing the rotation speed in the power conversion device according to the embodiment;
+
+[0015] FIG. 6 is a flowchart showing the rapid discharge control in the power conversion device according to the embodiment; and
+
+[0016] FIG. 7 is a diagram showing a configuration of a discharge control device used for the power conversion device.
+
+
+DESCRIPTION OF EMBODIMENTS
+
+[0017] Hereinafter, a discharge device of a power conversion device according to an embodiment will be explained with reference to the drawings. A case in which the power conversion device is mounted on a car will be explained in the embodiment, however, the power conversion device may be mounted on vehicles other than the car.
+
+
+EMBODIMENT
+
+[0018] FIG. 1 is a configuration diagram showing a power conversion device according to the embodiment. In FIG. 1 , the power conversion device has a configuration of a range surrounded by a dotted line, which is provided between a DC power source 10 and a three- phase AC motor 60 and includes a boost converter 20 , a primary smoothing capacitor 30 , an inverter 40 , a secondary smoothing capacitor 50 , a voltage sensor 51 , a rotation speed sensor 61 of a motor, an electric current sensor 62 and a discharge control device 70 .
+
+[0019] The DC power source 10 is capable of charging and discharging, which exchanges power with the three- phase AC motor 60 through the inverter 40 . The boost converter 20 is provided between the DC power source 10 and the inverter 40 , and a DC voltage supplied from the DC power source 10 is boosted by DC/DC conversion. (When an output voltage of the DC power source is sufficient, the boost converter 20 may be omitted). The primary smoothing capacitor 30 is connected between the DC power source 10 and the boost converter 20 , which smooths the voltage between the DC power source 10 and the boost converter 20 .
+
+[0020] The inverter 40 converts a high-pressure DC voltage outputted from the boost converter 20 into an AC voltage by DC/AC conversion. The secondary smoothing capacitor 50 is connected between the boost converter 20 and the inverter 40 , which smooths the voltage between the boost converter 20 and the inverter 40 . The voltage sensor 51 measures a voltage between a high-pressure side node and a low-pressure side node of the secondary smoothing capacitor 50 .
+
+[0021] The AC voltage outputted from the inverter 40 is applied to the three- phase AC motor 60 , thereby generating power for controlling a driving force and a braking force of a vehicle or for controlling the vehicle. The rotation speed sensor 61 of the motor is a means for detecting a rotation speed, measuring the rotation speed of the three- phase AC motor 60 . The electric current sensor 62 is a means for detecting electric current, which measures a current value flowing in the three- phase AC motor 60 .
+
+[0022] The discharge control device 70 includes a converter controller 71 , an inverter controller 72 and a discharge determination instruction section 73 . The discharge determination instruction section 73 instructs the inverter controller 72 as an inverter controller to discharge electric charges accumulated in the secondary smoothing capacitor 50 in a case where a collision of the vehicle is detected by a discharge determination section 74 and a case where an engine is stopped by a vehicle speed controller 75 . At the same time, the discharge determination instruction section 73 instructs the converter controller 71 to discharge electric charges accumulated in the primary smoothing capacitor 30 and an energy transfer capacitor 23 (shown in FIG. 2 ) in the boost converter 20 . The detection of the collision of the vehicle by the discharge determination section 74 is indirectly performed based on various condition variations of the vehicle generated at the time of the collision.
+
+[0023] The boost converter 20 includes an arm in which four power semiconductor devices are connected in series.
+
+[0024] The converter controller 71 controls switching operations of semiconductor switching devices 21 a , 21 b , 21 c and 21 d as components of power semiconductor devices included in the boost converter 20 the configuration of which is shown in FIG. 2 and performs DC/DC conversion in the boost converter 20 . The inverter controller 72 controls switching operations of semiconductor switching devices 41 a , 41 b , 41 c , 41 d , 41 e and 41 f in an upper-arm side power semiconductor device 44 a and a lower-arm side power semiconductor device 44 b as switching arms included in the inverter 40 the configuration of which is shown in FIG. 3 and performs DC/AC conversion in the inverter 40 .
+
+[0025] In the boost converter 20 and the inverter 40 , the power semiconductor device is configured so that a semiconductor switching device and a semiconductor rectifier are connected in anti-parallel with each other as one unit. A serial connected body of the power semiconductor devices is called an arm.
+
+[0026] In an arm of the boost converter 20 , an IGBT made of Si as a material is used for the semiconductor switching devices 21 a , 21 b , 21 c and 21 d , and a PiN diode also made of Si as a material is used for semiconductor rectifiers 22 a , 22 b , 22 c and 22 d as shown in FIG. 2 .
+
+[0027] A cathode electrode K of the semiconductor rectifier 22 a is connected to a collector electrode C of the semiconductor switching device 21 a , an anode electrode A of the semiconductor rectifier 22 a is connected to an emitter electrode E of the semiconductor switching device 21 a , which are connected in anti-parallel with each other as one unit of the power semiconductor device. Here, an emitter electrode E of the semiconductor switching device 21 d is connected to a low-voltage side node N 1 of the primary smoothing capacitor 30 as well as connected to a low-voltage side node N 2 of the secondary smoothing capacitor 50 . The low-voltage side node N 2 is connected to nodes Nu, Nv and Nw of the lower-arm side power semiconductor device 44 b of the inverter 40 .
+
+[0028] Accordingly, a low-voltage side output terminal of the DC power source 10 , the low-voltage side nodes N 1 , N 2 and the nodes Nu, Nv and Nw of the lower-arm side power semiconductor device 44 b of the inverter 40 have the same potential (typically, a potential Vn).
+
+[0029] A collector electrode C of the semiconductor switching device 21 d is connected to an emitter electrode E of the semiconductor switching device 21 c and a low-voltage side node of the energy transfer capacitor 23 . A collector electrode C of the semiconductor switching device 21 c is connected to an emitter electrode E of the semiconductor switching device 21 b and an end of a coil of a reactor 24 . A collector electrode C of the semiconductor switching device 21 b is connected to the emitter electrode E of the semiconductor switching device 21 a and a high-voltage side node of the energy transfer capacitor 23 .
+
+[0030] On the other hand, the collector electrode C of the semiconductor switching device 21 a is connected to a high-voltage side node P 2 of the secondary smoothing capacitor 50 . The high-voltage side node P 2 is connected to nodes Pu, Pv and Pw of the upper-arm side power semiconductor device 44 a of the inverter 40 . Therefore, the high-voltage side node P 2 and the nodes Pu, Pv and Pw of the upper-arm side power semiconductor device 44 a of the inverter 40 a have the same potential (typically, a potential Vp).
+
+[0031] The inverter 40 is configured as shown in FIG. 3 . The number of arms provided in the inverter 40 corresponds to the number of phases of the three- phase AC motor 60 to be driven, and U-phase, V-phase and W-phase three switching arms 45 a , 45 b and 45 c are provided in this case.
+
+[0032] In the U-phase switching arm 45 a of the inverter 40 , for example, the insulated gate bipolar transistor (IGBT) made of Si as a material is used for the semiconductor switching devices 41 a and 41 b , and the PiN diode also made of Si as a material is used for the semiconductor rectifiers 42 a and 42 b.
+
+[0033] A cathode electrode K of the semiconductor rectifier 42 a is connected to a collector electrode C of the semiconductor switching device 41 a , and an anode electrode A of the semiconductor rectifier 42 a is connected to an emitter electrode E of the semiconductor switching device 41 a , which are connected in anti-parallel with each other as one unit of the power semiconductor device. Similarly, a cathode electrode K of the semiconductor rectifier 42 b is connected to a collector electrode C of the semiconductor switching device 41 b , and an anode electrode A of the semiconductor rectifier 42 b is connected to an emitter electrode E of the semiconductor switching device 41 b . The U-phase switching arm 45 a of the inverter 40 is configured so that the power semiconductor device including the semiconductor switching device 41 a and the semiconductor rectifier 42 a is connected to the power semiconductor device including the semiconductor switching device 41 b and the semiconductor rectifier 42 b in series.
+
+[0034] The V- phase switching arm 45 b and the W-phase switching arm 45 c of the inverter 40 are also configured so that the power semiconductor device including the semiconductor switching device 41 c and the semiconductor rectifier 42 c is connected to the power semiconductor device including the semiconductor switching device 41 d and the semiconductor rectifier 42 d in series, as well as so that the power semiconductor device including the semiconductor switching device 41 e and the semiconductor rectifier 42 e is connected to the power semiconductor device including the semiconductor switching device 41 f and the semiconductor rectifier 42 f in series. The inverter controller 72 controls switching operations of semiconductor switching devices inside the upper-arm side power semiconductor device 44 a and the lower-arm side power semiconductor device 44 b in the switching arms 45 a , 45 b and 45 c included in the inverter 40 and adjusts potentials of connection nodes Uac, Vac and Wac with respect to the three- phase AC motor 60 , thereby controlling a current amount flowing in the three- phase AC motor 60 .
+
+[0035] As a result, the three- phase AC motor 60 generates power for controlling the driving force and the braking force of the vehicle and controlling of the vehicle. The inverter controller 72 also acquires rotation information of the three- phase AC motor 60 from a rotation speed sensor 61 .
+
+[0036] Next, the operation of the power conversion device at the time of a collision of the vehicle or at the time of an engine stop will be explained. First, the discharge controller 70 stops the vehicle safely when a collision of the vehicle is detected by the discharge determination section 74 or in a case where use of the vehicle is ended and the engine is stopped by the vehicle speed controller 75 .
+
+[0037] Subsequently, power supply from the DC power source 10 is stopped, and the discharge determination instruction section 73 instructs the inverter controller 72 to execute a discharge operation. The inverter controller 72 first controls all the semiconductor switching devices inside the inverter 40 to be in an off (open) state in accordance with the instruction for executing the discharge operation by the discharge determination instruction section 73 and acquires rotation information from the rotation speed sensor 61 of the motor.
+
+[0038] Here, in a case where rotation information from the rotation speed sensor 61 of the motor indicates that the three- phase AC motor 60 is still rotating even though the above control has been performed, there is a possibility that the three- phase AC motor 60 continues rotating due to external factors such as a case where driving wheels (not shown) of the vehicle are spinning in a state of being floated from a road surface or a case where the vehicle is not completely stopped after the collision.
+
+[0039] In such cases, a counter electromotive force is generated in the three- phase AC motor 60 and electric current flows in the power semiconductor devices inside the inverter 40 , which may charge the secondary smoothing capacitor 50 which should be originally discharged. Accordingly, in a case where the three- phase AC motor 60 rotates and the counter electromotive force is generated although the vehicle collides and relief activities due to some factors and accident handling of the vehicle should be performed, the rotation speed of the three- phase AC motor 60 is immediately reduced and discharge control is performed so as not to charge the secondary smoothing capacitor 50 . The discharge control is performed also when the vehicle is normally stopped for improving safety performance.
+
+[0040] In the embodiment, temperature sensors 43 a and 43 b are provided for acquiring temperatures of the upper-arm side power semiconductor device 44 a and the lower-arm side power semiconductor device 44 b of the inverter 40 as shown in FIG. 3 .
+
+[0041] Next, the discharge operation of discharging electric charges in the secondary smoothing capacitor 50 by the inverter controller 72 will be explained with reference to a flowchart shown in FIG. 4 .
+
+[0042] First, after the start (Step S 100 ), the discharge determination instruction section 73 acquires collision detection information of the vehicle from the discharge determination section 74 (for example, an accelerator sensor). When a vehicle collision is detected, the discharge determination instruction section 73 outputs an instruction of discharge to the inverter controller 72 , and the process proceeds to Step S 400 . When a collision is not detected, the process proceeds to Step S 107 .
+
+[0043] In Step S 107 , vehicle speed information is acquired from the vehicle speed controller 75 , and the instruction of discharge is outputted to the inverter controller 72 when the stop of the vehicle is detected, then, the process proceeds to Step S 400 . When the stop of the vehicle is not detected, the process returns to Step S 101 .
+
+[0044] In Step S 400 , whether the rotation speed sensor 61 of the motor is normal is checked. When the sensor is normal, the process proceeds to Step S 102 and when the sensor is not normal, whether the electric current sensor 62 is normal is checked in Step S 401 . When the electric current sensor 62 is normal, a motor current value Imot is acquired in Step S 411 . When it is determined that it is difficult to detect an electric current value because the electric current sensor 62 is not normal in Step S 401 , control of reducing the rotation speed of the motor is performed for a certain period of time in Step S 412 . After that, rapid discharge control is performed to complete electric discharge.
+
+[0045] In Step S 102 , information of a rotation speed Rmot is acquired by the rotation speed sensor 61 , and the control of reducing the rotation speed is performed so that the motor rotation speed Rmot is less than a threshold value Rth which is previously set as shown in Step SA. When the rotation speed sensor 61 is not normal in Step S 400 , an electric current value detected by the electric current sensor 62 is used instead of using the rotation speed by the rotation speed sensor 61 . That is, when the electric current value detected by the electric current sensor 62 exceeds the threshold value which is previously set, the control of reducing the rotation speed is continued by the inverter controller (inverter controller 72 ). After Step SA, a voltage between terminals Vc is acquired in Step S 104 , and the rapid discharge control is performed so that the voltage between terminals Vc of the capacitor becomes less than a threshold value Vth as shown in Step SB, then, the process ends in Step S 106 .
+
+[0046] The specific contents of Step SA are as shown in FIG. 5 . That is, the rotation speed Rmot obtained in Step S 102 is compared with the threshold value Rth which is previously set in Step S 103 . The given threshold value Rth is a setting value for determining whether it is necessary to reduce the rotation speed of the three- phase AC motor 60 or not. When it is determined that Rmot>Rth, the control of reducing the rotation speed of the motor is started as a rotation speed exceeds the given rotation speed, then, the process proceeds to Step S 200 . On the other hand, when Rmot>Rth is not determined, that is, when it is determined that the rotation speed is less than the given rotation speed, the process proceeds to Step S 104 . When the electric current value detected by the electric current sensor 62 is less than the threshold value which is previously set in a case where the rotation speed sensor 61 is not normal, the process proceeds to Step S 104 in the same manner as in the case where the rotation speed is less than the given rotation speed, and discharge control is performed by the inverter controller (inverter controller 72 ).
+
+[0047] In Step S 200 , the control of reducing the rotation speed of the motor is started. The control of reducing the rotation speed of the motor is discharge control performed for suppressing the rotation speed of the three- phase AC motor 60 . For example, the control is performed under a condition where the entire upper-arm side power semiconductor device 44 a is in an OFF-state and the entire lower-arm side power semiconductor device 44 b is in an ON-state at the same time.
+
+[0048] In Step S 201 , the rotation speed Rmot obtained when the control of reducing the rotation speed of the motor is performed is acquired from the rotation speed sensor 61 , and the process proceeds to Step S 202 .
+
+[0049] In Step S 202 , the rotation speed Rmot obtained in Step S 201 is compared with the given threshold value Rth which is previously set. When it is determined that Rmot>Rth, the control of reducing the rotation speed of the motor is continued, and the process proceeds to Step S 210 . On the other hand, when Rmot>Rth is not determined, the process proceeds to Step S 203 to end the control of reducing the rotation speed of the motor, then, the process proceeds to Step S 104 . The threshold values Rth used when making comparison in Step S 103 and Step S 202 may be the same setting value as well as different setting values.
+
+[0050] In Step S 210 , temperature information TMinv of the inverter 40 is acquired from the temperature sensor 43 b , and the process proceeds to Step S 211 .
+
+[0051] In Step S 211 , the temperature information TMinv of the inverter 40 obtained in Step S 210 is compared with a given threshold value TMth 1 (limit temperature of driving) which is previously set. When it is determined that TMinv>Tmth 1 , it is determined that the temperature of the lower-arm side power semiconductor device 44 b may be increased and there is a possibility that the lower-arm side power semiconductor device 44 b results in failure, and the process proceeds to Step S 212 , where the control of reducing the rotation speed of the motor is temporarily stopped. On the other hand, when TMinv>TMth 1 is not determined, the temperature of the lower-arm side power semiconductor device 44 b is appropriate and the control of reducing the rotation speed of the motor is continued, then, the process proceeds to Step S 201 .
+
+[0052] In Step S 212 , a stop time Tth 1 during which the control of reducing the rotation speed of the motor is temporarily stopped is calculated, and the process proceeds to Step S 213 . As a method of calculating the stop time, for example, the following formula can be used.
+
+[0000] Tth 1= d 1× TM inv ( d 1 is an influence coefficient of parameters).
+
+[0053] In Step S 213 , the control of reducing the rotation speed of the motor is temporarily stopped and counting of an elapsed stop time is started. Accordingly, the entire lower-arm side power semiconductor device 44 b is in the OFF state and the temperature in the lower-arm side power semiconductor device 44 b is reduced.
+
+[0054] In Step S 214 , an elapsed stop time Tstop is acquired and the process proceeds to Step S 215 .
+
+[0055] In Step S 215 , the elapsed stop time Tstop obtained in Step S 214 is compared with the stop time Tth 1 calculated in Step S 212 . When it is determined that Tstop>Tth 1 , the control of reducing the rotation speed of the motor is started again, and the process proceeds to Step S 200 . On the other hand, when Tstop>Tth 1 is not determined, the temporary stop of the control of reducing the rotation speed of the motor is continued and the process proceeds to Step S 220 .
+
+[0056] In Step S 220 , temperature information TMinv of the inverter 40 is acquired from the temperature sensors 43 a and 43 b , and the process proceeds to Step S 221 .
+
+[0057] In Step S 221 , the temperature information TMinv of the inverter 40 obtained in Step S 220 is compared with a given threshold TMth 2 (temperature in which driving is possible) which is previously set. When it is determined that TMinv>TMth 2 , it is determined that the temperature of the lower-arm side power semiconductor device 44 b is not a suitable temperature for restarting the control of reducing the rotation speed of the motor and the process proceeds to Step S 214 , where the temporary stop of the control of reducing the rotation speed of the motor is continued. On the other hand, when TMinv>TMth 2 is not determined, the temperature of the lower-arm side power semiconductor device 44 b is determined to be suitable and the control of reducing the rotation speed of the motor is restarted, then, the process proceeds to Step S 200 . TMth 1 and TMth 2 have a relationship of TMth 1 >TMth 2 . The control of reducing the rotation speed of the motor is restarted when the temperature of the lower-arm side power semiconductor device 44 b exceeds the TMth 2 before the temporary stop time passes.
+
+[0058] The specific contents of Step SB are as shown in FIG. 6 . That is, the voltage between terminals Vc of the secondary smoothing capacitor 50 is acquired by the voltage sensor 51 in Step S 104 , and the process proceeds to Step S 105 .
+
+[0059] In Step S 105 , the voltage between terminals Vc obtained in Step S 104 is compared with a given threshold value Vth which is previously set. Vth is a setting value for determining whether it is necessary to reduce the voltage between terminals of the secondary smoothing capacitor or not, and when it is determined that Vc>Vth, the rapid discharge control is started and the process proceeds to Step S 300 . On the other hand, Vc>Vth is not determined, the process proceeds to Step S 106 to end the process.
+
+[0060] In Step S 300 , rapid discharge control is started. The rapid discharge control is discharge control performed for rapidly discharging electric charges of the secondary smoothing capacitor. For example, the control is performed by switching between a state in which the entire upper-arm side power semiconductor device 44 a is OFF and the entire lower-arm side power semiconductor device 44 b is ON at the same time and a state in which the entire upper-arm side power semiconductor device 44 a is ON and the entire lower-arm side power semiconductor device 44 b is OFF at the same time.
+
+[0061] In Step S 301 , the voltage between terminals Vc at the time of performing rapid discharge control is acquired from the voltage sensor 51 and the process proceeds to Step S 302 .
+
+[0062] In Step S 302 , the voltage between terminals Vc obtained in Step S 301 is compared with the given threshold Vth which is previously set. When it is determined that Vc>Vth, the rapid discharge control is continued, and the process proceeds to Step S 310 . On the other hand, when Vc>Vth is not determined, the process proceeds to Step S 303 to end the rapid discharge control, then, the process proceeds to Step S 106 to end the process.
+
+[0063] The threshold values Vth used when making comparison in Step S 105 and Step S 302 may be the same setting value as well as different setting values.
+
+[0064] In Step S 310 , temperature information TMinv of the inverter 40 is acquired by the temperature sensors 43 a and 43 b , and the process proceeds to Step S 311 .
+
+[0065] In Step S 311 , the temperature information TMinv of the inverter 40 obtained in Step S 310 is compared with a given threshold value TMth 3 (limit temperature of driving) which is previously set. When TMinv>TMth 3 is determined, it is determined that temperatures of the semiconductor switching devices 44 a and 44 b are increased and there is a possibility that the semiconductor switching devices 44 a and 44 b result in failure, and the process proceeds to Step S 312 to temporarily stop the rapid discharge control. On the other hand, TMinv>TMth 3 is not determined, the temperatures of the semiconductor switching devices 44 a and 44 b are determined to be suitable and the rapid discharge control is continued, then, the process proceeds to Step S 301 .
+
+[0066] In Step S 312 , a stop time Tth 2 during which the rapid discharge control is temporarily stopped is calculated, and the process proceeds to Step S 313 . As a method of calculating the stop time, for example, the following formula can be used.
+
+[0000] Tth 2= d 2× TM inv ( d 2 is an influence coefficient of parameters).
+
+[0067] In Step S 313 , the rapid discharge control is temporarily stopped and counting of the elapsed stop time is started. Accordingly, switching of the semiconductor switching devices 44 a and 44 b are stopped and temperatures of the semiconductor switching devices 44 a and 44 b are decreased.
+
+[0068] In Step S 314 , an elapsed stop time Tstop is acquired and the process proceeds to Step S 315 .
+
+[0069] In Step S 315 , the elapsed stop time Tstop obtained in Step S 314 is compared with the stop time Tth 2 calculated in Step S 312 . When it is determined that Tstop>Tth 2 , the rapid discharge control is started again, and the process proceeds to Step S 300 . On the other hand, when Tstop>Tth 2 is not determined, the temporary stop of the rapid discharge control is continued and the process proceeds to Step S 320 .
+
+[0070] In Step S 320 , temperature information TMinv of the inverter 40 is acquired by the temperature sensors 43 a and 43 b , and the process proceeds to Step S 321 .
+
+[0071] In Step S 321 , the temperature information TMinv of the inverter 40 obtained in Step S 320 is compared with a given threshold value TMth 4 (temperature in which driving is possible) which is previously set. When TMinv>TMth 4 is determined, it is determined that temperatures of the semiconductor switching devices 44 a and 44 b are not suitable temperatures for restarting rapid discharge control, and the process proceeds to Step S 314 to continue temporary stop of the rapid discharge control. On the other hand, when TMinv>TMth 4 is not determined, it is determined that the temperature of the inverter is decreased to a temperature in which driving is possible and that the temperatures of the semiconductor switching devices 44 a and 44 b are suitable, therefore, the rapid discharge control is started again and the process proceeds to Step S 300 . TMth 3 and TMth 4 have a relationship of the TMth 3 >TMth 4 , and when the temperatures of the semiconductor switching devices 44 a and 44 b are less than TMth 4 before the temporary stop time passes, it is determined that the temperature of the inverter is decreased to the temperature in which the driving is possible, therefore, rapid discharge control is started again.
+
+[0072] The control of reducing the rotation speed of the three- phase AC motor 60 and the rapid discharge control of the secondary smoothing capacitor 50 are performed as described above, thereby controlling the three- phase AC motor 60 to be a sufficiently low rotation speed while avoiding a failure due to temperature increase of the inverter and rapidly performing discharge of the secondary smoothing capacitor 50 .
+
+[0073] In a case where the means for detecting the rotation speed of the motor is not normal and it is difficult to detect the rotation speed in Step S 400 , the control of reducing the rotation speed of the motor can be continued by using the electric current value in Step S 401 .
+
+[0074] In this case, the electric value is used instead of the motor rotation speed as the threshold value for the control of reducing the rotation speed of the motor used after Step S 103 .
+
+[0075] Also in Step S 400 and Step S 401 , when neither the motor rotation sensor nor the electric current sensor is not normal and detection is not capable of being performed, the discharge operation can be performed by making a transition to Step S 104 for starting rapid discharge control after the control of reducing the rotation speed of the motor is continued in Step S 412 during a fixed period of time Tcont which is previously set.
+
+[0076] The discharge controller 70 is configured by including a processor 700 and a storage device 701 as shown in FIG. 7 as an example of hardware. The storage device 701 includes a volatile storage device such as a random access memory and a non-volatile auxiliary storage device such as a flash memory, though not shown in detail. It is also preferable that an auxiliary storage device of a hard disk may be provided instead of the flash memory. The processor 700 executes a program inputted from the storage device 701 . In this case, the program is inputted from the auxiliary storage device to the processor 700 through the volatile storage device. The processor 700 may also output data such as a calculation result to the volatile storage device of the storage device 701 as well as may store data in the auxiliary storage device through the volatile storage device.
+
+[0077] Discharge control of the primary smoothing capacitor 30 and the energy transfer capacitor 23 may be performed by the converter controller 71 at the same time as the above-described discharge of the secondary smoothing capacitor 50 .
+
+[0078] In the preset invention, suitable combinations, suitable alterations and omission of arbitrary components in the embodiment may occur within a scope of the present invention.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A power conversion device connected between a power source and a motor comprising:
+    an inverter for converting a voltage outputted from the power source into an AC voltage;
+    a temperature sensor for detecting a temperature of the inverter;
+    a capacitor that smooths a voltage between terminals between the power source and the inverter;
+    a voltage sensor for detecting the voltage between terminals of the capacitor;
+    an inverter controller for controlling the inverter;
+    a rotation speed sensor for detecting a rotation speed of the motor;
+    an electric current sensor for detecting electric current supplied to the motor;
+    and a discharge determination instruction controller for giving an instruction for discharging electric charges accumulated in the capacitor, wherein, after control of reducing the rotation speed of the motor is performed in accordance with the temperature of the inverter, the rotation speed of the motor and the electric current supplied to the motor, discharge control of the capacitor is performed.
+
+2. The power conversion device according to claim 1 , wherein, in a case where the rotation speed of the motor exceeds a predetermined threshold value, the control of reducing the rotation speed is performed by the inverter controller, in a case where the temperature of the inverter exceeds a limit temperature of driving during the control of reducing the rotation speed, the control of reducing the rotation speed is stopped, and in a case where the temperature of the inverter is decreased to a temperature in which driving is possible, the control of reducing the rotation speed is started again.
+
+3. The power conversion device according to claim 1 , wherein, in a case where the rotation speed of the motor is less than the predetermined threshold value, discharge control of the capacitor is performed by the inverter controller, in a case where the temperature of the inverter exceeds a predetermined threshold value during the discharge control, the discharge control is stopped, and in a case where the temperature of the inverter is less than the threshold value, the discharge control is started again.
+
+4. The power conversion device according to claim 2 , wherein the stop of the control of reducing the rotation speed does not exceed a given period of time, in a case where the rotation speed is decreased to be less than the threshold value, the discharge control is performed, and in a case where the temperature of the inverter exceeds the limit temperature of driving during the discharge control, the discharge control is stopped.
+
+5. The power conversion device according to claim 3 , wherein a duration of the stop of the discharge control does not exceed a given period of time.
+
+6. The power conversion device according to claim 1 , wherein transition between the control of reducing the rotation speed and the discharge control is set by an electric current value detected by the electric current sensor.
+
+7. The power conversion device according to claim 2 , wherein, in a case where the electric current value detected by the electric current sensor exceeds the predetermined threshold value when the rotation speed sensor is not normal, the control of reducing the rotation speed is performed by the inverter controller.
+
+8. The power conversion device according to claim 3 , wherein, in a case where the electric current value detected by the electric current sensor is less than the predetermined threshold value when the rotation speed sensor is not normal, the discharge control is performed by the inverter controller.
+
+9. The power conversion device according to claim 1 , wherein, in a case where the rotation speed sensor and the electric current sensor are not normal at the time of performing control of reducing the rotation speed, the discharge control is performed after the control of reducing the rotation speed is performed during a predetermined period of time.

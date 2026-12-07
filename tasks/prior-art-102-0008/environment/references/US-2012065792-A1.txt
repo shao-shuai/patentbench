@@ -1,0 +1,592 @@
+Publication Number: US-2012065792-A1
+Title: Supply-demand balance controller
+Publication Date: 2012-03-15
+Filing Date: 2011-03-24
+Priority Date: 2010-09-09
+Application Number: US:13/071,030
+Inventors: Minoru Yonezawa; Tomoshi Otsuki; Yoshiyuki Sakamaki; Nobutaka Nishimura
+Assignee: Toshiba Corp
+
+======================================================================
+ABSTRACT
+======================================================================
+A first predicting unit predicts a power demand required by each customer. A first reliability value calculator calculates the reliability value of the predictive power demand for each customer. Predicted power supply from a power system is calculated with respect to each power generating unit. A second reliability value calculator calculates the reliability value of the predictive power supply for each power generating unit. A balancing unit obtains a supply-demand margin level based on the difference between: a first weighted sum obtained by performing weighted sum on the predictive power demand and a weight depending on the reliability value; and a second weighted sum obtained by performing weighted sum on the predictive power supply and a weight depending on the reliability value. A plan creator creates a plan for controlling power used by the controllable appliance of the customer based on the supply-demand margin level.
+
+======================================================================
+DESCRIPTION
+======================================================================
+CROSS REFERENCE TO RELATED APPLICATIONS
+
+[0001] This application is based upon and claims the benefit of priority from the prior Japanese Patent Application No. 2010-201987, filed on Sep. 9, 2010, the entire contents of which are incorporated herein by reference.
+
+
+FIELD
+
+[0002] Embodiments of the present invention relate to a supply-demand balance controller in a smart grid, for example.
+
+
+BACKGROUND
+
+[0003] There is known an interchange judging device which detects the difference between power demand and purchased power which cannot be predicted in the stage of creating a plan. When the quality of power cannot be maintained, the interchange judging device determines, in real time, the electric energy (i.e., power) quantity to be interchanged and another power system supply-demand controller requiring the power with minimum cost.
+
+[0004] Each customer makes a contract about power demand having a predetermined value, and whether electric energy exceeding the contracted electric energy is used is judged by the interchange judging device.
+
+[0005] There is a difference between the contracted power demand and actually required power demand, and thus the contract should be made considering the power demand not to be actually consumed. Therefore, there is a problem that this interchange judging device unnecessarily creates a plan for generating a great quantity of power. Excessive power generation requires a large-scale power storage to store the excessive power.
+
+[0006] Further, when power is supplied from unstable power generating source such as solar power generating unit or wind-power power generating unit, there may be a case where a predetermined contracted electric energy cannot be supplied depending on the weather or weather conditions. There is a problem that the interchange judging device functioning in real time easily generates a request for additional power with strong possibility. Excessive supply of additional power requires a large-scale power storage store the excessive power.
+
+[0007] Further, the following is known as another prior art. In this prior art, the target output value of each power generating unit is generated from the total output of power generation based on a load allocation calculation method. In this case, an expected value showing the predictive output value of power generation and a dispersion value representing the reliability of the expected value are used. When the reliability of the predictive value is high, the target output of power generation is calculated, by economic load allocation, to be highly economical requiring minimum fuel cost. On the other hand, when the reliability of the predictive value is low, reserve power generation of a distributed type power source is secured to calculate the target output of power generation with high flexibility.
+
+[0008] In this prior art, the instability of solar power generation and wind-power power generation is expressed as reliability, and corresponding load allocation is changed depending on this reliability. In this case, the instability of the demand itself is not considered at all.
+
+[0009] Accordingly, similarly to the above prior art, power not to be actually consumed is generated, which leads the possibility of generating excessive power as a result. Further, there is a problem that a large-scale power storage must be built and kept in the system to store the excessive power generated in this case.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0010] FIG. 1 is a block diagram of a supply-demand control system including a supply-demand balance controller according to a first embodiment.
+
+[0011] FIG. 2 is a block diagram of an electric supply plan creator in the supply-demand balance controller of FIG. 1 .
+
+[0012] FIG. 3 shows an example of concrete appliances of a customer.
+
+[0013] FIG. 4 shows a first example of demand data.
+
+[0014] FIG. 5 shows a second example of demand data.
+
+[0015] FIG. 6 shows a third example of demand data.
+
+[0016] FIG. 7 shows a fourth example of demand data.
+
+[0017] FIG. 8 shows a fifth example of demand data.
+
+[0018] FIG. 9 shows a sixth example of demand data.
+
+[0019] FIG. 10 shows a first example of controllable demand information.
+
+[0020] FIG. 11 shows a second example of controllable demand information.
+
+[0021] FIG. 12 shows a third example of controllable demand information.
+
+[0022] FIG. 13 shows a fourth example of controllable demand information.
+
+[0023] FIG. 14 shows a fifth example of controllable demand information.
+
+[0024] FIG. 15 schematically shows how to predict demand.
+
+[0025] FIG. 16 schematically shows how to predict power generation.
+
+[0026] FIG. 17 shows a method for calculating the reliability value of the predictive demand.
+
+[0027] FIG. 18 shows the operation of a supply-demand balancing unit.
+
+[0028] FIG. 19 shows an example of a controllable demand generating/stopping judgment table.
+
+[0029] FIG. 20 shows an example of a created electric supply plan.
+
+[0030] FIG. 21 shows a flow of the operation performed by the supply-demand balance controller of FIG. 1 .
+
+[0031] FIG. 22 shows how to collect the data of each customer at sampling intervals.
+
+[0032] FIG. 23 shows an example where the sampling interval is changed depending on reliability according to a second embodiment.
+
+[0033] FIG. 24 shows the operation of a supply-demand balancing unit in the second embodiment.
+
+[0034] FIG. 25 shows a flow of the overall operation performed by a supply-demand balance controller according to a third embodiment.
+
+[0035] FIG. 26 shows an example of how to calculate a supply-demand difference according to a third embodiment.
+
+
+DETAILED DESCRIPTION
+
+[0036] According to an aspect of the embodiments, there is provided a supply-demand balance controller for creating an electric supply plan (power supply plan) in a predetermined period.
+
+[0037] The controller includes: a collection controller, a first storage, a first predicting unit, a second storage, a first reliability value calculator, a power receiving unit, a distribution unit, a power supply acquiring unit, a third storage, a second predicting unit, a fourth storage, a second reliability value calculator, a balancing unit and a plan creator.
+
+[0038] The collection controller collects, from each customer, power demand data showing power consumed by customer appliances in customer's buildings, the customer appliances including a controllable appliance whose power consumption can be controlled from outside;
+
+[0039] The first storage stores a history of the power demand of each customer;
+
+[0040] The first predicting unit predicts a power demand by each customer in the predetermined period, based on the history in the first storage;
+
+[0041] The second storage stores a predictive power demand obtained by the first predicting unit;
+
+[0042] The first reliability value calculators calculates a reliability value for the predictive power demand calculated by the first predicting unit with respect to each customer, based on a difference between the power demand previously stored in the first storage and the predictive power demand previously obtained by the first predicting unit with respect to the previous power demand;
+
+[0043] The power receiving unit receives power supply from a power system, the power system generating power with a plurality of power generating units;
+
+[0044] The distribution unit distributes the power received at the power receiving unit to the customers.
+
+[0045] The power supply acquiring unit acquires data concerning power supply from the power system with respect to each power generating unit.
+
+[0046] The third storage stores a history of power supply with respect to each power generating unit.
+
+[0047] The second predicting unit predicts power to be supplied in the predetermined period with respect to each power generating unit, based on the history stored in the third storage.
+
+[0048] The fourth storage stores data of predictive power supply obtained by the second predicting unit.
+
+[0049] The second reliability value calculator calculates a reliability value for the predictive power supply obtained by the second predicting unit with respect to each power generating unit, based on a difference between the power supply previously stored in the third storage and the predictive power supply previously obtained by the second predicting unit with respect to the previous power supply.
+
+[0050] The balancing unit obtains a supply-demand margin level based on a difference between: a first weighted sum of the predictive power demand calculated by the first predicting unit by weight depending on the reliability value calculated by the first reliability value calculator; and a second weighted sum of the predictive power supply calculated by the second predicting unit by a weight depending on the reliability value calculated by the second reliability value calculator.
+
+[0051] The plan creator creates a plan for controlling power used by the controllable appliances of each customer in the predetermined period, based on the supply-demand margin level.
+
+[0052] Hereinafter, embodiments of the present invention will be explained referring to the drawings.
+
+
+FIRST EMBODIMENT
+
+[0053] FIG. 1 is a block diagram of a supply-demand control system including a supply-demand balance controller according to a first embodiment. FIG. 2 is a block diagram of an electric supply plan creator 1 in a supply- demand balance controller 50 of FIG. 1 .
+
+[0054] This supply-demand balance controller appropriately predicts power demand from a plurality of customers and power supply from a power system to appropriately control the power consumption of controllable appliance of each customer while appropriately requesting additional power from a power system such as a smart grid and discharging/charging a power storage. In this way, electric energy supply and power demand are balanced, and thus extra power generated by the power system and excessive power supply from the power system can be reduced while reducing the size of the power storage.
+
+[0055] The supply- demand balance controller 50 is connected to a power system 100 such as a smart grid, a power storage 130 for storing power, and a plurality of customers A to N.
+
+[0056] The power system 100 includes a plurality of power generating units, and generates power by these power generating units. The power generating units includes many power generating units such as nuclear power generating unit, hydraulic power generating unit, thermal power generating unit, wind-power power generating unit, solar power generating unit, wave-power power generating unit, and geothermal power generating unit.
+
+[0057] The power system 100 transmits, to the supply- demand balance controller 50 , power supply data including power supply (available electric energy supply) of each power generating unit.
+
+[0058] The power supply data is transmitted periodically or depending on the request issued from the supply- demand balance controller 50 .
+
+[0059] The supply- demand balance controller 50 receives the power supply data by a power supply input unit (power supply acquiring unit, addition requesting unit) 9 . The power supply data includes a label for identifying the power generating unit, and a schedule of electric energy supply from the power generating unit.
+
+[0060] The schedule may have various formats. It may concern power in the future time period, power currently supplied, or power supplied for a predetermined period from the present. The predetermined time period may have a format specifying a concrete time period from OO:OO to XX:XX or a format specifying 15 minutes after OO:OO.
+
+[0061] The power system 100 transmits the generated power to an supply-demand controller (power receiving unit, distribution unit) 110 through a power transmission line (not shown). The supply- demand controller 110 supplies the power to customers through a power line PL and charges the power storage 130 with the power as needed. Further, the supply- demand controller 110 discharges the power storage 130 as needed in order to supply the power drawn therefrom to customers.
+
+[0062] Customers A to N are connected to the supply- demand balance controller 50 through an information line (control line) CL and the power line PL. The information line CL transmits data or control signal between the customers A to N and the supply- demand balance controller 50 . The power line PL transmits power from the supply- demand controller 110 in the supply- demand balance controller 50 to the customers A to N.
+
+[0063] The customers A to N have communication controllers 21 a to 21 n . Further, the customers A to N have customer appliances 22 a to 22 n and controllable appliances 23 a to 23 n as power consuming appliances.
+
+[0064] The operation (power consumption) of the controllable appliance can be adjusted (controlled) from the outside. Such a controllable electric energy is called controllable demand.
+
+[0065] Some or all customers have power generators such as a solar power generation panel. In the example of FIG. 1 , the customer N has a power generator 24 n . Similarly, some of the other customers have power generators.
+
+[0066] The communication controllers 21 a to 21 n communicate with the customer appliances 22 a to 22 n and the controllable appliances 23 a to 23 n to control these appliances. Further, the communication controllers 21 a to 21 n read and transmit detailed information of the customer appliances 22 a to 22 n and the controllable appliances 23 a to 23 n depending on the request from the supply-demand balance controller. The detailed information of the controllable appliances 23 a to 23 n includes controllable demand information (see FIG. 10 to FIG. 14 ) to be explained later.
+
+[0067] The communication controllers 21 a to 21 n acquire demand data including power consumption of each of the customer appliances 22 a to 22 n and the controllable appliances 23 a to 23 n . The communication controllers 21 a to 21 n may acquire demand data including the total power consumption of the customer appliances 22 a to 22 n and the controllable appliances 23 a to 23 n . The power consumption of each or all of the appliances can be acquired by using various well-known methods. For example, the acquisition can be realized by using a distribution board. Further, the communication controller of a customer having a power generator acquires the power generation data of the power generator.
+
+[0068] The communication controllers 21 a to 21 n can transmit, to the supply- demand balance controller 50 , detailed appliance information including demand data, power generation data, and controllable demand information, the transmission being performed periodically or depending on the request from the supply- demand balance controller 50 .
+
+[0069] FIG. 3 shows an example of concrete appliances of the customer N.
+
+[0070] An air conditioner 23 n ( 1 ) and an electric car 23 n ( 2 ) are arranged as controllable appliances. A solar power generation panel 24 n is arranged as a power generator. In this case, the customer appliance 22 n in not limited to a specific appliance. Note that the customer appliance 22 n is a normal appliance which cannot be controlled from the outside (namely, a controllable demand controller 120 ).
+
+[0071] Further, a distribution board 25 is arranged to receive, from the supply- demand controller 110 , power generated by the power system 100 or power discharged from the power storage 130 through the power line PL. The distribution board 25 distributes the received power to the appliances 22 n ( 1 ), 22 n ( 2 ), and 23 n and the communication controller 21 n consuming power in the customer's building. The distribution board 25 measures power used by each appliance, and notifies the communication controller 21 n about the measured value (power consumption) of each or all of the appliances.
+
+[0072] The communication controller 21 n receives, from the distribution board 25 , the demand data including the power consumption of each or all of the appliances, and transmits the demand data to the supply-demand balance controller through the information line CL. Further, the communication controller 21 n reads the detailed information of the appliances 23 n ( 1 ), 23 n ( 2 ), and 22 n from these appliances, and transmits the detailed information to the supply- demand balance controller 50 through the information line CL. Particularly, the communication controller 21 n transmits, to the supply- demand balance controller 50 , the controllable demand information of the controllable appliances, namely the air conditioner and electric car. Further, the communication controller 21 n transmits, to the supply- demand balance controller 50 , the power generation data of the solar power generation panel 24 n.
+
+[0073] Hereinafter, some examples will be shown about the demand data and the controllable demand information. Note that the demand data and the controllable demand information may have various formats, and are not limited to the following examples.
+
+[0074] FIG. 4 to FIG. 9 shows examples of the demand data.
+
+[0075] FIG. 4 shows a first example of the demand data.
+
+[0076] This example shows the demand data when acquiring power consumption of each customer appliance of each customer at a specific time. Note that the occurrence accuracy and reliability of each demand are shown in the “type” field. This reliability value is calculated by the customer appliance in a similar way to a reliability-level-based demand aggregator 41 to be explained later (see FIG. 2 ). The occurrence accuracy is determined depending on the level of reliability. In the present embodiment, reliability I shows high accuracy, and reliability having a level of II or thereafter shows variation. The meaning of the reliability and the occurrence accuracy will be clearly explained later.
+
+[0077] FIG. 5 shows a second example of the demand data.
+
+[0078] This example shows the demand data when acquiring the power consumption amount in a predetermined time interval.
+
+[0079] FIG. 6 shows a third example of the demand data. FIG. 7 shows a fourth example of the demand data.
+
+[0080] Each of the third and fourth examples shows the demand data when presenting the power consumption or power consumption amount classified according to the kind of the customer appliance.
+
+[0081] FIG. 8 shows a fifth example of the demand data. FIG. 9 shows a sixth example of the demand data.
+
+[0082] Each of the fifth and sixth examples shows the demand data when the total power consumption or total power consumption amount can be acquired with respect to each customer.
+
+[0083] Each of FIG. 10 to FIG. 14 shows a data example of the controllable demand information of the controllable appliance.
+
+[0084] FIG. 10 shows a first example of the controllable demand information.
+
+[0085] A plurality of fields are defined for each controllable appliance of the customer.
+
+[0086] The term “maximum power consumption amount” means the maximum power consumption amount when power is not controlled, and the term “minimum power consumption amount” means the minimum power consumption amount when power consumption is restrained by controlling power. By notifying the maximum/minimum power consumption amount of each controllable appliance, the supply- demand balance controller 50 can correctly estimate restrainable electric energy when performing the control, as will be explained later.
+
+[0087] The terms “set start time” and “set finish time” define a controllable time period.
+
+[0088] Further, the term “type” shows controllable conditions. In this example, EV can be always controlled within a specific time period, ON/OFF of lighting appliance can be arbitrarily controlled, and internal settings of air conditioner A can be freely changed.
+
+[0089] FIG. 11 shows a second example of the controllable demand information.
+
+[0090] This example is almost similar to FIG. 10 , but is different in that the maximum power consumption amount and the minimum power consumption amount are not defined.
+
+[0091] FIG. 12 shows a third example of the controllable demand information.
+
+[0092] This example shows controllable demand information in which a power demand having a specific pattern is generated within a specific time period.
+
+[0093] The example shows a demand for charging an electric car in a specific pattern formed of seven steps, and the start timing of each step can be arbitrarily controlled. The start time of each step can be controlled depending on the state of power supply as long as these seven steps are completed within the specified time period.
+
+[0094] FIG. 13 shows a fourth example of the controllable demand information.
+
+[0095] This example shows the controllable demand information in which the conditions for the state of customer appliance at the point of set finish time are specified. In the example data, conditions are given so that SOC (state of charge) of a cell becomes a predetermined state.
+
+[0096] FIG. 14 shows a fifth example of the controllable demand information.
+
+[0097] This example shows the controllable demand information in which the controllable demand is notified as power supply adjustment surplus energy when the customer owns a building having a unique energy management system.
+
+[0098] FIG. 14 shows cases which can be achieved at an arbitrary time within a specified time: a case where power can be managed by utilizing an energy management system or a storage battery in the building even when power supply is zero; a case where specific power can be reduced all the time; and a case where the possible reduction rate of power to be generated in the future is specified.
+
+[0099] A power-demand/generation data collection controller (hereinafter referred to as collection controller) 3 acquires (collects) the demand data and power generation data from the customers A to N through the information line CL. Further, the collection controller 3 collects the controllable demand information from the customers A to N. The collection is performed depending on the data collection request issued from the electric supply plan creator 1 at a predetermined timing or at predetermined intervals (e.g. Ts minute intervals). For simplification, in the following explanation, the demand data from the customers A to N includes the power demand of each appliance if not otherwise specified. Further, the power generation data from the customer includes power generation of each power generator.
+
+[0100] A power-demand/generation history storage (hereinafter referred to as history storage) 4 stores the history of the data (demand data, power generation data) collected by the collection controller 3 . That is, the history storage 4 stores and retains also previously collected data. The history storage 4 stores the demand data and power generation data previously collected and the demand data and power generation data newly inputted while distinguishing the data according to each customer and each device. Further, the history storage stores the controllable demand information with respect to each controllable appliance of the customer. The history storage 4 corresponds to a first storage and a second storage.
+
+[0101] A variable demand and power generation predicting/reliability value calculator (hereinafter referred to as demand & predicting calculator) 5 predicts the demand of each customer appliance and the power generation of each power generator with respect to each customer by using the history of the history storage 4 , thereby predictive demand and predictive power generation being obtained. Further, the demand & predicting calculator) 5 calculates the reliability value of each of the predictive demand and predictive power generation. The demand & predicting calculator (first predicting unit, first reliability value calculator) 5 stores the values of the predictive demand and the predictive power generation in the history storage 4 .
+
+[0102] The demand is predicted for interval k+1 following the present interval k and subsequent intervals as needed, the intervals being obtained by dividing the future time by time ΔT. In other words, the demand in the next interval is predicted from the demand in a plurality of previous time intervals with respect to the present time interval. Conversely, in the present interval, the plan (supply-demand control) determined in the interval preceding the present interval is simultaneously carried out. The interval k+1 corresponds to a target predetermined period of plan creating.
+
+[0103] The predicting method will be concretely explained. A predictive model is constructed so that the demand in the interval following a certain time interval is predicted from the demand in a plurality of previous time intervals. Then, the demand in the next interval k+1 is predicted from this predictive model and the demand in the previous time intervals with respect to the present interval k. FIG. 15 schematically shows how the demand is predicted as the interval proceeds (“predictive difference” described in the drawing will be explained later). There are many known models for predicting the future value from the past value, and any model may be used. Hereinafter, a simple example will be shown as to a case using linear regression.
+
+[0104] A regression model is defined to predict the demand in interval h+1 from the sum of constant term AO and the linear combination of variables X h-1 , X h-2 , X h-3 , . . . , X h-s representing the demand (results) in a plurality of intervals h−1, h−2, h−3, . . . , h−s with variables' coefficients A h-1 , A h-2 , A h-3 , . . . , A h-s . Here, the interval h−x means the interval preceding the interval h by x intervals. The coefficient and constant term of this regression model may be obtained by a least-square method. By using this regression model, the demand in the interval k+1 is predicted from the demand in the intervals k−1, k−2, k−3, . . . , k−s. The interval k−x means the interval preceding the interval k by x intervals (i.e. the interval preceding the present interval k by x intervals). A residual term may be added to the above regression model. The length of each interval is the same, namely ΔT. In a similar way to the above, it is also possible to construct an arbitrary predictive model to predict the demand in the interval after the interval k+1 such as the interval k+2 and interval k+3 from the demand (results) in a plurality of previous intervals preceding the present interval k. In the present embodiment, the predictive demand in the interval k+1, interval k+2, and interval k+3 are obtained.
+
+[0105] The interval k+1 corresponds to a first time interval, a plurality of time intervals including the interval k+1, interval k+2, and interval k+3 correspond to a second time interval.
+
+[0106] The prediction can be performed by using not only the regression model but also a classifier such as a decision tree, for example. In this case, after discretizing the demand, the classifier is created to obtain the demand in the interval h+1 from a plurality of intervals h−1, h−2, h−3, . . . , h−s. As the width of discretization becomes smaller, the prediction can be performed with higher granularity. Note that the method for creating such a classifier is well known, and thus the explanation thereof will be omitted.
+
+[0107] The predictive power generation can be calculated completely similarly to the predictive demand, and thus detailed explanation thereof will be omitted. For reference, FIG. 16 shows how the power generation is predicted as the interval proceeds.
+
+[0108] The reliability value of the predictive demand can be calculated by using the difference between a previous predictive value (i.e. the predictive demand predicted in the past) and a previous demand value (i.e. result value). When the prediction is performed on a plurality of intervals k+1, k+2, and k+3 as in this example, there are a plurality of previous predictive values in the same interval. For example, when the predictive value in a certain interval h is calculated totally three times when the present interval was h−3, h−2, and h−1, the interval h has three predictive values. In this case, the average of three predictive values or an arbitrary predictive value may be employed.
+
+[0109] FIG. 17 is a diagram to explain a method for calculating the reliability value of the predictive demand.
+
+[0110] The result value and the predictive value are used to obtain the difference (predictive difference) between the predictive value and the result value in each of a plurality of intervals preceding the present interval k with respect to each customer (see FIG. 15 and FIG. 16 ). The previous intervals are a predetermined number of successive intervals from the interval immediately preceding the present interval k, for example.
+
+[0111] After obtaining the predictive difference in each of the previous intervals as stated above, the frequency distribution of the predictive difference is created as shown in the drawing. The dispersion value or standard deviation of the predictive difference is calculated from this frequency distribution. The calculated dispersion value or standard deviation is used to obtain the predictive reliability value.
+
+[0112] The predictive reliability value is obtained by using a calculation formula in which the reliability value increases as the dispersion value or standard deviation becomes smaller. For example, the reliability value can be obtained by using the dispersion value based on the following formula. W is an arbitrary constant. All of the intervals k+1, k+2, and k+3 have the same reliability value.
+
+[0000] Reliability value R =log 10( W /dispersion value) Formula (1)
+
+[0113] Further, the reliability value may be obtained by using the reliability values obtained in the previous intervals, as in the following Formula (2).
+
+[0000] Reliability value: Rs=a 1 ×R ( k )+ a 2 ×R ( k− 1)+ a 3 ×R ( k− 2) Formula (2)
+
+[0114] R(k): the reliability value calculated in the present interval (interval k) (i.e. the reliability value obtained at present)
+
+[0115] R(k−1): the reliability value calculated in the interval k−1 (i.e. the reliability value obtained in the interval preceding by one interval)
+
+[0116] R(k−2): the reliability value calculated in the interval k−2 (i.e. the reliability value obtained in the interval preceding by two intervals)
+
+[0117] a1, a2, a3: arbitrary coefficients (the relationship of a1>a2>a3 may be established)
+
+[0118] The demand having a high reliability value is regarded to show that the demand or its approximate demand will be generated with high probability, which leads to high occurrence accuracy. On the other hand, the demand having a low reliability value is regarded to show that the demand or its approximate demand will be generated without high occurrence accuracy, which leads to possibility of large variation.
+
+[0119] A method for calculating the reliability value of the predictive demand was shown in the above, and the reliability value of the predictive power generation can be completely similarly calculated. Therefore, detailed explanation thereof will be omitted.
+
+[0120] The demand & predicting calculator 5 transmits the predictive demand of each customer and its reliability value to the reliability-level-based demand aggregator 41 of the electric supply plan creator 1 .
+
+[0121] Further, the demand & predicting calculator 5 transmits the predictive power generation of each customer and its reliability value to a reliability-level-based supply/ power generation aggregator 43 of the electric supply plan creator 1 .
+
+[0122] A information acquiring unit 8 acquires the controllable demand information of each controllable appliance of each customer from the history storage 4 depending on the request from the electric supply plan creator 1 , and transmits the information to a controllable demand information collector 46 of the electric supply plan creator 1 .
+
+[0123] The power supply input unit 9 requests the power system 100 to transmit the power supply data, and receives the power supply data from the power system 100 . The power supply input unit 9 transmits the request to the power system 100 in response to the request issued from the electric supply plan creator 1 at a predetermined timing or at predetermined intervals (e.g. Ts minute intervals). The power supply input unit 9 transmits the received power supply data to a variable supply calculator 10 and a steady supply calculator 11 .
+
+[0124] The steady supply calculator 11 extracts, from the received power supply data, the electric energy supply of a power generating unit supplying power stably (with high accuracy). Which power generating unit stably supplies power among a plurality of power generating units in the power system 100 is previously determined. In this example, a power generating unit such as a nuclear power generating unit (high-accuracy power generating unit) is regarded as stably supplying power. The steady supply calculator 11 transmits a set consisting of the extracted electric energy supply and the identification label of the power generating unit (nuclear power generating unit etc. in this case) to the reliability-level-based supply/ power generation aggregator 43 of the electric supply plan creator 1 . The power supply data includes the power supply from the high-accuracy power generating unit at least in the intervals k+1, k+2, and k+3.
+
+[0125] The variable supply calculator 10 extracts, from the received power supply data, the electric energy supply of the power generating unit supplying power unstably (i.e. with a possibility of largely variation). In the present embodiment, available electric energy supply is extracted from power generating units (variable power generating units) such as thermal power generating unit, wind-power power generating unit, and solar power generating unit. The variable supply calculator 10 relates the extracted available electric energy supply of each power generating unit to the identification label of each power generating unit, and transmits the information to a Supply predicting calculator (second predicting unit, second reliability value calculator) 16 . In this example, the power supply data includes the present electric energy supply as power supply from the variable power generating unit.
+
+[0126] A history storage 17 stores the history of the electric energy supply of each variable power generating unit extracted by the variable supply calculator 10 . Note that the history storage 17 may store the history of the electric energy supply of the high-accuracy power generating unit extracted by the steady supply calculator 11 . The history storage 17 corresponds to a third storage and a fourth storage.
+
+[0127] A Supply predicting calculator (second predicting unit, second reliability value calculator) 16 predicts the supply of each variable power generating unit by using the history of the history storage 17 , thereby the predictive supply being obtained. Further, the Supply predicting calculator 16 calculates the reliability value of the predictive supply. The predictive supply may be obtained by a regression analysis etc. using the previous supplies, as when predicting the demand as stated above. In this way, the predictive supplies in the intervals k+1, k+2, and k+3 are calculated. Further, the reliability value is calculated based on the difference between the result value and the predictive value, as when calculating the reliability value of the demand.
+
+[0128] The Supply predicting calculator 16 transmits these calculated predictive supply and reliability value to the reliability-level-based supply/ power generation aggregator 43 in the electric supply plan creator 1 . Further, the Supply predicting calculator 16 stores these calculated predictive supply and reliability value in the history storage 17 .
+
+[0129] Here, in the above example, the power supply data from the high-accuracy power generating unit includes the predictive supply in the required intervals (intervals k+1, k+2, and k+3 in this example), but there may be a case where the required intervals are not included partially or entirely. In this case, the predictive supply and the reliability value of the high-accuracy power generating unit may be calculated similarly to the variable power generating unit.
+
+[0130] The electric supply plan creator 1 shown in FIG. 2 includes: the reliability-level-based demand aggregator 41 ; the reliability-level-based supply/ power generation aggregator 43 ; supply-demand balancing units 51 (I) to 51 (N), a supply- demand balance controller 44 , a plan creator 45 , the controllable demand information collector 46 ; and a controllable demand reliability calculator 47 . The electric supply plan creator 1 can be formed of a CPU, for example.
+
+[0131] The reliability-level-based demand aggregator 41 classifies the predictive demand of each appliance of each customer into a plurality of groups depending on its reliability value. The groups include reliability I group, reliability II group, . . . , and reliability N (N is an integer of II or greater) group. The reliability is high in the order of reliability I, II, . . . , N.
+
+[0132] The classification into the reliability I to N groups can be achieved based on the following standards when calculating the reliability value Rs by the above Formula (1). Note that the following standards relate to a case where N is 3. In other words, possible values for the reliability value Rs are divided into a plurality of ranges (100<Rs, 10<Rs≦100, R≦10), and the group of the appliance is determined by the range including the reliability value.
+
+[0133] Reliability I group: 100<Rs
+
+[0134] Reliability II group: 10<Rs≦100
+
+[0135] Reliability III group: Rs≦10
+
+[0136] The reliability-level-based demand aggregator 41 sums the classified predictive demand of each reliability group. In this way, the total predictive demand of each reliability group is obtained. More specifically, the total predictive demand in each of the intervals k+1, k+2, and k+3 is obtained with respect to each reliability group.
+
+[0137] The reliability-level-based demand aggregator 41 transmits the total predictive demand calculated on the reliability I group to a supply-demand balancing unit 51 (I) having reliability I.
+
+[0138] Similarly, the reliability-level-based demand aggregator 41 transmits the total predictive demand calculated on the reliability II to N groups to supply-demand balancing units 51 (II) to 51 (N) having reliability II to N respectively.
+
+[0139] The reliability-level-based supply/ power generation aggregator 43 classifies the predictive power generation of each customer received from the demand & predicting calculator 5 into the reliability I to N groups depending on each reliability value.
+
+[0140] Further, the reliability-level-based supply/ power generation aggregator 43 classifies the predictive supply of each power generating unit (variable power generating unit) received from the Supply predicting calculator 16 into the reliability I to N groups depending on each reliability value.
+
+[0141] Furthermore, the reliability-level-based supply/ power generation aggregator 43 classifies the predictive supply of each power generating unit (high-accuracy power generating unit) received from the steady supply calculator 11 to the reliability I group.
+
+[0142] The reliability-level-based supply/ power generation aggregator 43 sums the predictive power generation and predictive supply with respect to each reliability group. In this way, the total predictive supply/power generation in each of the intervals k+1, k+2, and k+3 can be obtained with respect to each reliability group.
+
+[0143] The reliability-level-based supply/ power generation aggregator 43 transmits the total predictive supply/power generation calculated on the reliability I group to the reliability I supply-demand balancing unit 51 (I).
+
+[0144] Similarly, the reliability-level-based supply/ power generation aggregator 43 transmits the total predictive supply/power generation calculated on the reliability II to N groups to the supply-demand balancing units 51 (II) to 51 (N) having reliability II to N respectively.
+
+[0145] The operation of the supply-demand balancing units 51 (I) to 51 (N) will be explained using FIG. 18(A) to FIG. 18(B) . FIG. 18(A) shows the operation of the reliability I supply-demand balancing unit 51 (I). FIG. 18(B) shows the operation of the supply-demand balancing unit 51 (II) having reliability II. FIG. 18(C) shows the operation of the supply-demand balancing unit 51 (N) having reliability N.
+
+[0146] In FIG. 18(A) , the reliability I supply-demand balancing unit 51 (I) calculates the difference (supply-demand difference) between the total predictive supply/power generation and the total predictive demand in each of the intervals k+1, k+2, and k+3 (i.e. at ΔT intervals).
+
+[0147] Dif 1 ( k+ 1), Dif 1 ( k+ 2), Dif 1 ( k+ 3) shows the supply-demand differences in the intervals k+1, k+2, and k+3 respectively.
+
+[0148] As stated above, the interval k+1 is a target interval of plan creating. The interval k+2 is the interval temporally following the interval k+1 (interval advanced by ΔT), and the interval k+3 is the interval following the interval k+2.
+
+[0149] Similarly, as shown in FIG. 18(B) , the supply-demand balancing unit 51 (II) having reliability II calculates the difference (supply-demand difference) between the total predictive supply/power generation and the total predictive demand in each of the intervals k+1, k+2, and k+3 (i.e. at ΔT intervals). Dif 2 ( k+ 1), Dif 2 ( k+ 2), and Dif 2 ( k+ 3) shows the supply-demand differences in the intervals k+1, k+2, and k+3 respectively.
+
+[0150] Further similarly, as shown in FIG. 18(C) , the supply-demand balancing unit 51 (N) having reliability N calculates the difference (supply-demand difference) between the total predictive supply/power generation and the total predictive demand in each of the intervals k+1, k+2, and k+3 (i.e. at ΔT intervals). DifN(k+1), DifN(k+2), and DifN(k+3) show the supply-demand differences in the intervals k+1, k+2, and k+3 respectively.
+
+[0151] The reliability I supply-demand balancing unit 51 (I) transmits the supply-demand differences Dif 1 ( k+ 1), Dif 1 ( k+ 2), and Dif 1 ( k+ 3) each having reliability I to the supply- demand balance controller 44 .
+
+[0152] Similarly, the supply-demand balancing units 51 (II) to 51 (N) having reliability II to N transmit, to the supply- demand balance controller 44 , the supply-demand differences Dif 2 ( k+ 1), Dif 2 ( k+ 2), and Dif 2 ( k+ 3) each having reliability II to the supply-demand differences DifN(k+1), DifN(k+2), and DifN(k+3) each having reliability N.
+
+[0153] The supply- demand balance controller 44 calculates a short-term supply-demand margin level Ms and a long-term supply-demand margin level Ml based on the supply-demand differences in the intervals k+1, k+2, and k+3 received from the supply-demand balancing units 51 (I) to 51 (N) respectively. Formula examples for calculating the short-term supply-demand margin level Ms and the long-term supply-demand margin level Ml will be shown below. The short-term supply-demand margin level Ms corresponds to a first supply-demand margin level, and the long-term supply-demand margin level Ml corresponds to a second supply-demand margin level.
+
+[0154] Short-Term Supply-Demand Margin Level:
+
+[0000] Ms=α1×Dif1( k+ 1)+α2×Dif2( k+ 1)+ . . . +α N ×DifN( k+ 1) Formula (2)
+
+[0155] Long-Term Supply-Demand Margin Level:
+
+[0000] Ml=α1×Dif1( k+ 1)+α2×Dif2( k+ 1)+ . . . +α N ×DifN( k+ 1)+β1×Dif1( k+ 2)+β2×Dif2( k+ 2)+ . . . +β n ×DifN( k+ 2)+γ1×Dif1( k+ 3)+γ2×Dif2( k+ 3)+ . . . +γ n ×DifN( k+ 3) Formula (3)
+
+[0156] α1, α2, . . . , αN are coefficients (weights) determined depending on the reliability I, II, . . . , N respectively. The relationship of α1>α2> . . . >αN is established.
+
+[0157] β1, β2, . . . , βN are coefficients (weights) determined depending on the reliability I, II, . . . , N respectively. The relationship of β1>β2> . . . >βN is established.
+
+[0158] γ1, γ2, . . . , γN are coefficients (weights) determined depending on reliability. The relationship of γ1>γ2> . . . >γN is established.
+
+[0159] As will be understood from the magnitude relation among the coefficients, larger weight is determined for higher reliability level group. That is, a larger weight is determined in the range corresponding to a higher reliability value.
+
+[0160] In this case, the long-term demand margin level is obtained by using the data of intervals up to k+3, but it is also possible to obtain the long-term demand margin level by further using the data of the intervals starting from the interval k+4.
+
+[0161] Formula (2) is established by using: the weighted sum (first weighted sum) of the predictive demand and the weights depending on the reliability; the weighted sum (second weighted sum) of the predictive supplies and the weights depending on the reliability; and the weighted sum (third weighted sum) of the predictive power generations and the weights depending on the reliability. Formula (2) is the same as the calculation to subtract the first weighted sum from the total sum of the second and third weighted sums with respect to the interval k+1.
+
+[0162] Similarly to Formula (2), Formula (3) is the same as the calculation to subtract the first weighted sum from the total sum of the second and third weighted sums in order to sum the subtraction values of the intervals k+1, k+2, and k+3.
+
+[0163] In the present embodiment, the group and reliability is judged depending on the range including the reliability value in order to use the weight depending on the reliability, but it is also possible to determine the weight directly from the reliability value without performing such a judgment. For example, larger weight is determined as the reliability value becomes larger (note that it is also possible to use the reliability value directly as the weight). In this case, it is not necessary to judge the range including the reliability value and to judge the group and reliability.
+
+[0164] The supply- demand balance controller 44 transmits the calculated short-term supply-demand margin level Ms and long-term supply-demand margin level Ml to the plan creator 45 . Further, the supply- demand balance controller 44 transmits, to the plan creator 45 , the supply-demand differences in the intervals k+1, k+2, and k+3 calculated on each of the reliability I to N.
+
+[0165] The controllable demand information collector 46 acquires the controllable demand information from the information acquiring unit 8 , converts the acquired information into a format suitable for the process by the plan creator 45 , and transmits the information to the plan creator 45 .
+
+[0166] The plan creator 45 creates a supply-demand control plan based on: the short-term supply-demand margin level Ms and the long-term supply-demand margin level Ml received from the supply- demand balance controller 44 ; the controllable demand information received from the controllable demand information collector 46 ; and the remaining electric energy of the power storage 130 . The remaining electric energy of the power storage 130 is acquired by reading the value recorded in the power storage, for example.
+
+[0167] First, the plan creator 45 determines a policy on the supply-demand control based on the short-term supply-demand margin level Ms and the long-term supply-demand margin level Ml. This determination is performed based on the controllable demand generating/stopping judgment table of FIG. 19 , for example.
+
+[0168] In the table of FIG. 19 , the policy is determined depending on: the magnitude relation between the short-term supply-demand margin level Ms and −(minus) X 1 and X 2 ; and the magnitude relation between the long-term supply-demand margin level Ml and −(minus) Y 1 and Y 2 . Each of X 1 , X 2 , Y 1 , and Y 2 is a positive constant (threshold value).
+
+[0169] When the short-term demand margin level Ms is less than −X 1 (i.e. when short-term supply/power generation is largely deficient) and the long-term demand margin level Ml is less than −Y 1 (i.e. the long-term supply/power generation is largely deficient), SSLS policy is determined. The SSLS policy restrains or stops the demand of the controllable appliance, and requests additional power from the power system.
+
+[0170] When the short-term demand margin level Ms is less than −X 1 and the long-term demand margin level Ml is −Y 1 or greater, SS policy is determined. The SS policy restrains or stops the demand of the controllable appliance, and requests additional power from the power system depending on the remaining amount of the power storage (when the remaining amount has a value equal to or smaller than a constant value or smaller, for example).
+
+[0171] When the short-term demand margin level Ms is −X 1 or greater and the long-term demand margin level Ml is less than −Y 1 , LS policy is determined. The LS policy is restrains or stops the demand of the controllable appliance, and requests additional power from the power system depending on the remaining amount of the power storage (when the remaining amount has a value equal to or smaller than a constant value which is larger compared to the case of SS policy, for example).
+
+[0172] When the short-term demand margin level Ms is −X 1 or greater and less than X 2 and the long-term demand margin level Ml is −Y 1 or greater and less than Y 2 , LMSM policy is determined. The LMSM policy is means doing nothing. In this case, the controllable appliance operates as arbitrarily instructed by the user.
+
+[0173] When the short-term demand margin level Ms is X 2 or greater and the long-term demand margin level Ml is −Y 1 or greater and less than Y 2 , SL policy is determined. The SL policy determines to charge the power storage. That is, power remains in the interval k+1 with strong possibility, and thus determination is made to confirm whether there is an available capacity to store the remaining power. When the available capacity has a value less than a threshold value, a supply stop instruction may be transmitted to the power system 100 .
+
+[0174] When the short-term demand margin level Ms is −X 1 or greater and the long-term demand margin level Ml is Y 2 or greater, LL policy is determined. The LL policy generates or increases the power demand of the controllable appliance (to charge EV, for example).
+
+[0175] In the present embodiment, the policy is determined by using both of the short-term demand margin level Ms and the long-term demand margin level Ml, it is also possible to determine the policy based on only one of them.
+
+[0176] Based on the policy determined as stated above, the plan creator 45 creates a plan for the controllable appliance of each customer, the power storage 130 , and the power system 100 . This creating is performed based on: the controllable demand information of the controllable appliance collected from each customer; the values of the short-term demand margin level and the long-term demand margin level; and the remaining amount of the power storage. In this case, both of the short-term demand margin level and the long-term demand margin level are used, but only one of them can be used.
+
+[0177] The plan is basically created so that each of adjusted short-term demand margin level Ms and long-term demand margin level Ml is within a desired range. The adjusted short-term demand margin level and long-term demand margin level are obtained by performing subtraction or addition on the right-hand side of Formula (2) and Formula (3), based on the control amount adjusted with respect to each controllable appliance (the magnitude of reduction is added when the control is performed to reduce the demand, and the magnitude of increase is subtracted when the control is performed to increase the demand). When requesting additional power, addition electric energy to be requested is added to the right-hand side of Formula (2) and Formula (3). When discharging the power storage 130 , the discharge amount is added to the right-hand side of Formula (2) and Formula (3).
+
+[0178] The above desired range may be arbitrarily set. For example, the short-term demand margin level Ms may have a range which is equal to or greater than −X 1 and less than X 2 , and the long-term demand margin level Ml may have a range which is equal to or greater than −Y 1 and less than Y 2 . Alternatively, the short-term demand margin level Ms may have a constant range with respect to a predetermined value (between −X 1 and X 2 , for example), and the long-term demand margin level Ml may have a constant range with respect to a predetermined value (between −Y 1 and Y 2 , for example). Further, the desired range may be the predetermined value itself. In this case, a plan is created so that the short-term demand margin level Ms and the long-term demand margin level Ml approach the predetermined value.
+
+[0179] As concrete plan, when the selected policy is to restrain or stop the demand of the controllable appliance, the demand of the controllable appliance is controlled. In this case, if each of the short-term demand margin level and the long-term demand margin level is not within the desired range even when the maximum control (to maximumly reduce power consumption) is performed on all controllable appliances, determination is made to use remaining electric energy of the power storage or to request additional power from the power system. Further, when the remaining capacity of the power storage has a value smaller than a constant value, additional power from the power system may be requested.
+
+[0180] When each of the short-term demand margin level and the long-term demand margin level can fall within a desired range without performing the maximum control on all controllable appliances, the maximum control may be performed on only some of the controllable appliances. In this case, the order of the controllable appliances to be controlled may be determined in accordance with a predetermine priority or at random. Instead, the control may be sequentially performed in accordance with the reliability level of the group including the controllable appliances, starting from the reliability I group having high reliability.
+
+[0181] Further, when each of the short-term demand margin level and the long-term demand margin level falls within a desired range without performing the maximum control on all controllable appliances, each of the controllable appliances may be controlled to gradually reduce its power consumption.
+
+[0182] Further, when the selected policy is to generate or increase the power demand of the controllable appliance, the demand of the controllable appliance is increased (by lowering the temperature of the air conditioner in the summer, for example) as long as each of the short-term demand margin level and the long-term demand margin level can fall within a desired range. In this case, the order of the controllable appliances to be controlled may be determined in accordance with a predetermine priority or at random.
+
+[0183] The plan creator 45 transmits, to the controllable demand controller 120 , the control data of the controllable appliance of each customer shown by the created plan. Further, the created plan includes a request for additional power from the power system 100 , a request for additional power is transmitted to the power system 100 through the power supply input unit 9 . Further, the created plan shows power charge from the power storage 130 , the power storage 130 is instructed to discharge power having an amount shown in the plan.
+
+[0184] The controllable demand controller 120 stores therein the control data received from the plan creator 45 . The controllable demand controller 120 controls the controllable appliance of each customer based on the control data.
+
+[0185] FIG. 20 shows an example of the electric supply plan created for each customer. This electric supply plan shows a plan for 10:50 to 14:00. The customer N has four controllable appliances (air conditioner A, lighting (room A), EV, and lighting). The temperature of the air conditioner A is increased by +2° C. until 12:00 (power consumption is restrained), and this control is canceled after 12:00. Further, the lighting (room A) is turned off until 14:00 (demand is stopped). Power supply for charging the EV is stopped until 12:00, and this stop control is canceled after 12:00. The demand of the lighting is not particularly controlled. “Power consumption” in the drawing is the demand value predicted by this device.
+
+[0186] Shown below is a case where “the reliability of the controllable demand” is used when creating the electric supply plan to further increase the reliability of the plan. That is, the plan creator 45 correctly estimates the controllable demand (reducible demand) by using the reliability of the controllable demand, thereby the accuracy of the plan being increased.
+
+[0187] The reliability of the controllable demand is calculated depending on the difference between the demand predicted by the previous demand control (obtained by adding + or − control amount (adjustment level) determined at present to the precious predictive demand of the controllable appliance) and the actual electric energy consumed by the controllable appliance.
+
+[0188] When the magnitude of the difference is less than a threshold value A, the report of the controllable appliance (i.e. the content of the controllable demand information) is judged to be reliable, and the highest reliability I is given to the controllable appliance. Similarly, the reliability II is given when the magnitude of the difference is equal to or greater than the threshold value A and less than a threshold value B, and the reliability III is given when the magnitude of the difference is equal to or greater than the threshold value B and equal to or less than a threshold value C. Similar operation is performed also in the case of reliability IV or greater.
+
+[0189] Here, the reliability of the controllable demand is calculated by a controllable demand reliability calculator (hereinafter referred to as reliability calculator) 47 . The reliability calculator 47 reads, from the history storage 4 , the previous prediction and result value of the controllable appliance, and acquires the previous control amount from the controllable demand controller 120 . The reliability calculator 47 calculates the difference between the result value and the past prediction added with the previous control amount. The reliability calculator 47 uses the calculated difference and the above threshold values A, B, C, etc. to calculate the reliability of the controllable demand. The difference may be calculated only on the interval preceding by one interval. Further, the difference may be calculated on a plurality of intervals including a further previous interval. In the latter case, the mean value of the differences obtained in the intervals is used.
+
+[0190] The plan creator 45 determines the control of the controllable appliance so that each of the short-term demand margin level and the long-term demand margin level falls within a desired range. In this case, the reliability of the controllable demand is used. Accordingly, controllable amount can be correctly estimated.
+
+[0191] Concretely, the amount obtained by multiplying the coefficient (weight) set for each reliability and the determine control amount is estimated as the actually adjusted (reduced or increased) control amount. The coefficient (weight) is λ1 for the reliability I, λ2 for the reliability II, . . . , λn for the reliability N. The coefficients λ1, λ2, . . . , λn may be the same as or different from α1, α2, . . . , αn in Formula (2).
+
+[0192] For example, suppose a case where a certain controllable appliance has the reliability I. Further, based on the controllable demand information of the controllable appliance, 10 is obtained as electric energy which can be reduced by turning off the power source of the appliance. In this case, the amount value obtained by multiplying 10 and the coefficient is estimated as the reducible amount.
+
+[0193] The adjusted short-term demand margin level is calculated by adding the magnitude of the reducible amount multiplied by the coefficient as stated above to the right-hand side of Formula (2) for calculating the short-term demand margin level. When the adjustment is performed to increase the demand, the adjusted short-term demand margin level can be calculated by subtracting the increase amount multiplied by the coefficient from the right-hand side. The long-term demand margin level is similarly calculated.
+
+[0194] FIG. 21 is a flow chart showing the flow of operation performed by the supply-demand balance controller shown in FIG. 1 .
+
+[0195] First, based on the data acquisition plan of the plan creator 45 , a process for controlling the supply-demand balance in the interval k+1 is started (ST 1 ).
+
+[0196] The collection controller 3 sequentially collects, from each customer, the result data (demand data and power generation data) in the interval k−1 (ST 2 to ST 5 ). The length of each interval is ΔT. Further, the controllable demand information of the controllable appliance is collected. The controllable demand information may be collected each time or at a predetermined number of time intervals. The collection controller 3 performs the collection depending on the request from the electric supply plan creator 1 . In this case, the collection controller 3 performs the collection for customer at Ts sampling intervals depending on the request from the electric supply plan creator 1 at Ts time intervals. In this example, Ts=ΔT for simplification.
+
+[0197] FIG. 22 shows how the sampling is performed. In this example, data is sequentially collected from each customer. The reference symbol TM shows the timing for acquiring the data.
+
+[0198] In FIG. 21 , the result data of a customer 1 in the interval k−1 (electric energy consumed by the customer in the interval k−1) is acquired before the end of the interval k−1, but this is not so much a problem. For example, when the format of the demand data relates to power (power consumption amount per unit time), the average power value at the point of collecting the data in the corresponding interval is used. Further, the format of the demand data to be collected relates to electric energy, the average power value at the point of collecting the data in the interval is multiplied by the length (ΔT) of the interval. Note that the data of each customer may be collected starting from the present interval (interval k).
+
+[0199] In the example of FIG. 22 , data of each customer is sequentially collected, but the data of each customer may be simultaneously collected, if possible.
+
+[0200] The data is collected within a predetermined time Tc starting from the present interval k (ST 3 ). It is desirable that the value of the predetermined time is ΔT/2 or smaller, for example, considering the time required to create a plan after collecting the data.
+
+[0201] The result data of each customer is sequentially collected since the start of the interval k until the predetermined time Tc passes (YES at ST 3 , ST 4 , ST 5 ). The collected data is stored in the history storage 4 . When the data of every customer is completely collected within the predetermined time Tc starting from the interval k (NO at ST 3 , YES at ST 4 ), the flow proceeds to step ST 6 .
+
+[0202] On the other hand, when the predetermined time passes before the data of every customer is completely collected (YES at ST 3 ), determination is made for the customer whose data is not collected to use the result data collected in the interval further preceding by one interval (k−2 interval) (the demand data already stored in the history storage 4 ) (ST 11 ). The flow proceeds to step ST 6 .
+
+[0203] Power supply data is requested from the power system 100 separately from collecting the data from the customer (ST 8 ). The power supply data is requested at Ts sampling intervals, for example. The collection is performed by the power supply input unit 9 depending on the request from the electric supply plan creator 1 . When the power supply data is completely collected (YES at ST 7 ), the flow proceeds to step ST 6 .
+
+[0204] In step ST 6 , the demand & predicting calculator 5 calculates the predictive demand and its reliability value of each device (customer appliance, controllable appliance) in each of the intervals k+1, k+2, and k+3.
+
+[0205] Further, the steady supply calculator 11 extracts, from the power supply data, the electric energy supply from the high-accuracy power generating unit stably supplying power in the intervals k+1, k+2, and k+3.
+
+[0206] Further, the variable supply calculator 10 extracts, from the power supply data, the electric energy supply from the variable power generating unit unstably supplying power. The Supply predicting calculator 16 calculates the predictive supply and its reliability value in each of the intervals k+1, k+2, and k+3.
+
+[0207] Further, the reliability-level-based demand aggregator 41 classifies the predictive demand of each appliance into a plurality of groups depending on its reliability value. The classified predictive demand is counted (summed) with respect to each reliability group. In this way, the total predictive demand of each reliability group in each of the intervals k+1, k+2, and k+3 is obtained. The total predictive demand calculated on each reliability group is transmitted to the corresponding supply-demand balancing unit among the supply-demand balancing units 51 (I) to 51 (N) having reliability I to N.
+
+[0208] Further, the reliability-level-based supply/ power generation aggregator 43 classifies the predictive power generation of each customer received from the demand & predicting calculator 5 into the groups having reliability I to N depending on its reliability value. Further, the predictive supply of each power generating unit (variable power generating unit) received from the Supply predicting calculator 16 is classified into the groups having reliability I to N depending on its reliability value. Further, the scheduled supply amount of each power generating unit (high-accuracy power generating unit) received from the steady supply calculator 11 is classified into the reliability I group. Then, predictive power generation and predictive supply are counted (summed) with respect to each reliability group. In this way, the total predictive supply/power generation in each of the intervals k+1, k+2, and k+3 is obtained with respect to each reliability group.
+
+[0209] The reliability-level-based supply/ power generation aggregator 43 transmits the total predictive supply/power generation calculated on the reliability I group to the reliability I supply-demand balancing unit 51 (I). Similarly, the reliability-level-based supply/ power generation aggregator 43 transmits the total predictive supply/power generation calculated on the reliability II to N groups to the supply-demand balancing units 51 (II) to 51 (N) having reliability II to N respectively.
+
+[0210] Next, in step ST 9 , each of the supply-demand balancing units 51 (I) to 51 (N) estimates the state of the supply-demand balance. Concretely, the difference between the total predictive supply/power generation and the total predictive demand (supply-demand difference) is calculated with respect to each interval. For example, the supply-demand difference in the interval k+1, the supply-demand difference in the interval k+2, and the supply-demand difference in the interval k+3 are calculated. The supply-demand difference in each interval calculated by each of the supply-demand balancing unit 51 (I) to 51 (N) is transmitted to the supply- demand balance controller 44 .
+
+[0211] In the next step S 10 , the supply- demand balance controller 44 calculates the short-term demand margin level Ms and the long-term demand margin level Ml based on the above Formula (2) and Formula (3).
+
+[0212] Further, the plan creator 45 determines, based on the values of the short-term demand margin level Ms and long-term demand margin level Ml, a policy of the supply-demand control for the controllable appliance of each customer, the power system 100 , and the power storage 130 . Then, a plan is created depending on the determined policy, and control is performed based on the created plan.
+
+[0213] For example, the controllable demand controller 120 is instructed to control a target controllable appliance (ST 12 ), and the supply- demand controller 110 is instructed to supply power to each customer (ST 13 ), and the power storage 130 is instructed on discharge or charge (ST 14 ). Further, a request of additional power is made to the power system 100 as needed.
+
+[0214] To improve the understanding of the present embodiment, the operation in the present embodiment will be schematically explained from the viewpoint of the customer N referring to the appliances of the customer N shown in FIG. 3 .
+
+[0215] The customer N previously makes a contract so that the charging the storage battery of the electric car 23 n ( 2 ) and setting the temperature of the air conditioner 23 n ( 1 ) can be controlled.
+
+[0216] The user operates a solar photovoltaic system having the solar power generation panel 24 n while using the air conditioner 23 n ( 1 ) and the customer appliance 22 n . The supply-demand balance controller in the present embodiment periodically acquires the demand data and power generation data of the customer N.
+
+[0217] When the weather is fine in the noon, the power generation of the solar power generation panel 24 n is increased, but this power generation is easily influenced by clouds etc. and thus has less reliability.
+
+[0218] When the predictive value of the power consumed by the air conditioner is increased with extremely high reliability in a plurality of customers, supply becomes deficient. The balance difference of the high-accuracy supply-demand balancing unit (reliability I supply-demand balancing unit) becomes a large minus, and the long-term demand margin level Ml enter a minus state.
+
+[0219] The supply-demand balance controller in the present embodiment controls the contracted controllable demand, and requests additional power from the power system. In this example, charging the storage battery of the electric car 23 n ( 2 ) and setting the temperature of the air conditioner 23 n ( 1 ) are contracted as controllable demand. Thus, when the storage battery is charged, the charge is stopped. Further, when the storage battery is not charged, the set temperature of the air conditioner 23 n ( 1 ) is increased to restrain electricity consumption.
+
+[0220] In the night, the demand data has a restrained value with high reliability in a plurality of customers. Accordingly, the balance difference of the high-accuracy supply-demand balancing unit (reliability I supply-demand balancing unit) becomes a large plus. The long-term demand margin level Ml has a large plus value, and a controllable demand can be generated.
+
+[0221] In this example, the supply-demand balance controller monitors the state of the storage battery of the electric car 23 n ( 2 ), and gives instructs to generate the controllable demand in order to charge the storage battery if the charge is possible.
+
+[0222] In the present embodiment, the predictive demand and the reliability value are calculated with respect to each customer appliance, but the predictive demand and the reliability value may be calculated with respect to each customer. In this case, naturally, the first weighted sum is calculated by obtaining a weighted sum of the predictive demand of the customers and weights depending on their reliability values (or reliability) in the process of calculating the short-term supply-demand margin level and the long-term supply-demand margin level.
+
+[0223] Further, in the present embodiment, the predictive power generation and the reliability value are calculated with respect to each power generator, but the predictive power generation and the reliability value may be calculated with respect to each customer. In this case, naturally, the third weighted sum is calculated by obtaining a weighted sum of the predictive power generations of the customers and weights depending on their reliability values (or reliability in the process of calculating the short-term supply-demand margin level and the long-term supply-demand margin level.
+
+
+SECOND EMBODIMENT
+
+[0224] A second embodiment is characterized in that the interval for collecting data is changed depending on reliability.
+
+[0225] The first embodiment shows a case where the sampling interval Ts is the same as the time interval ΔT.
+
+[0226] In the second embodiment, in the collection controller 3 for collecting data from the customers, the sampling interval for collecting data is changed with respect to each appliance.
+
+[0227] Concretely, in the plan created for the interval preceding by one interval, the reliability groups classified with respect to each device are stored. In the plan created for the present interval, a longer sampling interval is set for the appliance previously classified into a group having higher reliability, and a shorter sampling interval is set for the appliance previously classified into a group having lower reliability.
+
+[0228] For example, as shown in the top of FIG. 23 , the sampling interval Ts is ΔT when the appliance has high reliability (e.g. the appliance of the reliability I group), similarly to the first embodiment. Further, the sampling interval Ts′ is ½ or ⅓ of ΔT when the appliance has low reliability (e.g. the appliance of reliability II or III group). FIG. 23 shows at the bottom thereof an example where the sampling interval is Δ⅓. The sampling interval Ts of the reliability N is calculated as ΔT/N. By reducing the sampling interval, each predetermined time for sampling collecting (see the flow chart of FIG. 21 ) is correspondingly reduced as Tc′(<Tc).
+
+[0229] Note that the sampling may be performed always at constant sampling intervals as shown in the drawing, or may be started from the present interval k as in the first embodiment. When the sampling is performed from the start of the present interval, the appliance having high reliability is sample once after the start of the interval, for example, and the appliance having low reliability is sampled a plurality of times after the start of the interval.
+
+[0230] By collecting data while changing the sampling interval depending on reliability in this way, the balance differences (supply-demand differences) calculated by the supply-demand balancing units 51 (I), 51 (II) . . . 51 (N) are as shown in FIG. 24 .
+
+[0231] In a group having low reliability, for example reliability N group, the total predictive demand and the total predictive supply/power generation are compared three times within one interval, and the supply-demand difference is obtained three times within one interval (N=3 in this example). When calculating the short-term supply-demand margin level and the long-term supply-demand margin level, the sum of the three supply-demand differences is regarded as the supply-demand difference calculated in the one interval. In this way, it can be expected that the reliability of the group having low reliability is substantially increased.
+
+
+THIRD EMBODIMENT
+
+[0232] In the present embodiment, the reliability-level-based demand aggregator 41 corrects the predictive demand calculated by the demand & predicting calculator in order to calculate the total predictive demand using the corrected predictive demand, and further to calculate the supply-demand difference.
+
+[0233] The correction is performed by adding a correction constant to the predictive demand. The correction constant is obtained on each reliability group, and the predictive demand included in the same reliability group are added with the same correction constant.
+
+[0234] The correction constant for a reliability s group is calculated as follows. Note that the following explanation will be made focusing on one interval (interval k+1). Similar operation is performed in each of the other intervals (interval k+2, interval k+3).
+
+[0235] The standard deviation of the predictive demand classified into the reliability s group is obtained (i.e. the standard deviation of the predictive demand is obtained with respect to each of a plurality of ranges obtained by dividing a possible value of the reliability value Rs). Then, by multiplying the standard deviation by the constant determined depending on the reliability s (i.e. constant determined depending on the range), the correction constant is obtained. The ranges may be 100<Rs, 10<Rs≦100, or Rs≦10, for example, as in the first embodiment.
+
+[0236] For example, in the case of a group having high reliability (reliability I), the value of the correction constant is obtained by multiplying the standard deviation of the predictive demand calculated for the high reliability group (in the range of 100<Rs) by +1 (or a positive value approximate thereto).
+
+[0237] In the case of a medium reliability (reliability II) group, the value of the correction constant is obtained by multiplying the standard deviation of the predictive demand calculated for the medium reliability group (in the range of 10<Rs≦100) by 0 (or 0 a value approximate thereto).
+
+[0238] In the case of a low reliability (reliability III) group, the value of the correction constant is obtained by multiplying the standard deviation value of the predictive demand calculated for the low reliability group (in the range of Rs≦10) by −1 (or a negative value approximate thereto).
+
+[0239] As will be understood from this example, the value of “the constant determined depending on reliability” is increased as the reliability becomes higher (as the reliability value becomes smaller), and is reduced as the reliability becomes lower (as the reliability value becomes larger).
+
+[0240] The reliability-level-based demand aggregator 41 calculates the corrected predictive demand by adding the correction constant obtained for each reliability group to the predictive demand, and sums the corrected predictive demand of each reliability group to obtain the total predictive demand of each reliability group. Note that the total predictive supply/power generation is calculated similarly to the first embodiment.
+
+[0241] The reliability-level-based demand aggregator 41 obtains the difference between the total predictive demand of each reliability group and the total predictive supply/power generation of each reliability group to calculate the supply-demand difference of each reliability group. In the present embodiment, the supply-demand difference calculated in this way is particularly referred to as deemed supply-demand difference. The deemed supply-demand difference obtained for the reliability s is described as Difs′.
+
+[0242] Therefore, in the present embodiment, the short-term supply-demand margin level and the long-term supply-demand margin level are calculated as follows by using the deemed supply-demand differences Dif 1 ′, Dif 2 ′, . . . Difn′ of the reliability I, II, . . . N.
+
+[0000] Short-term supply-demand margin level: Ms=α1×Dif1′( k+ 1)+α2×Dif2′( k+ 1)+ . . . +α n ×Difn′( k+ 1) Formula (2′)
+
+[0000] Long-term supply-demand margin level: Ml=α1×Dif1′( k+ 1)+α2×Dif2′( k+ 1)+ . . . +α n ×Difn′( k+ 1)+β1×Dif1′( k+ 2)+β2×Dif2′( k+ 2)+ . . . +β n ×Difn′( k+ 2)+γ1×Dif1′( k+ 3)+γ2×Dif2′( k+ 3)+ . . . +γ n ×Difn′( k+ 3) Formula (3′)
+
+[0243] FIG. 25 shows the flow of the overall operation performed by the supply-demand balance controller according to the present embodiment. Step ST 15 is added after the step ST 6 of FIG. 21 . In step ST 15 , a correction constant is obtained to correct the predictive demand by the correction constant. The steps other than step ST 15 are similar to those of FIG. 21 , and thus the same symbols as those of FIG. 21 are assigned thereto and overlapping explanation will be omitted.
+
+[0244] FIG. 26 shows an example of how to calculate a supply-demand difference according to a third embodiment.
+
+[0245] The corrected predictive demand of a high reliability (reliability I) group is set larger than the original predictive demand by the standard deviation magnitude of this group (correction constant=standard deviation×1 in this case). Accordingly, as shown in FIG. 26(A) , the total predictive demand of the reliability I group is set larger compared to the case where correction is not performed.
+
+[0246] Further, the corrected predictive demand of medium reliability (reliability II) group has the same magnitude as the original predictive demand (correction constant=standard deviation×0=0 in this case). Accordingly, as shown in FIG. 26(B) , the total predictive demand of the reliability II group has the same value compared to the case where correction is not performed.
+
+[0247] Further, the corrected predictive demand of low reliability (reliability III) group is set smaller than the original predictive demand by the standard deviation magnitude of this group (correction constant=standard deviation×(−1) in this case). Accordingly, as shown in FIG. 26(C) , the total predictive demand of the reliability III group is set smaller compared to the case where correction is not performed.
+
+[0248] In the third embodiment, it is possible to reduce the frequency of excessively requesting power generation from the power system even when the result value of the high reliability demand capacity is larger than the predictive value, compared to the fundamental supply-demand balancing technique in the first embodiment. As a result, it is possible to realize supply-demand balancing control more focusing on the supply-demand balance having high reliability than the first embodiment, and to hedge the upper deflection of the predictive value of the customer with higher reliability.
+
+[0249] Note that the supply-demand balance controller explained in FIG. 1 can be realized by using a general computer device as basic hardware, for example. That is, each element included in the device of FIG. 1 and each element included in the electric supply plan creator of FIG. 2 may be realized by letting a computer carry out a program describing instructions of each process. In this case, the supply-demand balance controller can be realized by previously installing the above program in the computer device or by properly installing, in the computer device, the above program stored in a storage medium such as hard disk, memory device, optical disk, etc. or distributed through the network. Further, the history storages 4 and 17 can be realized by properly using a storage medium such as internal/external memory or hard disk of the above computer device, CD-R, CD-RW, DVD-RAM, DVD-R, etc.
+
+[0250] The present invention is not limited to the exact embodiments described above and can be embodied with its components modified in an implementation phase without departing from the scope of the invention. Also, arbitrary combinations of the components disclosed in the above-described embodiments can form various inventions. For example, some of the all components shown in the embodiments may be omitted. Furthermore, components from different embodiments may be combined as appropriate.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A supply-demand balance controller for creating a power supply plan in a predetermined period, comprising:
+    a collection controller configured to collect, from each customer, power demand data showing power consumed by customer appliances in customer's buildings, the customer appliances including a controllable appliance whose power consumption can be controlled from outside;
+    a first storage configured to store a history of the power demand of each customer;
+    a first predicting unit configured to predict a power demand by each customer in the predetermined period, based on the history in the first storage;
+    a second storage configured to store a predictive power demand obtained by the first predicting unit;
+    a first reliability value calculator configured to calculate a reliability value for the predictive power demand obtained by the first predicting unit with respect to each customer, based on a difference between the power demand previously stored in the first storage and the predictive power demand previously obtained by the first predicting unit with respect to the previous power demand;
+    a power receiving unit configured to receive power supply from a power system, the power system generating power with a plurality of power generating units;
+    a distribution unit configured to distribute the power received at the power receiving unit to the customers;
+    a power supply acquiring unit configured to acquire data concerning power supply from the power system with respect to each power generating unit;
+    a third storage configured to store a history of power supply with respect to each power generating unit;
+    a second predicting unit configured to predict power to be supplied in the predetermined period with respect to each power generating unit, based on the history stored in the third storage;
+    a fourth storage configured to store data of predictive power supply obtained by the second predicting unit;
+    a second reliability value calculator configured to calculate a reliability value for the predictive power supply obtained by the second predicting unit with respect to each power generating unit, based on a difference between the power supply previously stored in the third storage and the predictive power supply previously obtained by the second predicting unit with respect to the previous power supply;
+    a balancing unit configured to obtain a supply-demand margin level based on a difference between: a first weighted sum of the predictive power demand calculated by the first predicting unit by weight depending on the reliability value calculated by the first reliability value calculator;
+    and a second weighted sum of the predictive power supply calculated by the second predicting unit by a weight depending on the reliability value calculated by the second reliability value calculator;
+    and a plan creator configured to create a plan for controlling power used by the controllable appliances of each customer in the predetermined period, based on the supply-demand margin level.
+
+2. The device of claim 1 , wherein the plan creator creates the plan so that the supply-demand margin level in the predetermined period falls within a predetermined range.
+
+3. The device of claim 2 , further comprising an addition requesting unit configured to request additional power supply to the power system, wherein the plan creator further creates a plan for controlling a request for additional power supply to the power system.
+
+4. The device of claim 2 , wherein the power receiving unit can charge the power storage with power received from the power system, the distribution unit can distribute, to the customers, power stored in the power storage, and the plan creator further creates a plan for controlling charge and discharge of the power storage.
+
+5. The device of claim 1 , wherein the collection controller collects data of the power demand with respect to each customer appliance, the first storage stores a history of the power demand with respect to each customer appliance, the first predicting unit predicts power demand to be required with respect to each customer appliance, the first reliability value calculator calculates a reliability value of the predictive power demand with respect to each customer appliance, the balancing unit calculates the first weighted sum based on the predictive power demand of each customer appliance and a weight depending on the reliability value calculated by the first reliability value calculator.
+
+6. The device of claim 1 , wherein the collection controller collects data of power generation generated by a power generator of the customer, the first storage stores a history of the power generation with respect to each customer, the first predicting unit predicts a power to be generated by each customer, based on the history of the power generation in the first storage, the second storage stores the predictive power generation of each customer, the first reliability value calculator calculates a reliability value of the predictive power generation with respect to each customer, based on a difference between the predictive power generation previously stored in the second storage and the power generation previously predicted by the first predicting unit with respect to the previous predictive power generation, the supply-demand margin level shows a difference between the first weighted sum and a value, the value being obtained by summing the second weighted sum and a third weighted sum of the predictive power generation of each customer by a weight depending on the reliability value calculated by the first reliability value calculator.
+
+7. The device of claim 6 , wherein the first storage stores a history of the power generation with respect to each power generator, the first predicting unit calculates a predictive power generation with respect to each power generator, the first reliability value calculator calculates a reliability value of the predictive power generation with respect to each power generator, and the balancing unit calculates the third weighted sum based on the predictive power generation of each power generator and a weight depending on the reliability value calculated by the first reliability value calculator.
+
+8. The supply-demand balance controller of claim 1 , wherein the balancing unit calculates first and second supply-demand margin levels respectively for a first time interval as the predetermined period and a second time interval including the predetermined period and one or more periods following the predetermined period, and the plan creator creates a plan in the first time interval based on the first supply-demand margin level and the second supply-demand margin level.
+
+9. The supply-demand balance controller of claim 1 , wherein the collection controller more shortens a sampling interval for acquiring the power demand data as the reliability value previously calculated for the customer or customer appliance becomes lower.
+
+10. The device of claim 1 , wherein a possible value of the reliability value is divided into a plurality of ranges, and the weight value is determined depending on the range including the calculated reliability value.
+
+11. The device of claim 10 , wherein the balancing unit performs:
+    calculating a standard deviation the predictive power demand by using the predictive power demand of the customer appliance falling within the range with respect to each of the ranges, correcting the predictive power demand of the customer appliance by adding a value obtained by multiplying the standard deviation by a predetermined coefficient with respect to each of the ranges, and calculating the first weighted sum by using the predictive power demand corrected with respect to each customer appliance.

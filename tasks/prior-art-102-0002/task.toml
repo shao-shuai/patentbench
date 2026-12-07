@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0002"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for a UAV position-region flight control method claim from a closed corpus of 40 US patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "medium"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "unmanned aerial vehicle flight control"
+num_references = 40
+source_application = "US-2019325759-A1"
+corpus_source = "Patent Citations of the source application on Google Patents, excluding family-to-family citations"
+difficulty_explanation = "Most of the 40 references are UAV patents, and many describe geofences, restricted zones or position-based behavior. The agent has to find the one that discloses obtaining data tied to a position region, checking whether the current position is inside it, and only then generating and executing a flight control instruction from that data."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

@@ -1,0 +1,46 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0001"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for a phone-case claim from a closed corpus of 21 US patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "medium"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "electronic device protective cases"
+num_references = 21
+difficulty_explanation = "Several references in the 21-document corpus are protective device cases. The agent has to map every claim limitation (six surfaces, a front surface that wraps onto the display, two back protrusions of different perimeters, a top or right connection cutout) against the full text to pick the one anticipating reference."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

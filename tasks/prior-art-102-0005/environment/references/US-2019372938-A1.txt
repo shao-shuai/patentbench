@@ -1,0 +1,981 @@
+Publication Number: US-2019372938-A1
+Title: Ecosystem Per Distributed Element Security Through Virtual Isolation Networks
+Publication Date: 2019-12-05
+Filing Date: 2018-06-05
+Priority Date: 2018-06-05
+Application Number: US:16/000,294
+Inventors: Babak PASDAR
+Assignee: Acreto Cloud Corp
+
+======================================================================
+ABSTRACT
+======================================================================
+A system and methods are claimed for isolating a plurality of distributed connected computing and/or electronic devices, Internet-of-Things (IoT), networks, cloud instances, cloud networks, Software-as-a-Service (SaaS), services, applications, virtual machines and operating systems (called throughout “elements”) within a distributed and segregated virtual network known as the virtual isolation network, individually deliverable to those elements; and a method for continuously connecting and securing those elements as members of the virtual isolation network over their long-term life-span.
+
+======================================================================
+DESCRIPTION
+======================================================================
+BACKGROUND OF THE INVENTION
+
+[0001] Internet-of-Things (IoT) are purpose-built technologies that communicate. They vary in size, capacity, resources, capability and cost. Their size ranges from sensors measured in millimeters to massive mining machines and therefore the scope of their capacity, resources and capabilities vary just as widely as their size. IoT technologies often do not adhere to standards and utilize imagination-driven hardware, software and purposes.
+
+[0002] There are over 16 billion IoTs and the count is growing by orders of magnitude yearly, with growth forecast projections of 50+ billion in several years. IoTs often function as an extension of applications to collect data, perform a function or a combination. Communications can be initiated by IoTs, by applications or a combination. The applications, as well as the IoT and other devices, are often distributed and can operate on public networks such as the Internet, private networks or a combination. The combination of IoT and applications are extremely flexible and are expected to support a multiplicity of functions in their respective field of operation.
+
+[0003] IoTs vary in size and can be incorporated into everything from supply chain management, physical security and surveillance systems, smart buildings, crypto and fiat currency-based systems, crypto and blockchain validation systems, transportation systems including ground, sea or air, vehicles, and implanted or external medical devices. IoTs interface with various systems including other IoTs, networks and or applications, communicating via a variety of wired and wireless networking and communications technologies.
+
+[0004] IoTs do not function autonomously. Often, a co-dependency exists between the IoT, application platform and management platform; all of which may have a highly-distributed presence. IoTs may operate on one or many networks including public Internet, mobile networks, and private networks. The applications utilized by the IoT may operate on one or more of public or private clouds, data centers or SaaS applications. The IoT and or the applications may be managed by users and systems that may exist on other public and or private networks altogether. In some instances, the IoT, the network it operates on, the application, the users and the operators of the system may be completely independent entities from one another. This means that the IoT and the application may participate in an environment with multiple disparate entities as participants that may be third-parties to one another. As a result, security is increasingly complex where not only will the overall system need to be protected from non-participants, but the participants need to be protected from each other.
+
+[0005] Furthermore, security erodes exponentially as more disparate IoTs and their supporting applications operate on a shared network. For example, a common scenario could be an office with multiple unassociated IoT applications where all IoTs share a common network, while their respective associated applications operate remotely. These IoT applications could include HVAC, fire-protection, video surveillance and key-card systems. Each of these may have multiple disparate operating parties for the different pieces that make up each of the IoT application platforms. For example, for each IoT type on the network, the IoTs may be owned by one entity, the network they operate on by another, the application they depend on to function by yet another entity, and they may be managed by altogether another third-party. This means that many different third-parties that share the use of the remote applications and the network have direct or indirect privileged access to the IoT devices that operate on that shared network. This type of broad cross application privileged access between components of the different IoT application platforms increases the attack surface for every system. An increased attack surface translates into greater exposure and risk.
+
+[0006] Existing security options to protect IoTs, applications and users may rely on one or a combination of two models; endpoint and network security. Endpoint or on-device security suffers from resource limitations that constrain it to some fraction of the device's resources and capabilities. Furthermore, given the unique and purpose-built nature of many IoT devices, a limited number of security tools may exist that each offer only granular and incomplete protection. Worse yet, no security tools may exist at all for that IoT type. The endpoint security approach demands high ownership, administration and operations costs—especially for geographically distributed systems. These limitations, individually or together impose high cost and extreme challenges in securing IoT application platforms.
+
+[0007] Network security, sometimes referred to as gateway security, does not suffer from the resource limitations as endpoint security does, however, network security tools have multiple other challenges when it comes to protecting IoT applications. Network security tools are static and unable to address highly-distributed, large-scale IoT devices. This is especially true for geographically disbursed and mobile devices. Network or Gateway security also requires many different piecemeal security technologies to be pooled and integrated and can only protect one component of the IoT application platform—the static application.
+
+[0008] Use of prior art network or gateway security, platforms with shared policies and shared resources preclude or at least make it prohibitively difficult to implement per application, per function and per device security for the hosting entity, the third-party co-dependency application and other entities that rely on the services provided by any part of the IoT application. Gateway security tools include technologies such as: network firewalls, intrusion prevention and content control systems among others. As various IoT technology device brands are implemented on IoT application platforms, privileged access is necessary between the IoT and remote applications they depend on in order for the device, application or both to properly and fully function. Such access might take the form of the device initiating a connection (phone home) to the remote application(s) or conversely the remote application initiating a connection to the device for the issuance of executable commands, setting state, collection of information and or performance of a function.
+
+[0009] Further, prior art security technologies tend to be granular and specific in the functions they perform. It is common to have one on-device tool to perform identity validation functions, another for access control, yet another for threat management and still another for content control functions. These tools and technologies function autonomously and in serial order—lacking awareness of how other tools are functioning and what the outcome of their function is. For example, a threat management tool (sometime referred to as Intrusion Prevention system or IPS) may be triggered by malicious content from one or more sources. However, operators of the access control system (firewall) may have no awareness of the malicious content and continue to allow communications and access from the malicious sources since the threat management and access control systems often function autonomously. Furthermore, given the wide variety of devices, hosts, systems and applications and their unique attributes, it is not uncommon for some technologies to have no viable security options for specified functions or any viable security options at all. This is especially the case for purpose-built IoT systems and platforms.
+
+[0010] Even when endpoint and network security tools are used together, the result is expensive, complex and inconsistent security with many exposure points.
+
+[0011] This creates security gaps in a number of ways:
+
+[0019] The complexity of IoT application platforms has dramatically increased the ownership and operations burdens. Operators are forced to continually manage, monitor, troubleshoot, update and upgrade many disparate systems that form a ragtag assembly of disparate tools. There may be several different on-device security tools needed for each type of IoT to satisfy the required foundational security functions. Each of these have their own unique management and policy interface. Another handful of tools are needed for each and every cloud application, again each with their own management and policy interface. Another set of security tools is needed for each and every SaaS application. Yet another array of security tools is required for each office, data center or other facility. Once again, each of these tools have their own management interface. It is not uncommon to have several dozen tools for each type of IoT, Cloud, SaaS, Mobile device, remote user, office and data center platforms.
+
+[0020] By virtue of the sheer number of tools, it is not surprising that a single organization has to manage thousands of policies across many teams and expertise domains. Prior art technologies and their associated complexity drive operators to focus their limited technical staff resources to managing tools rather than managing security. It is well recognized that with the increase in complexity there is a direct and exponential correlation to increased security exposure. With prior art technologies, operators are especially exasperated by the many different distributed technologies, where each technology silo requires multiple disparate tools, with each utilizing a unique management interface and requiring subject matter expertise. Simply said, the more convoluted and complex the security systems, the less secure the platform will be.
+
+[0021] Over time and as old applications and systems are decommissioned and new applications and systems are implemented, even the most obsessive security teams develop gaps with overlapping, conflicting, overly broad, excessive and straggler policies. With prior art technologies, when a device, system application, server or other computing technology is disabled, decommissioned or deleted, the associated rule or policies on each and every related disparate network or security technology persists. The only option is to manually disable or delete them. Without automated tracking and association of the policies to applications and systems, security teams dare not disable or delete these policies for fear of impacting production applications or systems. The complex nature of accurately identifying, validating and managing the disable or delete process for these scattered policies across distributed devices, networks, technologies, geographies, security systems and teams is overwhelming.
+
+[0022] With prior art technologies, updates and upgrades are a manual process that require individual organizations with varying subject matter expertise to learn about evolving threat types and methods and recognize that their existing technologies do not address them, at which point they must evaluate, acquire, implement, integrate, operationalize, manage, maintain, monitor, troubleshoot, and refresh their technologies every three to five years. This process is necessary for each and every individual security technology across every silo, and for every individual technology type that needs connectivity and protection. In many organizations, this means at least dozens of security tools and technologies resulting in perpetual and never ending update, upgrade and rearchitecture. As such, organizations that rely on and use prior art technologies will not recognize periods where updates and upgrades of the many individual technologies in their environment is considered completed.
+
+[0023] Attempted solutions in the prior art focus on prioritizing the data load among the many security requirements presented. Solely by way of example is the system and method set forth in U.S. Pat. No. 9,652,612 Security Within a Software-Defined Infrastructure by inventor B. Brech et al. (“Brech”). Brech claims a method for sequestering all devices within a single network and prioritizing security functions with real time monitoring of such functions within the same network. While there is an expectation that multiple users may access the software-defined infrastructure, Brech offers no solution to the problem of range for large numbers of mobile and distributed devices beyond the reach of the network employed. Nor does Brech allow for differentiating the security offered among various devices and or limiting services to specified application(s). The prior art leaves the network owner unable to easily or sustainably implement: access limits, controls, identity, protection and privacy between the device or devices and the remote application(s) and implement visibility and security on a per-device basis. Similarly, the network owner is faced with the complexity that arises from implementing, managing, troubleshooting and decommissioning policies, many of which are overlapping, and repetitive throughout all different components of the system and layers of the Operating System Interconnection (OSI) model.
+
+
+SUMMARY OF THE INVENTION
+
+[0024] The invention claimed closes the gaps in IoT security by offering a fully integrated ecosystem to provide connectivity and comprehensive management to seamlessly integrate a multiplicity of devices, networks, clouds, applications, software-as-a-service and cloud instances and further providing for easy-to-update security within the ecosystem. The invention provides for a method and system to integrate IoTs and related components, users and applications into an ecosystem, and then on a per-component basis provides real-time security solutions. Ecosystem security provides isolation, communications and security for technologies that fulfill a specific function or set of functions and their related and supporting platform elements. Platform elements can include devices, hosts, systems, applications, databases, networks, clouds, cloud networks, operating systems and any other component required for delivery of the platform's full functions.
+
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0025] FIG. 100 . Depicts an ecosystem with its associated sealed virtual isolation network and the plurality of interconnected network security points (NSP), according to the present invention. This outlines Ecosystem 123, its associated policy and Virtual Isolation Network 002 that span four NSPs. The ecosystem and its associated virtual isolation network are comprised of 12 security instances that span multiple NSPs with NSP 1 hosting security instances 8, 10 and 12; NSP 2 hosting security instances 7, 9 and 11; NSP 3 hosting security instances 6, 5 and 1; and NSP 4 hosting security instances 2, 3, and 4.
+
+[0026] As depicted, security instances 1, 2, 12 and 7 function as interconnect primary, in their respective NSPs, and are connected to one-another, creating an interconnect mesh, where every interconnect primary connects to every other interconnect primary at remote NSPs, representing the method used to span the same ecosystem and virtual isolation network across multiple NSPs.
+
+[0027] Private Network 1 demonstrates multiple IoT, Laptop and Mobile elements of varying types, each with its own encapsulated connection to NSP1/ Security Instance 8. IoT2 in Private Network 1 demonstrates an element with multiple redundant connections to multiple security instances, in this case NSP1/ Security Instance 8 and 10. All connections from Private Network 1 to NSP 1 use the public Internet. It is also possible for an element to support multiple redundant connections to security instances at two different NSPs as demonstrated by Cloud Network 1.
+
+[0028] Private Network 2 demonstrates a network and the plurality of systems that operate on that network as well as connected networks, using redundant gateways Gateway 1.1 and Gateway 1.2 that function as a single high-availability gateway where Gateway 1.1 is connected to NSP1/ Security Instance 10 and Gateway 1.2 is connected to NSP 2/ Security Instance 7 via the public Internet.
+
+[0029] Private Network 3 demonstrates another network and the plurality of systems that operate on that network as well as connected networks, using redundant gateways Gateway 2.1 and Gateway 2.2 that function as a single combined high-availability gateway where Gateway 2.1 is connected to NSP1/ Security Instance 12 with an encapsulated connection via the public Internet, and Gateway 2.2 via a dedicated connection to NSP 2/ Security Instance 9.
+
+[0030] Private Network 4, in a similar manner to Private Network 1, demonstrates multiple systems of various types, each with its own encapsulated connection to NSP2/ Security Instance 11 via the public Internet. Within this ecosystem configuration it was determined that it was not necessary for any of the elements on Private Network 4 to require redundant connections to multiple security instances at the same or different NSPs.
+
+[0031] Cloud Instances 1 and 2 are connected to NSP 3/ Security Instance 6 with an encapsulated connection via the public Internet, while Cloud Instance 2 also has a second encapsulated connection to NSP 3/ Security Instance 5 via the public Internet. Multiple connections may be used for the purposes of resiliency, scalability or performance optimization.
+
+[0032] Application1 and SaaS1 demonstrate how individual applications and SaaS services may connect to NSP 3/ Security Instance 5 with an encapsulated connection via the public Internet.
+
+[0033] Data Center 1 and Cloud Network 1 demonstrate support for physical and virtual networks where a plurality of physical and virtual systems may benefit from this invention via individual and gateway connections to multiple NSPs via a variety of connection methods. In this case both Data Center 1 and Cloud Network 1 connect to NSP 3/ Security Instance 1 with an encapsulated connection via the Internet and NSP 4/ Security Instance 2 with a dedicated connection.
+
+[0034] RF Network and Mobile Network represent private networks that themselves may be connected to the ecosystem virtual isolation network with encapsulated connection via the public Internet as represented by the connection to NSP 3/ Security Instance 1 and dedicated connection NSP 4/ Security Instance 2 serving as an external network, where there is a communication agreement between a third-party and the ecosystem operator. Or alternatively these networks may also function as an extension of the public Internet.
+
+[0035] IoT20 demonstrates the use of a private back-haul network (Mobile Network) as an external/extranet connection, where a common or proprietary connection type is used to haul all communications to and from IoT20 and a destination, as permitted by the operator, via either NSP 3/ Security Instance 1 or NSP 4/ Security Instance 2. IoT20 is also configured to use an encapsulated connection, using another network type such as WiFi, via the public Internet to establish a second connection to NSP 4/ Security Instance 3. IoT17 and IoT19 exemplify networks such as the RF Network or Mobile network used as an extension of the public Internet, where they connect to NSP 3/ Security Instance 1 with encapsulated connections via the private network's connection to the public Internet.
+
+[0036] Application 2 demonstrates the ability for the application to use a dedicated connection to NSP 4/ Security Instance 2.
+
+[0037] Laptop 2 and IoT18 demonstrate an encapsulated connection via the public Internet to NSP 4/ Security Instance 3, where IoT18 has a second encapsulated connection to NSP 4/ Security Instance 4.
+
+[0038] SaaS2 and Application3 demonstrate that they may be protected by NSP 4/ Security Instance 4 without any connection to the servicing or other NSP and security instances. Access to SaaS2 and Application3 are configured to only accept communications, using a public network, from NSP 4/ Security Instance 4. NSP 4/ Security Instance 4 advertises access to SaaS2 and Application3 either via an address such as FQDN or IP address. All communications destined to SaaS2 and Application3 for Internet Public Users and others is received by NSP 4/ Security Instance 4 where policy is applied and if appropriate, the communication is redirected to SaaS2 and or Application3 that are configured to only accept communications from a specified IP at NSP 4/ Security Instance 4. The converse of this is also true where SaaS2 and Application3 may initiate communication with Internet Public Users and other ecosystem elements via NSP 4/ Security Instance 4. No other communication is accepted by SaaS2 and Application3 other than to and from NSP 4/ Security Instance 4. In this example SaaS2 and Application3 are non-connected member elements of the ecosystem, otherwise, member elements use connections to enable the flow of communications to and from other member or non-member element through their respective security instance(s).
+
+[0039] FIG. 101 . Depicts the configuration of the Ecosystem and its associated policy across multiple NSPs, according to the present invention. One or more security instances at each NSP actively and simultaneously deliver on the functionality that the policy calls for. The first security instance activates the ecosystem at the NSP and each additional security instance increases the ecosystem virtual isolation network resiliency, capacity (ability to support an increased communication volume from elements) and scalability.
+
+[0040] FIG. 102 . Depicts the makeup of Security Instance 1.1 of the present invention, which presents a security instance comprising modular interconnected netspaces each with functional modules. Each netspace operates on a common kernel with each supporting a dedicated OSI Layer 2 through 7 networking stack and capability to run segregated applications. Encapsulation Netspace 1 is outfitted with Layer 2 and Layer 3, Encapsulation, Access Control, Load Balancing and Maven modules that is connected via Internal Interconnect Netspace 1<-> Netspace 2 to Security Netspace 2 with Layer 2, Layer3, Access Control, Authentication, Signature Threat Management, Behavioral Threat Management, Application Control, TCP Proxy, Content Control and Maven modules that is connected via Internal Interconnect Netspace 2<-> Netspace 3 to Public Netspace 3 with Layer 2, Layer 3, Access Control and Load Balancing modules. Communication flow may be initiated either with Public Netspace 3 or Encapsulation Netspace 1 as the initial point of entry or a combination.
+
+[0041] FIG. 103 . Depicts a plurality of netspaces that make up the security instance's internal and external interconnects with one another in the present invention. This figure demonstrates connections between security instance 1.2 and netspaces 1, 2 and 3 with internal interconnect connection type. Similarly, security instance 3.3 also demonstrates netspaces 1, 2 and 3 connectivity with internal interconnects. Security instances 1.2 and 3.3 are connected via an external interconnect at netspace 1 on each security instance respectively.
+
+[0042] FIG. 104 . Depicts member security instances of an ecosystem virtual isolation network that serve as interconnect primary and secondary, where within each NSP a security instance is selected for the interconnect primary role and optionally another for the interconnect secondary role. All other member security instances within the NSP connect to the selected interconnect primary and secondary security instances. The interconnect primary and secondary security instances function as a conduit between all virtual isolation network security instances within the NSP as well as security instances that belong to the same virtual isolation network at other NSPs. The interconnect primary and secondary are connected to other interconnect primary and secondary security instances at other NSPs to service all security instances at that NSP or directly to security instances at remote NSPs should the use interconnect primary and secondary security instances not be justified at that NSP.
+
+[0043] As demonstrated in the above diagram, NSP1 with a single security instance does not justify an interconnect primary and secondary pair and supports all external interconnects directly to security instance 1.1, while interconnect primary and secondary pair 2.1 and 2.2, 3.1 and 3.2 as well as 4.1 and 4.2 are interconnected to all security instances in their home NSPs respectively, and security instance 1.1 at NSP1 along with interconnect primary and secondary pairs at NSP2, NSP3 and NSP4.
+
+[0044] FIG. 105 . Depicts the plurality of network interface types including physical network Interface as represented by Physical Interface 1 that is connected and dedicated exclusively to a netspace, in this case Netspace1; cloned virtual network interfaces which are a virtualized physical network interface that are virtually cloned multiple times as is required, as demonstrated by Physical Interface2 Clone1 designated to Netspace2 and Physical Interface2 Clone2 designated to Netspace3 and; partitioned virtual network interfaces that represent physical network interfaces that are comprised of two or more partitions where each of the partitions is virtually designated to at least one netspace as represented by Physical Interface3 Partition2 that is allocated to Netspace4 and Physical Interface3 Partition7 assigned to Netspace5.
+
+[0045] FIG. 106 . Depicts the method which injects a flow marker into a communication based on policy triggers. The flow marker represents a reference to a flow profile policy that identifies if and in what sequence netspaces and associated modules within each netspace should be activated and utilized.
+
+[0046] FIG. 107 . Depicts a policy rule, where the section's source, with associated device ID, type, IP address, user, geography, industry, and source security instance, netspace and interface; along with destination with associated device ID, type, IP address, user, geography, industry, and source security instance, netspace and interface; and network with its associated protocol, port or type/code, application protocol and application program; as well as external schedule and index may be used in any combination to function as a trigger. Note that multiple sources, destinations, networks and external may be defined in a single rule to build complex triggers as depicted above with sources 2 through 5, destinations 2 and 3 as well as network service/ app 2 through 5.
+
+[0047] This rule, as shown, triggers when the device ID is a specific device or group of devices IOT-G-1029 and the associated type is medical device while the destination is any system of the type Medical IoT Apps on the 1.2.3.0/27 network and using protocol TCP on port 8821 with the HTTP application protocol and the MedIoT application program. No external triggers are defined. However, if the trigger matches, then the rule uses four different validators with the object of the triggered rule. These include threat (signature) using profile policy TSIG-023, threat (behavior) using profile policy TBHV-023, content control (url) using profile policy CCU-001 and content control (data pattern) using profile policy CCD-239. If no violation scenarios are triggered as defined by the various profile policy used with the validators, the action is allowed. If violation scenarios are triggered, the action or actions defined by the profile policies are implemented.
+
+[0048] FIG. 108 . Depicts policy 819, where if triggered based on pre-specified communication attributes (identified as source, destination and service sections and external) implements flow profile policy 7632 as the policy rule action. Flow profile policy 7632 defines the initial netspace to receive the communication is Netspace 3 using the veto response method for both active modules that include Access Control and Authentication, where the violation scenario actions are implemented immediately.
+
+[0049] This is followed by Netspace 2 where the response method changes to consensus, where an appropriate action score is assigned. As the communication is processed, if it violates each active module's policy profile, the designated action value is forwarded to the maven module. The module's profile policy may define a plurality of violation scenarios, each with their own action value. For example, the signature threat module may have multiple profile policies to be used with different rules, each with many multiples of violation scenarios, and each violation scenario with its own action value for the consensus response methods.
+
+[0050] If the communication final action score as processed by the maven module does not exceed the action score threshold, it is forwarded to Netspace 1, with Layer 2 and Layer 3 active modules. The authentication and load balancing modules are not active for Netspace 1 and thereby bypassed.
+
+[0051] FIG. 109 . Similar to above, this depicts a triggered policy rule with a flow profile policy, where after sequence 5 the object of the policy rule trigger is replicated and simultaneously directed to the following modules and their associated profile policy: application control using profile policy APP-213, threat (signature) using profile policy THSIG-231, threat (behavior) using profile policy THBHV-27, content control (url) using profile policy CCU-77, and content control (data pattern) using CCD-93, where each processes the object of the policy rule trigger match and if there is a violation scenario triggered, the action score value defined in the triggered violation scenario is forwarded to the maven module. Based upon the flow of communications, the maven module tabulates the corresponding action scores in real time into a maven score. At the point where the maven score exceeds the action score threshold, the action defined in the maven action is implemented.
+
+[0052] FIG. 110 . Depicts a policy profile with a plurality of violation scenarios, each with a trigger, action and action value score as designated by the operator.
+
+[0053] FIG. 111 . Depicts a capability and configuration of the present invention whereby the active module and serial flow sequence is highlighted. In an embodiment of the invention, this netspace, recognized as Security Netspace, processes communication serially by applying in the following sequence the functional capabilities of the 1) Access Control, 2) Authentication, 3) Signature Threat Mgmt, 4) Behavior Threat Mgmt, 5) Application Control modules. The communication is then forwarded to the 6) External Module that performs some function as per the capabilities of the External Function before forwarding the communication back to the Security Netspace where it is processed by 7) the Content Control module. If the maven module is enabled it would tabulate the action scores provided by each module after processing the communication into a running summary called the maven score. Should the maven score equal or exceed the preconfigured action score threshold, the maven action is implemented. Layer 2 and Layer 3 behavior is defined by the network policy, where access control, authentication, signature threat management, behavioral threat management, application control, content control and maven are represented by the security policy and profile policy types. Depending on the function of the external module its configuration may be defined by connectivity, network, security, profile policy or in combination. The external module may be represented by any type or combination of policy types depending on its functional capabilities as they are not specifically represented in this example.
+
+[0054] FIG. 112 . Depicts a capability and configuration of the present invention whereby similar to FIG. 111 , the active module as well as serial and parallel flow sequences are highlighted. In an embodiment of the invention, this netspace recognized as Security Netspace, processes communication in both serial and parallel form by applying the communication to different modules in a predefined sequence where the modules 1) Access Control, 2) Authentication are processed in serial form and 3) Signature Threat Mgmt, 3) Behavior Threat Mgmt 3) Application Control and 3) Content Control are processed simultaneously in parallel form. If the 4) maven module is enabled, the communication would be serially processed by the maven module next.
+
+[0055] FIG. 113 . Depicts a capability of the present invention whereby an element of the ecosystem that exists on a private network connects to multiple NSPs by building an encapsulated connection to each. Once the default gateway that supports the connection to the NSPs has been identified, the element becomes isolated and unresponsive to any other direct (unicast), multicast or broadcast layer 2 and layer 3 queries from systems on any local or remote networks, limiting its communications to the designated virtual isolation network security instances at NSP1 security instance 1.2 and at NSP2 security instance 2.1. All communications are directed via the tunnels to the designated security instances.
+
+[0056] FIG. 114 . Depicts a configuration of the present invention demonstrating the triggers, actions and validators aspect of the policy rule, where a plurality of sources, users, destinations, network and external identified and defined in a designated database, function as triggers where if the trigger criteria is met, the defined actions (i.e., the action list) and optionally validators are invoked. The + box underneath each trigger element demonstrates the ability to add multiple of each element type. Each of, elements, users, networks, actions, flow and notifications are identified and defined in the database. Optionally validators, which include signature and behavior threat management, as well as various forms of content controls, are each defined and operate in the designated configuration and profile section of the database or a designated dedicated database.
+
+[0057] FIG. 115 . Depicts a capability of the present invention whereby a combination of flow perspectives may be implemented as defined by the operator. This includes any combination of flows where modular functional capabilities of the system may be implemented that incorporate internal (within the ecosystem virtual isolation network), external (third-party with a communications agreement) and public (Internet) networks. Particularly notable are the invention's capabilities to apply its functions to internal-to-internal, external-to-external and public-to-public communications.
+
+[0058] FIG. 116 . Depicts an embodiment of the invention where each ecosystem of the invention's multiple disparate ecosystems and all associated data operate on at least one dedicated and segregated database, where no system dependency operates on shared databases or other information stores.
+
+[0059] FIG. 117 . Depicts a capability of the present invention where at least one external module may be added that serves a function and can be queried, terminate, redirect, deliver or forward communications to the originating netspace or another destination including another netspace or another module.
+
+[0060] FIG. 118 . Depicts a functional capability of the present invention, where defined policy for connectivity, network and security categories may be comprised of perspective policy type, where policy is selectively applied to a single or group of security instances, netspaces or modules operating in one or more NSPs for an ecosystem virtual isolation network. Conversely, the defined policy may be comprised of global constant policy type, where a single policy is uniformly applied to the security instances, netspaces or modules for the entire ecosystem. As demonstrated in this diagram, policy may also be comprised of a combination of perspective and global constant policy types.
+
+[0061] Here, the ecosystem Ecosystem XYZ with virtual isolation network Virtual Isolation Network 002 span NSP1, NSP2, NSP3 and NSP4. All NSPs host a plurality of security instances. In this example, Global Constant Rule 1 through 5, which are global constant rule types, are applied across all security instances that the ecosystem virtual isolation network. All communications are subjected to the global constant rules 1 through 5 as shown. Should global constant rules 1 through 5 not apply to the communication and the communication exists at: NSP1, Security Instance 1.1 and 1.2 apply unique perspective policy Perspective Rule 1-100 through 1-103; NSP2, Security Instance 2.1 through 2.4 apply unique Perspective Rule 2-200 through 2-206; NSP3, Security Instance 3.1 through 3.3 apply unique Perspective Rule 3-300 through 3-305; and NSP4, Security Instance 4.1 through 4.5 apply unique Perspective Rule 4-400 through 4-407. Note that NSP4 also hosts security instance 4.6 where communications destined through this particular security instance will have Perspective Rule 4-450 through 4-458 applied demonstrating that a single ecosystem virtual isolation network may support multiple policy and policy types even within the same NSP.
+
+
+DETAILED DESCRIPTION
+
+[0062] The invention provides a new and unique method and system to dynamically address the many prior art challenges associated with IoT and related systems. The invention provides connectivity, network, security, identity and privacy protection for technologies that fulfill a specific function or set of functions and their related and supporting platform elements. Once identified to a particular set of known elements and defined circumstances, an identifiable ecosystem can span multiple public and or private networks and functions as an isolated and sealed network delivering per individual element security and related functionalities for the various component platform elements. Platform elements can include users, devices, hosts, systems, cloud instances, SaaS, applications, databases, networks, clouds, cloud networks, operating systems and any other component that may enjoy the benefits of the platform's functions. Through the present invention, per element security can be achieved for distributed applications and networks. Moreover, the present invention is not limited to security but also improves customer connectivity, network, identity and privacy protection services as well as policy management among other capabilities.
+
+[0063] The ecosystem creates one or more isolated network partitions known as the virtual isolation network that may span multiple public (Internet) or private networks. The virtual isolation network does not require any special privileges to be functional on the many distributed public and or private networks it supports. It only requires that these networks have the means to communicate to the ecosystem and its components.
+
+[0064] The virtual isolation network supports elements that either connect to it or communicate with it. For these purposes, an element includes: 1) devices, including physical hardware, computers, IoT, and mobile phones, 2) applications, 3) networks, 4) cloud instances, 5) cloud networks, 6) SaaS applications, 7) addresses, including one or more Internet Protocol addresses, fully qualified domain names (FQDN), universal resource identifiers (URI) and universal resource name (URN) and universal resource locators (URL), 8) users, 9) physical facilities, 10) operating systems, 11) virtual machines, or 12) service, e.g., network protocol, network port, icmp type and code, application protocol, application program or combination thereof. Elements may be any combination of mobile or static, distributed or together, remote or local, partitioned or unobstructed and operate as stand-alone or as a collective with all associated and attached systems. Each ecosystem registers, stores and tracks its associated elements in a segregated database and all communications internal to the ecosystem are segregated via at least encryption, physical or virtual separations.
+
+[0065] An ecosystem may, but is not limited to, be used to support a single application platform and its relevant associated subsystems and components. For example, an ecosystem may be confined to the video surveillance and associated systems for an organization with 60 locations around the world, including all cameras, surveillance software, short-term and long-term storage, reporting, and update systems. The same organization may have another ecosystem for building access including key card readers, physical security access management application, alerting, and reporting systems.
+
+[0066] An ecosystem may consist of one or more virtual isolation networks. Each virtual isolation network may consist of one or more security instances that exist in one or more geographically or virtually distributed network security points (NSP). To become a member of the ecosystem, elements must connect to the virtual isolation network by connecting to at least one member security instance via one or more connections. Elements may also enjoy the benefits of the invention by communicating with the virtual isolation network.
+
+[0067] Connections are used by at least one element to become a member of the ecosystem virtual isolation network and may comprise at least one of multiple connection types, including encapsulated and dedicated connections. Connections for individual elements such as a singular device, application, operating system and cloud instance vary from group elements that include network and cloud networks connecting multiples of participants. Individual elements use the connection to integrate directly with the virtual isolation network. By individually connecting to the ecosystem virtual isolation network, elements benefit from per individual constituent connectivity, visibility, identity, privacy protection, controls and security.
+
+[0068] An element may use a connection to become a connected member of the ecosystem, however, a non-connected element may also be an ecosystem member. Finally, an element may be a non-connected element and a non-member, that may operate on an external or public network.
+
+[0069] For example, as demonstrated in highlighted in FIG. 100 where SaaS2 and Application3 are non-connected members of the ecosystem and Internet public users are non-connected non-members. The non-connected non-member Internet public users may access the non-connected member SaaS2 and Application3 via the ecosystem.
+
+[0070] Group elements consist of a plurality of systems sharing a common network that use at least one gateway to interface with the virtual isolation network via at least one security instance. The gateway is a common interface to the ecosystem virtual isolation network for the plurality of connected participants that make up the group element network. Gateways do not offer per individual participant security for the plurality that share at least one common gateway, but rather the entire group collective as a unit.
+
+[0071] In the present invention, elements may connect to at least one virtual isolation network security instance via at least one encapsulated, dedicated, public connection or some combination, as depicted in FIG. 100 .
+
+[0072] An encapsulated connection type is an encrypted or non-encrypted tunnel that directs either all (full tunnel) or specified (split tunnel) communications to at least one designated security instance that functions as its virtual next hop. Both individual and group elements may use at least one full tunnel or split tunnel encapsulated connection mode to connect to at least one security instance.
+
+[0073] Dedicated connection is at least one fixed or variable bandwidth point-to-point or point-to-multipoint private connection that functions as a private interface between at least one element and at least one security instance. Both individual and group elements may use at least one dedicated connection to connect to at least one security instance.
+
+[0074] Public connection represents public networks such as the Internet or other networks with multiples of unknown participants without specific information exchange agreements. The virtual isolation network may, as defined by policy, interface and interact with public networks to enable the internal elements to communicate with external and public elements. Both Individual and group elements may use at least one public connection to the virtual isolation network to communicate with elements on that network.
+
+[0075] Ecosystem virtual isolation networks may be configured to operate as a distributed isolation network that can span local area networks (LAN), wide-area networks (WAN), internal, external (Extranet) and public (Internet) networks among others. Ecosystems may also function using mobile networks, satellite networks or radio frequency networks among others. Through their connectivity with the security instance, the members of the ecosystem may securely and privately communicate with one or more of internal elements, that belong to the same ecosystem (intranet), external elements, third-party relationships with information exchange agreements (extranet) and public networks (Internet) or any combination. An ecosystem virtual isolation network fully supports securing elements that use any type of network that directly or indirectly supports TCP/IP to connect to the ecosystem virtual isolation network on a single or with multiple private and or public networks and may expand or constrict as is deemed necessary or as it may naturally and randomly occur through organic use.
+
+[0076] Though elements may operate using one or more distributed public or private networks, upon becoming an active member of the ecosystem by connecting to an associated virtual isolation network via one or more security instances, they become isolated and inaccessible from any local or remote network ad their participants. They achieve this by communicating exclusively to the security instance and become unresponsive to any other communication request for layer 2 or layer 3 local participants and connected networks, as well as layer 3 for all connected and remote networks.
+
+[0077] For example, as shown in FIG. 113 , which features the functionality of a preferred embodiment, the operator requires an encapsulated connection to two different ecosystem virtual isolation network security instances at two different NSPs. The first security instance with the IP address of 10.10.10.10 and the second 2001:2000::200 act as the encapsulated connections' termination points. The routing table is dynamically modified with a granular and specific next hop for each of the two security instance connection termination points, which is identified as the local network's gateway/default route IP address. The element's default route, representing the next hop for all destinations unknown to the element, is set to at least one of the encapsulated tunnels' remote IP address.
+
+[0078] With the above defined, all communications used to build and maintain the encapsulated connection specifically to the ecosystem virtual isolation network security instances are sent via the local network's gateway. All other communications are sent via at least one of the element's encapsulated tunnels.
+
+[0079] A sample routing table is prepared as follows:
+
+[0000] default (0.0.0.0/0) via 2.2.2.1 (Remote Ecosystem Security Instance 1) IPv4 default (::/0) via 8888:9999::1 (Remote Ecosystem Security Instance 2) IPv6 10.10.10.10/32 via 77.77.77.1 (Local Network Gateway) IPv4 2001:2000:: 200/128 via AAAA:BBBB::1 (Local Network Gateway) IPv6
+
+[0080] Upon successfully establishing the connection, Layer 2 MAC address to IP address resolution or neighbor discovery methods such as ARP in IPv4 and NDP in IPv6 are disabled and the element uses the stored information acquired. The element remains unresponsive and unreceptive to any other communication either initiated or received to and from devices on the local or remote networks. This means the element, though operating on an untrusted private or public network, is now a member of the sealed or isolated ecosystem virtual isolation network and no extraneous devices or systems outside of systems accessible with the ecosystem virtual isolation network as defined by the operator may communicate with the element.
+
+[0081] A network security point (NSP) is a facility that hosts at least one security instance and may be physical, virtual or combination thereof. The NSP provides the network, compute and storage that powers one or more security instances to provide one or more virtual isolation network services for one or more disparate ecosystems. An NSP supports multiple ecosystems that each may have multiple virtual isolation networks that are comprised of multiple security instances. Multiple security instances for the same virtual isolation network and ecosystem may exist and be simultaneously active and operational in multiple geographically or virtually distributed NSPs.
+
+[0082] This capability to support multiple NSPs and security instances is intended to facilitate high availability and diversity, scalability, performance and an optimized experience for elements. High availability and diversity, where in the event of a complete or partial NSP outage in one or more regions, one or more other NSPs hosting one or more simultaneously active security instances, all of which share the same policy, that are operating in unaffected regions, may service the commitments of the impacted NSPs, in real-time and without an automated or manual failover event. That is, the communications for impacted NSPs are dynamically and actively supported without the need for a system or operator to recognize an outage event has occurred and take some action to address the outage so that impacted elements may resume their normal functions.
+
+[0083] It is industry recognized and accepted that any single geographic region does not have the capacity to support infrastructure workload beyond certain thresholds. Though the thresholds may vary from region to region, they all have their limits. Infrastructure threshold limits include availability of data center facilities and space, affordable and reliable power in the capacities required, diverse fiber optic paths and right of way, bandwidth and well connected networks among others. Diversification across many regions enables the capacity requirements to be globally and geographically scattered, whereas the infrastructure limitations of any single region do not impact the availability or scalability of the platform. The ecosystem virtual isolation network scales to dynamically add or remove multiple simultaneously active NSPs, enabling workload capacity increase or decrease, in multiple regions, while reducing the impact of the regional infrastructure and resource variances and limitations for each NSP.
+
+[0084] Where an NSP that is located geographically or electronically (lower number of hops, autonomous systems or other factors) closer to the element base it services, represents a more optimized experience. For example, an NSP in New York that services elements in the contiguous United States and Japan may offer a better experience for elements located in the contiguous United States than in Japan, by virtue of the geographic, network (i.e. optical network kilometers) and Autonomous System distance that the communication must be travel to reach the NSP. At the contiguous United States' most distant point, latency from Los Angeles to New York averages sub 70 ms. Conversely, latency from Tokyo to the New York averages 220 ms and sometimes more. The communication from Tokyo to New York is also less consistent due to the limited number of paths and potential periods of network saturation. Servicing elements in Japan by an NSP in the Asia Pacific region that could include Japan, Singapore and Hong Kong among others, provides the elements in that region a shorter, faster and more reliable path to the NSP via the use of regional peering networks. Regional peering networks allow global and regional Internet Service Providers (ISPs) to service regional communications locally. A sampling of such regional peering networks include: 1) NYIIX—US Northeast coast 2) TIE—US Southeast coast 3) LAIIX—for the US West coast 4) LI NX—Western Europe and 5) AMS-IX—Central and Eastern Europe, to name a few among the many that operate globally.
+
+[0085] Multiple security instances that belong to the same ecosystem virtual isolation network may exist in the same NSP, in multiple NSPs or both. Security instances are comprised of multiple components that include netspaces, within which service modules operate to provide a specified functionality such as layer 2 and layer 3 networking; tunneling and dedicated connectivity; access, application and content controls; threat management; privacy and encryption; and address translation among others. A security instance may exist as a component that is a member of one virtual isolation network.
+
+[0086] As depicted in FIG. 102 , the security instance comprises at least one netspace which is a segregated virtual network, functionality and compute unit that utilizes a shared physical or virtual host kernel, with a fully contained dedicated Layer 2-7 network stack and ability to host applications specially configured to operate in the netspace. The netspace interoperates with other netspaces and or elements using at least one or combination of physical, virtual, or interconnect network interfaces. A security instance comprises at least one and often more netspaces that are connected together via one or more interconnect network interfaces. Netspaces may be configured to facilitate a variety of functionalities via one or more modules, as may be needed to meet the security instance's specified tasks. Each netspace may be functionally outfitted with a specific combination of the necessary interfaces and modules that use one or more applications to provide specific functionality and flow.
+
+[0087] As depicted in FIG. 105 , the netspace physical network interface is dedicated and exclusively services a single netspace. It is terminated within that netspace and is not available or even visible to other netspaces within the security instance.
+
+[0088] A virtual network interface on the other hand is a physical network interface that is available to be shared across multiple netspaces within the same security instance. The virtual network interface may be a cloned physical network interface that may be used across multiple netspaces. It may also be a partitioned physical network interface, where one or more partitions may be committed to specific netspaces within the same security instance. For example, if multiple netspaces need access to the public Internet network, they can each use a virtual clone of a physical network interface for each of the netspaces that require it. In another example, two different netspaces use different partitions of the same physical network interface. Netspace 1 could be assigned partition 11 and Netspace 2 could be assigned partition 12 of physical network interface 33 (not depicted). Cloned and partitioned virtual network interface types may be utilized in combined form.
+
+[0089] As demonstrated in FIG. 103 , interconnect interfaces serve as a connection between netspaces. An internal interconnect interface serves as a connection between two netspaces that exist within the same security instance. An external interconnect interface serves as a connection between two disparate netspaces that exist in different security instances, serving to connect the security instances and thereby expanding the coverage of the ecosystem virtual isolation network. The external interconnect interface may be used to either extend the virtual isolation network and its associated ecosystem to another NSP or to expand the virtual isolation network within the same NSP, or both. Expanding the virtual isolation network to another NSP may provide high-availability (resiliency), increased performance and scalability as well as providing a more localized and optimized experience for the same reasons defined above. Increasing the number of security instances for a virtual isolation network within the same NSP provides higher availability by allowing multiple iterations of the ecosystem virtual isolation network security instances to exist, where in the event of an outage of one security instance, the ecosystem virtual isolation network will remain available and functional in that NSP. Increased performance and scalability where, as required by the operator, additional security instances can support an increase in the number of member elements or associated workload, thereby preventing overload or outage situations that may impact availability or functionality. The number of security instances that may be required vary depending on the number of elements, the workload impact of the elements on the security instance and geographic or electronic proximity of the elements to the security instance. Interconnects may be dynamically established to facilitate a variety of flow models that are needed as required.
+
+[0090] As the number of security instances that make up the ecosystem virtual isolation network increases, especially when those security instances span multiple NSPs, the number of external interconnects that attach the multiple security instances together to make up the ecosystem virtual isolation network may grow to be overly large and ponderous. At some threshold, the complexity of creating and maintaining a mesh ( FIG. 100 ) of external interconnects may be inefficient and consume more resources than necessary. When a specified threshold of external interconnects is realized for an ecosystem virtual isolation network operating in an NSP, one security instance may be designated as an interconnect primary and optionally another security instance as interconnect secondary for the ecosystem virtual isolation network at that NSP, where all security instances within the local NSP connect to the interconnect primary and secondary and use them as a conduit to all other security instances. The interconnect primary and secondary designations are assigned per NSP and both the interconnect primary and secondary systems are active and serve to connect their constituent security instances within their home NSP to one another as well as connecting them to other security instances at remote NSPs. As demonstrated in FIG. 104 , the interconnect primary and secondary at each NSP build external interconnects to other security instances at other NSPs where if an NSP does not host an adequate number of security instances to justify their use, the external interconnect will be established to each security instance at the NSP; or if their use is justified, they will establish an external interconnect to other interconnect primary and secondary security instances at remote NSPs. This method is used to simplify and reduce the complexity and number of external interconnects between the various security instances, while facilitating the external interconnect mesh as more security instances are added to the ecosystem virtual isolation network.
+
+[0091] While one or more netspaces comprise the security instance, each netspace hosts at least one module which provides at least one functionality. There are two types of modules. In-line modules that operate in the flow of select communications and on-demand modules that provide services that may be called upon when needed. For example, the Access Control module where one or more packets of the communication must flow through the designated module for the access control function to ensure adherence to the defined policy is in-line. Alternatively, a function such as authentication provided by the Identity module, where there is a one-off query for identity validation and where the communication does not need to flow through the module is on-demand. Both may be used to satisfy the requirements of a single rule. In the case of access control, it operates in-line to implement controls based on source, destination, protocols and other attributes of the communication. The same rule may require a one-time, on-demand query to the identity module to authenticate the user or other element. The services and functionality provided by a single module may classify it as both in-line and on-demand.
+
+[0092] Netspace modules may include services such as layer 2 switching and layer 3 routing; address translation; encapsulation and VPN; access, application and content controls; application delivery and load-balancing; threat management; and acceleration among others. The modularity of this invention also provides the ability to introduce new and different service modules to evolve with industry requirements and threat landscape.
+
+[0093] As represented by FIG. 101 , an entire ecosystem in the current and planned embodiments uses a single policy that defines the behavior of the ecosystem and all associated components. A single ecosystem policy defines the attributes of the ecosystem and associated virtual isolation networks, and the number, type and location of security instances, including the NSPs they operate from.
+
+[0094] The policy is comprised of four policy categories that include connectivity policy, network policy, security policy and profile policy categories. The policy categories, collectively herein known as “policy”, correlate to the different functional capabilities of the invention. The operator uses individual policy rules to define various connectivity, network, security and profile policy. As outlined in FIG. 114 , the policy comprises policy rules that are comprised of mandatory triggers and actions as well as optional validators. Validators apply at least one optional service module function to the triggered object of a policy rule. The policy applies to the entire ecosystem across all NSPs, virtual isolation networks, security instances, modules and interfaces.
+
+[0095] The policy rule trigger is configured to identify at least one attribute to determine applicability of the rule to its defined function. Attributes may vary between the policy categories. For example, connectivity may trigger on certificate, device id, NSP, entry netspace, interface and IP; whereas network may trigger on specified security instance, netspace and interface; and security could trigger on communication attributes such as: entry or exit netspace, source/destination IP addresses—both individually or in combination, user or other element identity, type, source/destination geography combinations, device identifier, network protocol and port/type I code etc., application protocol, application program, payload content, file type and content category among others. Some external attributes may also be used as triggers. These external attributes may include time-of-day/schedule/season, geolocation as well as threat or other index types. Each policy rule is designated a unique Identifier as demonstrated in FIG. 107 under the policy rule id heading.
+
+[0096] The first policy rule with a successful trigger match then applies its associated action, that is used to perform at least one act on the object of the trigger match. In each policy category of connectivity, networking or security an action may be performed such as to allow or disallow a connection and specify associated connection attributes and limits (connectivity), assign a layer 2 and layer 3 attribute to a netspace and its associated interfaces (network), or allow, deny or redirect (to forward the communication to another policy rule or set of policy rules) the communication (security). For example, as demonstrated in FIG. 107 , if a communication source is a device whose identifier is in group IOT-G-1029 and the specified device type is a Medical Device and it is attempting to initiate a communication using TCP port 8821 with the HTTP protocol and MedIoT application program, then allow it. A security policy, policy rule action could include simple allow, drop (no external notification of rejection) or deny (with notification of rejection) as well as multi-part actions such as Allow & Log, Drop & Alert or Deny & Alert & Log, where the simple action is augmented by at least one additional action. Multi-part actions may also incorporate more complex actions where if triggered, the object of the rule is forwarded to another policy rule or an associated group of policy rules for further action, where each is similar to the policy model defined here.
+
+[0097] At least one optional validator may be assigned to provide at least one supplemental service when enabled in a policy rule that may be applied to the triggered subject. For example, content control url and threat management validators (not depicted) may be enabled for a simple security policy rule that triggers if the communication is sourced from the Internet and destined to a specific server identified by its IPv4/v6 address, only for TCP port 80 and only if using the application program Git. All other communication types and programs will be denied. The communication matching the trigger will be directed to a threat management module, to determine if the allowed communication is malicious, and a content control module to assess if the communication content adheres to content standards defined by the operator. The configuration for content control url and threat management validator modules is defined in at least one profile policy each. A single profile policy for a validator may be utilized by multiple different policy rules where the validator is enabled; conversely, each policy rule where the validator is enabled may also utilize different validator profile policy or any combination thereof. As another example, a content control module can have a profile policy identified as ContentControlProfile-1, (not depicted) which is configured to prevent access to any content categorized as illegal drugs. A second content profile policy identified as ContentControlProfile-2, which is configured to prevent access to any content categorized as Adult (explicit content) and a third, ContentControlProfile-3, which is configured to prevent access to any content categorized as hacking tools. In this example, Policy 1 has the content control module enabled with ContentControlProfile-1 profile. Policy 7 has the content control module enabled with ContentControlProfile-2 profile and Policy 12 has the content control module enabled with ContentControlProfile-3 profile.
+
+[0098] As demonstrated in FIG. 110 , each profile policy is comprised of at least one, and often many multiples of violation scenarios that each is comprised of a trigger, action and or action value score that may be invoked should the violation scenario be triggered. The triggered object of a policy rule is examined by all violation scenarios in an assigned profile policy either until 1) it has been exposed to all violation scenarios without triggering any of them; 2) it has been exposed to all violation scenarios and triggered violation scenarios with non-terminating actions such as alert only; or 3) such point as the associated action for a violation scenario applies an impactful action that immediately stops the violation scenario check before they are completed. Impactful violation scenario actions could include some combination of alert, allow, drop, deny, client-side reset, server-side reset, reset of both client-side and server-side, redirect to at least one informational url, or intercept with authentication among other capabilities.
+
+[0099] The flow profile policy as depicted in FIG. 108 provides the capability for the invention to define a unique use of service modules and flows based on a variety of factors. The flow profile policy specifies the netspaces to be enabled, the sequence the netspaces are to be used as well as the designated modules for each netspace to be enabled and the sequence in which the enabled modules process the communication. Once a specific policy rule is triggered, a flow marker may be injected, in much the same manner as vlan or mpls tags are injected into data packet streams. As demonstrated in FIG. 106 , the flow marker references a flow profile policy as would be understood by those skilled in the art. The initiating, as well as all subsequent packets for that communication are tagged with the same flow marker to ensure consistency in processing and handling of the communication. The presence of the flow marker notifies each netspace and associated modules how the communication should be processed. The flow marker is a unique designation that references if and in what sequence a communication should flow through, query and or be processed by specified netspaces and their associated modules. Upon exit from the security instance, the flow marker is removed to ensure adherence with industry communication standards. An operator may define multiple flow profile policies for any individual security instance or multiple complementary flow profile policies at multiple security instances the communication may or is designated to be processed.
+
+[0100] The flow policy sequence iteration may be configured as either serial method as depicted in FIGS. 108 and 111 where a single module is assigned a specific and unique flow value such as flow sequence 1 is module 1, flow sequence 2 is module 2 and flow sequence 3 is module 3 and so on; or it may be configured as parallel method, as depicted in FIGS. 109 and 112 , where a replicated copy of the communication is simultaneously forwarded to multiple modules such as flow sequence1 is modules 1, 2, 3, and 4; or defined as a combination of serial and parallel, such as flow sequence 1 is module 1, flow sequence 2 is module 2 and flow sequence 3 is modules 3, 4, 5 and 6. A single flow profile policy may comprise a combination of serial and parallel flow policy sequence iteration method. Each enabled module within the flow profile policy is designated a corresponding profile policy that defines how the module acts upon the communication.
+
+[0101] Along with the flow profile policy that specifies a flow sequence, a response method may also be specified. The response method determines the criteria for the policy rule action or profile policy to be implemented. The response method could be one of veto or consensus methods. The veto response method specifies that if any module in the flow responds with an impactful action, the action is immediately implemented on the object of the policy rule.
+
+[0102] As demonstrated in FIGS. 108 and 109 , with either the consensus response method, a violation threshold known as an action score threshold is defined in the flow profile policy. Each profile policy violation scenario is designated at least one action value. As the object of the policy rule is processed by the various validator modules, if a violation scenario is triggered, the action value score for the violation scenario is applied. An action value score of 0 is assigned if no violations were detected or the prespecified action value score if a violation was detected by the module. As the modules process the communication, the action value score is sent in real-time to a special module known as the maven module. The maven module tallies the scores for both serial and parallel flow sequences and if at any point the cumulative score, known as the maven score, matches or exceeds the action score threshold, then the specified corresponding maven action defined in the flow profile policy is executed, as depicted in FIGS. 108 and 109 . The maven action may be configured as any of the known defined actions in this invention. It is possible for the action scores to accumulate to allow, duplicate, intercept, redirect, log or alert/notify the communication as much as it may be used to disable or reset the communication.
+
+[0103] Connectivity policy defines how an element or a group of elements connect to at least one virtual isolation network via a connection to at least one security instance. Connectivity policy specifies which individual or group of elements can connect via a specified connection type, such as encapsulated or dedicated connection, and connection mode, such as full or split tunnel. It also specifies at least one NSP and security instance for the connection as well as blackout schedules among others. Along with this information, the connectivity policy defines tunneling specifications such as per device or gateway connections, tunneling or dedicated connection types and their associated attributes required to facilitate connecting and integration of the element into the virtual isolation network. These include encapsulation certificates such as X.509, connectivity configurations and layer 3 routing among others. The connectivity policy adheres to the trigger, action and validator policy construct already defined.
+
+[0104] The network policy defines how netspaces, modules and associated applications communicate between sources and destinations for layer 2 and layer 3 communications with a variety of perspectives, as depicted in FIG. 115 , including internal, external (extranet) and public (Internet). The network policy category is used to implement unique perspective-based layer 2 and layer 3 parameters per netspace to be used by member security instances that makes up the virtual isolation network.
+
+[0105] The layer 2 policy for each netspace, also referred to as ns-switch, defines the configuration for the layer 2 forwarding tables including ARP and NDP, while the associated configuration for Layer 2, referred to as ns-switch behavior defines specific configuration for the ns-switch features. The could include configuration for 802.1q vlans, 802.3ad interface bonding, spanning tree and logical link discovery protocol (LLDP) among others. ns-switch behavior also specifies network layer controls such as MAC static assignments, MAC limiting, MAC addresses or organizationally unique identifiers (OUI) controls and storm control features among others.
+
+[0106] The layer 3 policy, referred to as ns-router, defines the configuration for the layer 3 forwarding table as well as the layer 3 associated behaviors, known as ns-router behavior. The layer 3 forwarding table provides next-hop association for known and unknown networks to create a routing table. The ns-router behavior configuration specifies routing protocol defining the behavior of routing protocols such as eBGP, iBGP, OSPF, RIP, and IS-IS among others; as well as Policy Based Routing (PBR), as well as route control and flow direction, thresholds and associated interfaces. The network policy adheres to the trigger, action and validator policy model already defined.
+
+[0107] The security policy defines configuration for security instances, netspaces and modules, and is used to determine if communications between at least one element and another internal, external or public element meets the security standards as defined by the operator. Security policy may define configuration for various functions that may include: 1) access, application and content controls, 2) signature and behavioral threat management, 3) application delivery and load-balancing, 4) in-line decryption and re-encryption for security scans of encrypted communications, 5) threshold based controls and 6) user and device identity and authentication, 7) external index, 8) compliance, and 9) visibility and insight. These various functions will guide the operator to selectively apply security policy to a specific or group of security instances. As an embodiment of the invention, policy was configured to be so selectively applied to a specific or group of security instances, netspaces or modules referred to as the perspective policy type.
+
+[0108] Conversely, a single policy may be applied consistently across all distributed security instances, netspaces or modules throughout the ecosystem that is known as global constant policy type. Perspective and global constant policy (herein known as “policy types”) may also be used in combination for any of connectivity, network and security policy categories. Moreover, as demonstrated in FIG. 118 , the combination may be ordered where the global constant policy is applied first followed by the perspective policy. For example, in the midst of a malware outbreak, the operator may define some policy rules specifically designed to protect the element base from the outbreak as global constant policy rules first to apply consistent protection for the entire ecosystem, followed by the perspective policy. It should be noted that an entire policy may comprise perspective policy only or global constant policy only as required by the operator.
+
+[0109] As another example, an organization uses many multiple elements throughout their global infrastructure. However, they have strict compliance requirements that vary between geographies, industries and even specific device types. Compliance standards could include Gramm-Leach-Bliley Act (GLBA) for one set of elements based in their New York offices and FDA compliance for distributed elements throughout the U.S., and General Data Protection Regulation (GDPR) for the EU-based elements. The organization benefits from both global constant and perspective policy types with the capability to tune their policy to implement a uniform global constant cyber-security policy ecosystem-wide, and specific perspective policy for granular isolation and privacy protection required for the specified elements to adhere to the respective GLBA, FDA and GDPR standards. The ecosystem provides single policy for a single globally distributed security infrastructure that addresses both compliance and cybersecurity protection for the various ecosystems they rely on.
+
+[0110] The policy rule trigger enables granularity to select specific elements by any combination of individual or groups name, as well as type (i.e. medical equipment), industry, geography, source, destination or communications path (controlled by limiting specific communications to specified NSPs) including source and destination security instance(s), netspace(s), interface(s) along with operator industry and geography. The policy rule trigger may also use external factors such as time-of-day/schedule/season, geolocation, or threat index or other types of indices.
+
+[0111] The present invention provides a single security policy across all distributed technology silos such as IoT, devices, clouds, SaaS, mobile, remote users, offices and data centers. This invention utilizes a single simple policy that connects and secures the entire application environment regardless of the type or physical distribution of the element. A single simple interface that fulfills element management, identity, connectivity, network and security, offers a dramatic advantage in improving agility and security effectiveness. The modular nature of this invention also enables it to evolve and adapt as new capabilities are added and removed as may be required. Even with the addition of new functionalities and capabilities over time, the system continues to retain its single simple security and single simple policy management capabilities.
+
+[0112] Each member of the ecosystem, be it an individual device or a network of devices, systems and or applications, receives uniform and consistent security regardless of the element's size, capacity, resources and capability and regardless of the network they operate on. Furthermore, the security challenges for on-device security that are limited by on-device capacity, capability and resources such as processor, memory, storage, network bandwidth or availability of technologies to enable fully functional security, are addressed by the use of ecosystems and virtual isolation networks and off-device processing of security. For example, in order to deliver fully functional security; identity, access and content controls; threat management and privacy protection are required at a minimum. In the present invention, each ecosystem element including IoT and other elements are no longer susceptible to resource, technology availability or security challenges. Each element benefits from the ecosystem's enhanced functional, resource, computing and capacity powers that may span multiple technologies, technology types, systems, platforms, networks and data centers among others. Moreover, modification and implementation of policy is done centrally and applied globally across all distributed member elements, without the need to interface with or modify the elements directly.
+
+[0113] Along with significant simplification by the convergence of the many disparate policies into a single simple policy, this invention automatically associates and tracks elements and policy. As an element or its associations such as a system, application, device or address is disabled or deleted, the associated rules, policy and elements are dynamically disabled or deleted as designated by the operator. The same applies to the security instances, virtual isolation networks and ecosystems. As any of these are disabled or deleted, their associations, if not active within the ecosystem, security instances, policy or elements are dynamically disabled, deleted or expire as designated by the operator. This auto-pruning process addresses a prior art industry challenge of managing many policies across many technologies as well as straggler policies from decommissioned applications and systems.
+
+[0114] For example, in the present invention, when an operator disables an ecosystem, all virtual isolation networks, security instances, elements, and policy will also be disabled. No special action is required by the operator. The platform automatically and dynamically prunes all associated policy and elements until they are re-enabled. If deleted, the ecosystem and all of its associations are permanently and forensically deleted. As with the above provided example, if the organization's video surveillance system is deleted, the building access ecosystem is not impacted and persists.
+
+[0115] Each unique element, policy or any other unique component that may be defined in the invention may be designated an associated expiry. Expiry determines the schedule when the element's status is no longer valid.
+
+[0116] Upon expiration, the unique component may be specified to become immediately disabled or remain functional with ongoing notifications until its status is updated by the operator. The present invention also enables the operator to manually or automatically renew elements with an expiry date, or to force an early expiration as desired.
+
+[0117] In a preferred embodiment, for example, one designated policy rule is assigned a hard expiry on Jun. 1, 2020 at 12:01 am. The expiry may be configured to provide notice at monthly intervals six month prior, weekly one month prior and daily one week prior to the expiry event. When the expiry date and time has been satisfied, the policy rule will be disabled pending renewal or deletion of the policy. Alternatively, with a soft expiry, the policy rule may retain its expired status along with ongoing notifications and is not disabled while awaiting operator status update.
+
+[0118] As the dynamic business and threat landscape evolves, it may be necessary to introduce new functionalities to this invention to adapt or proactively preempt emerging requirements or risks. This invention is capable of adding new modular functionalities as in-line, on-demand or combined modules. These may be integrated as new modules that become part of a netspace in a security instance or as demonstrated in FIG. 117 , as external modules that are connected to a specified netspace. For example, external modules may become necessary if additional resources beyond the reasonable capacity and capabilities of a security instance are necessary, the module may be configured to operate external to the netspace. At this point the designated flow profile policy may be configured to direct in-line communications or on-demand queries to an external module. Flows may: 1) direct the flow to an external module where it is processed and returned back to the security instance netspace for further processing or delivery. If consensus response method is defined, the external module will update the appropriate maven module, or 2) direct the flow to an external module where it is processed and terminated; or 3) direct the flow to an external module where it is processed and forwarded to some destination directly, or 4) direct the flow to an external module where it is processed and forwarded to another external module, where it will be further processed and sent to yet another external module, back to the security instance netspace where it sourced, is terminated, or forwarded to another external destination, or any combination.
+
+[0119] As demonstrated in FIG. 117 , the ecosystem supports a plurality of flows between internal, external and public networks or any combination. If allowed by the defined policy, the flows could include: 1) internal-to-internal flows, where individual elements that both belong to the same ecosystem can benefit from the functionalities provided by this invention; 2) internal-to-external and external-to-internal flows, where an internal element can communicate to a known third-party such as a vendor or vice versa; 3) internal-to-public and public-to-internal, where internal elements can communicate to public networks such as the Internet and vice versa; 4) external-to-external, where an external element may communicate to another external element; 5) external-to-public and public-to-external, where an external element can communicate to a public element and vice versa; and 6) public-to-public, where the system can offer its protections for communication between two systems that exist on public networks.
+
+[0120] As an embodiment, this invention delivers multiple functional connectivity capabilities including on a per-device or shared gateway basis, via methods such as encapsulated and dedicated connections via public and or private networks, herein known as “connectivity capabilities”. Network capabilities including layer 2 and layer 3 functions including switching, interface bonding, vlans, spanning tree among others; routing with capabilities such as routing protocols including eBGP, iBGP, OSPF, RIP, IS-IS as well as policy based routing, herein known as “network capabilities”. Security capabilities such as access control, where various communications attributes including network protocol, port, code and type, as well as application protocol are used to determine element access; application program control, where the application program (outlook, gmail, oracle DB) is used to determine element communication distribution and access; threshold controls, where controls are implemented based on specific high and low threshold assignments; content control, including url categorization, data pattern control and data leak prevention (DLP); threat management including signature and behavioral threat protection capabilities; on-the-fly decryption scanning and re-encryption of encrypted communications to ensure the content adheres to the integrity and intent standards defined by the policy; as well as identity and authentication, to enable and establish access as well as record the source and or destination of communications be it technology, a person or both; privacy protection, ensuring that communications over the many public and private networks remain inaccessible to all but those who need access to them; compliance, to contain and limit communications by a variety of attributes such as elements, regions, industry and validate integrity standards, privacy and record retention of communications, identities, events and other requirements for an entire, select part or specified elements of at least one ecosystem; and visibility and insight, where a variety of information relating to utilization, events, usage and behavior for functional capabilities including connectivity, network, access, application, content, threats, decrypt, identity and authentication, privacy and compliance are offered in a variety of ways, here in known as “security capabilities”.
+
+[0121] The demand of resources from a connected element includes processor, memory, storage and network resources that are required for the element to establish an encapsulated and or dedicated connection to the virtual isolation network known as connectivity resource requirements. For a connected element to enjoy the benefits of this invention's network capabilities, the resource requirements are limited to connectivity resource requirements and no more. For a connected element to enjoy the benefits of security, be it a simple access control or the entire breadth of the invention's security capabilities, the resource requirements remain limited to the connectivity resource requirements or only the resources required for the element to connect to the virtual isolation network. For a connected element to benefit from the full array of connectivity, network and security capabilities of the invention, the resources required remain limited to the connectivity resource requirements.
+
+[0122] The demand of resources from a non-connected element that operates on any non-internal network (i.e. public or external) includes the processor, memory, storage and network resources that are required for the element to use its current networking means to communicate with a ecosystem virtual isolation network security instance, known as communication resource requirements. For a non-connected element to enjoy the benefits of this invention's network capabilities, the resource requirements are limited to communication resource requirements. For a non-connected element to enjoy the benefits of security capabilities, the resource requirements remain limited to the communication resource requirements. For a non-connected element to benefit from all connectivity, network and security capabilities of the invention, the resources required remain limited to the communication resource requirements. As such, the invention benefits from resource metering, for both connected and non-connected elements, that is inherent to and an integrated part of the system's architecture and methods.
+
+[0123] There are multiple areas that can be monitored and quantified by various indexes, including cyber-threat, geopolitical threats as well as various utilization models among others. The various indexes could be categorized by geography, industry, political party and religion among others. This invention may accept input from indexes as part of its trigger criteria for policy rule or violation scenarios. For example, a policy rule can specify via its external section that if a source is x, destination is y and the application z, and the cyber-threat score for the North American continent is above 50, then implement the associated policy rule action. Along these lines, if the said cyber-threat index is above 50, specific violation scenarios may be enabled within specified policy profiles.
+
+[0124] As shown in FIG. 116 , the ecosystem tracks all elements, attributes, policy, flows, configurations, unique identifiers, and states, as well as any other information relating to the ecosystem in a separate, segregated, and dedicated database per ecosystem to not only provide isolation of communications between elements, but also isolation of all data relating to the ecosystem.
+
+[0125] This invention eliminates the requirement to constantly and perpetually introduce new technologies and does not make any special demand of those who use and enjoy the benefits of it. All updates, upgrades, and new and enhanced features may be fully implemented and tested, at which point the policy may be modified for some or all communication types to transparently and painlessly benefit from the enhancements.
+
+[0126] The modular services capabilities, modular and configurable communication flows, uniform and consistent security for all distributed or localized technology types, as well as the single simple centralized policy enables this invention to be sustained over many technology refresh cycles and evolve on an ongoing basis without the burdens of prior art technologies.
+
+[0127] The process for an operator to configure and benefit from the use of this invention includes:
+
+[0136] To demonstrate how identifiable ecosystem security of the present invention compares to the current security capabilities under prior art systems, a working example was created with the following:
+
+[0137] A financial organization made a business decision to migrate from expensive static bank branches to more cost-effective Interactive Teller Machines (ITM). Identifying a location that meets the organization's requirements, the planning, compliance, permits and build out can take many months and at times over a year. Conversely, ITMs can be implemented in a matter of weeks and are inexpensive and have far fewer requirements than static branches. ITMs are easily implemented in retail shops, strip malls, office buildings, hospitals, arenas, street-side locations as well as other public and private locations. Multiple ITMs were even placed aboard a custom vehicle to create a mobile bank branch. These ITM IoT devices have special requirements to function such as connection to several remote applications and third-party vendors. These distributed and mobile ITMs must also have the flexibility to use available public or private networks to facilitate their functionality.
+
+[0138] However, there are several challenges that prevented the organization from immediately using these technologies. The purpose-built and proprietary nature of these IoTs prevented the use of traditional prior art on-device security tools. In fact, the organization was unable to find adequate tools that were needed to satisfy their minimum standard for reasonable security using on-device technologies. Furthermore, the ITM's small footprint and limited processing and storage resources ruled out prior art network security technologies. With each IoT serving as a mini-bank, they represent high value targets and the requirement to use public or third-party networks presented high exposure and risk. Though a high-value target, physical access to the ITMs made them even easier to identify and target. As well, compromise of a single unit should not translate to compromise of the entire system. Not only should these units be protected from local and global users, but also from each other and the third-party vendors.
+
+[0139] Regardless of the traditional security options since the ITMs were operating on a shared untrusted network, even with security, they remained visible and accessible to any device on the local network and Internet—representing an ever-present attack surface. Furthermore, the ITMs have a dependency on multiple remote and third-party applications. This meant that a unique one-off security silo had to be developed that involved collaboration and buy-in from each application owner and third-party. The ITM IoT application and third-party dependencies include: internal banking applications and system health monitoring along with several different third-parties that provide physical security monitoring, cash logistics, and credit card authorization services. Finally each ITM required integration to the organization's centralized teller center where the organization's customers could interface with a real human when desired, in a manner similar to their experience with a teller at a physical bank branch. The interaction with the teller center had to look and feel transparent with a highly polished customer experience.
+
+[0140] Implementing the invention enabled the ITM IoT devices to connect to an isolated dedicated ecosystem limited and reserved to the IoTs specific application and supporting vendors and no other applications, systems and vendors as is the case with prior art technologies. The IoTs were able to connect to the ecosystem regardless of their distributed presence or their use of different public and or private networks for connectivity. Networks used included mobile LTE networks from multiple providers as well as facilities provided private networks with both WiFi and Ethernet interfaces. The two different ITM models that made up the organization's ITM portfolio utilized encapsulated connections to integrate into their ecosystem virtual isolation network. Despite using many different networks and network types, the ITMs operated as a member of an isolated and sealed ecosystem and were not accessible or even visible to any of the multiple local networks they relied on to access their ecosystem virtual isolation network.
+
+[0141] All communication to and from the third-party providers, the organization and the ITMs is protected by the ecosystem where policy determines the connectivity, networking and security functions, along with flow sequence depending on the specific communication. In the future, as new and emerging technologies are developed, they may be easily implemented as internal or external modules to be used by the security instances that may provide a variety of enhancements. Once implemented all ecosystem participants may benefit from the enhancement without the need for local per ITM, per application or per third-party vendor updates or upgrades.
+
+[0142] Since security is provided on a per element basis, in the event any individual ITM ecosystem element is compromised for any reason, the system's enforcement capabilities will prevent cross-contamination of the other ecosystem elements. As defined above, it was important to the organization that the ITMs never be allowed to communicate with one another. As such, this was implemented specified in their policy.
+
+[0143] Beyond the ITMs, this invention also provides uniform and consistent security for the banking application, monitoring system as well as limitations and protection for and from external third-party vendors. The organization is able to continually modify or implement new policy as is required by internal teams or regulators, which is processed and implemented by the invention at the each security instance and does not require any interaction with the ITMs, internal applications or external vendors. Moreover, since no additional resources are required per ITM to perform prior art security functions, the IoT's resource were freed to support the quality of voice, video and data communications required to provide the highly polished and exceptional customer experience required for their expansion plans to be successful.
+
+[0144] The ITMs have an associated depreciation of 5 to 8 years, however, their useful life-span ranges between 8 to 15 years. Prior art on-device or network privacy and security technologies have useful lifespan ranging between 2 to 5 years. Use of prior art technologies would not only increase risk through lack of viable tools and complexity, it would also require 1 to 4 major upgrades the technologies that would be required to secure each ITMs, applications and third-parties platforms multiplied by the number of tools needed to achieve reasonable security. With this invention continued policy changes, updates and upgrades are centralized and may be transparently implemented. The policy and element management capabilities of the invention addresses the ongoing excessive and straggler policy challenges that all systems of prior art suffer from, thereby keeping the policy appropriate, current, relevant and effective.
+
+[0145] This invention is valuable to the organization in that without it, they would not have been able to safely facilitate their expansion plans, especially as the organization's use of distributed and mobile IoTs scales.
+
+[0146] It will be appreciated by those ordinarily skilled in the art that the foregoing brief description and the following detailed description are exemplary (i.e., illustrative) and explanatory of the subject matter as set forth in the present disclosure, but are not intended to be restrictive thereof or limiting of the advantages that can be achieved by the present disclosure in various implementations. Additionally, it is understood that the foregoing summary and ensuing detailed description are representative of some embodiments as set forth in the present disclosure, and are neither representative nor inclusive of all subject matter and embodiments within the scope as set forth in the present disclosure. Thus, the accompanying drawings, referred to herein and constituting a part hereof, illustrate embodiments of this disclosure, and, together with the detailed description, serve to explain principles of embodiments as set forth in the present disclosure.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A method for improving security and management of information technology by creating an identifiable ecosystem comprising:
+    a) Configuring at least one database to accept the registration therein of at least one virtual isolation network comprising at least one security instance operating at, at least one network security point, each security instance operating with at least one netspace, and each netspace hosting at least one module;
+    b) Configuring the said at least one virtual isolation network to accept the registration therein of at least one element;
+    c) Registering the said at least one element in the database;
+    d) Enabling the said at least one element to connect to at least one virtual isolation network via the said at least one security instance;
+    e) Isolating the said at least one element within the virtual isolation network;
+    then f) Applying at least one defined policy for communication between the said at least one element and a communication source or destination wherein the said at least one element communicates with at least one other element within the virtual isolation network but is restricted from communicating beyond the virtual isolation network.
+
+2. A method for improving security and management of information technology by creating an identifiable ecosystem comprising:
+    a) Configuring at least one database to accept the registration therein of at least one virtual isolation network comprising at least one security instance operating at, at least one network security point, each security instance operating with at least one netspace, and each netspace hosting at least one module;
+    b) Configuring the said at least one virtual isolation network to accept the registration therein of at least one element;
+    c) Registering the said at least one element in the database;
+    d) Enabling the at least one element to connect to at least one virtual isolation network via the said at least one security instance;
+    e) Isolating the at least one element within the virtual isolation network;
+    then f) Applying at least one defined policy for communication between the at least one element and a communication source or destination wherein the at least one element communicates beyond the virtual isolation network.
+
+3. A method of claim 1 wherein the element's connection for communication is enabled by a connectivity policy.
+
+4. A method of claim 1 wherein the element communicates with at least one communication source or destination enabled by a network policy.
+
+5. A method of claim 1 wherein the said defined policy is a security policy.
+
+6. A method of claim 1 wherein the said defined policy is a profile policy.
+
+7. A method of claim 1 wherein the element comprises a user.
+
+8. A method of claim 1 wherein the element comprises an electronic device.
+
+9. A method of claim 1 wherein the element comprises an IoT device.
+
+10. A method of claim 1 wherein the element comprises a network.
+
+11. A method of claim 1 wherein the element comprises a cloud network.
+
+12. A method of claim 1 wherein the element comprises a physical facility.
+
+13. A method of claim 1 wherein the element comprises a cloud instance.
+
+14. A method of claim 1 wherein the element comprises a service.
+
+15. A method of claim 1 wherein the element comprises an application.
+
+16. A method of claim 15 wherein the element comprises a Software-as-a-Service application.
+
+17. A method of claim 15 wherein the element comprises a software application.
+
+18. A method of claim 1 wherein the element comprises an operating system.
+
+19. A method of claim 1 wherein the element comprises a virtual machine.
+
+20. A method of claim 1 wherein the element is a connected member element.
+
+21. A method of claim 1 wherein the element is a non-connected member element.
+
+22. A method of claim 1 wherein the said policy is uniformly applied to communications sourced from a plurality of member elements.
+
+23. A method of claim 1 wherein the said policy is uniformly applied to communications destined to a plurality of member elements.
+
+24. A method of claim 1 wherein the said policy is uniformly applied to communications sourced from and destined to a plurality of member elements.
+
+25. A method of claim 1 wherein a plurality of elements are restricted from communicating beyond the virtual isolation network.
+
+26. A method of claim 1 wherein a plurality of elements are isolated elements restricted to communicating with only other member elements.
+
+27. A method of claim 1 wherein the element comprises at least one of the following:
+    a) a user, b) an electronic device, c) an IoT device, d) a network, e) a cloud network, f) a physical facility, g) a cloud instance, h) an application, i) an operating system, j) a virtual machine, or k) a service, and at least one policy type chosen from the group of connectivity policy, network policy, security policy, or profile policy types.
+
+28. A method of claim 2 wherein the element comprises at least one of the following:
+    a) a user, b) an electronic device, c) an IoT device, d) a network, e) a cloud network, f) a physical facility, g) a cloud instance, h) an application, i) an operating system, j) a virtual machine, or k) a service, and at least one policy type chosen from the group of connectivity policy, network policy, security policy, or profile policy types.
+
+29. A method of claim 2 wherein a plurality of elements communicate beyond the virtual isolation network.
+
+30. A method of claim 2 wherein the said at least one element is a connected member element.
+
+31. A method of claim 2 wherein the said at least one element is a non-connected member element.
+
+32. A method of claim 2 wherein the said at least one element is a non-connected non-member element.
+
+33. A method of claim 30 wherein at least one non-connected element communicates with the said at least one member element.
+
+34. A method of claim 31 wherein the said at least one non-connected element communicates with at least one other non-connected element.
+
+35. A method of claim 30 wherein the said at least one member element communicates with at least one non-connected element.
+
+36. A method of claim 1 wherein the said defined policy is applied to communications sourced from at least one member element selected from one or more of the following policy rule sources:
+    a) the operator's geographic location, b) element's geographic location;
+    c) type of element;
+    d) the element's attack surface, e) source of communication, f) destination of communication, g) the geography the communication traverses, h) the standards applicable to the operator's industry, i) the standards applicable to element's industry, j) index, k) service I) source security instance, m) source netspace, n) source interface, o) destination security instance, p) destination netspace, or q) destination interface.
+
+37. A method of claim 1 wherein the said defined policy is applied to communications destined to at least one member element selected from one or more of the following policy rule sources:
+    a) the operator's geographic location, b) element's geographic location;
+    c) type of element;
+    d) the element's attack surface, e) source of communication, f) destination of communication, g) the geography the communication traverses, h) the standards applicable to the operator's industry, i) the standards applicable to element's industry, j) index, k) service l) source security instance, m) source netspace, n) source interface, o) destination security instance, p) destination netspace, or q) destination interface.
+
+38. A method of claim 1 wherein the said defined policy is applied to communications sourced from at least one member element selected from one or more of the following policy rule destinations:
+    a) the operator's geographic location, b) elements' geographic location;
+    c) type of element;
+    d) the elements' attack surface, e) source of communication, f) destination of communication, g) the geography the communication traverses, h) the standards applicable to the operator's industry, i) the standards applicable to element's industry, j) index, k) service l) source security instance, m) source netspace, n) source interface, o) destination security instance, p) destination netspace, or q) destination interface.
+
+39. A method of claim 1 wherein the said defined policy is applied to communications destined to at least one member element selected from one or more of the following policy rule destinations:
+    a) the operator's geographic location, b) elements' geographic location;
+    c) type of element;
+    d) the elements' attack surface, e) source of communication, f) destination of communication, g) the geography the communication traverses, h) the standards applicable to the operator's industry, i) the standards applicable to element's industry, j) index, k) service l) source security instance, m) source netspace, n) source interface, o) destination security instance, p) destination netspace, or q) destination interface.
+
+40. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source internal to the ecosystem.
+
+41. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination internal to the ecosystem.
+
+42. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source external to the ecosystem.
+
+43. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination external to the ecosystem.
+
+44. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source located on a public network.
+
+45. A method of claim 1 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination located on a public network.
+
+46. A method of claim 1 wherein the ecosystem isolates a plurality of member elements operating on multiple unrelated networks.
+
+47. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source internal to the ecosystem.
+
+48. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination internal to the ecosystem.
+
+49. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source external to the ecosystem.
+
+50. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination external to the ecosystem.
+
+51. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication source located on a public network.
+
+52. A method of claim 2 wherein the said defined policy is applied to define the behavior of the said at least one element with at least one communication destination located on a public network.
+
+53. A method of claim 2 wherein the ecosystem isolates a plurality of member elements operating on multiple unrelated networks.
+
+54. A method of claim 1 wherein policy rules from the said defined policy are applied on member security instances at a plurality of network security points.
+
+55. A method of claim 2 wherein policy rules from the said defined policy are applied on member security instances at a plurality of network security points.
+
+56. A method of claim 1 wherein specific policy rules designated as global constant from the said defined policy are uniformly applied to a plurality of security instances at, at least one network security point.
+
+57. A method of claim 2 wherein specific policy rules designated as global constant from the said defined policy are uniformly applied to a plurality of security instances at, at least one network security point.
+
+58. A method of claim 1 wherein specific policy rules designated as perspective from the said defined policy are selectively applied to at least one security instance at, at least one network security point wherein the policy is chosen from at least one function comprising:
+    a) access control, b) application control, c) application delivery, d) threshold control, e) content control, f) threat management, g) identity, h) authentication, i) privacy, j) compliance, and k) visibility and insight.
+
+59. A method of claim 2 wherein specific policy rules designated as perspective from the said defined policy are selectively applied to at least one security instance at, at least one network security point wherein the policy is chosen from at least one function comprising:
+    a) access control, b) application control, c) application delivery, d) threshold control, e) content control, f) threat management, g) identity, h) authentication, i) privacy, j) compliance, and k) visibility and insight.
+
+60. A method of claim 1 wherein at least one specific policy rule designated as perspective from the said defined policy is applied to at least one security instance at, at least one network security point and at least one other specific policy rule designated as global constant from the said policy is uniformly applied to all security instances at a plurality of network security points.
+
+61. A method of claim 2 wherein at least one specific policy rule designated as perspective from the said defined policy is applied to at least one security instance at, at least one network security point and at least one other specific policy rule designated as global constant from the said policy is uniformly applied to security instances at a plurality of network security points.
+
+62. A method for improving security and management of information technology through the use of an identifiable ecosystem comprising:
+    a) Configuring at least one database to accept the registration therein of at least one virtual isolation network comprising a plurality of security instances operating at a plurality of network security points, each security instance operating with a plurality of netspaces, and each netspace hosting a plurality of modules;
+    b) Configuring the said at least one virtual isolation network to accept the registration therein of a plurality of elements;
+    c) Registering the said plurality of elements in the database;
+    d) Enabling the said plurality of elements to connect to at least one virtual isolation network via the plurality of security instances;
+    e) Isolating the said plurality of elements within the virtual isolation network;
+    then f) Applying a plurality of policy rules to define communications through each security instance before and during the communications flow from, or to, the said plurality of elements, wherein the policy rules define connectivity, network, security and profile policy types.
+
+63. A method of claim 1 where the said defined policy comprises at least one policy rule defining connectivity policy.
+
+64. A method of claim 1 where the said defined policy comprises at least one policy rule defining network policy.
+
+65. A method of claim 1 where the said defined policy comprises at least one policy rule defining security policy.
+
+66. A method of claim 1 where the said defined policy comprises at least one policy rule defining profile policy.
+
+67. A method of claim 2 where the said defined policy comprises at least one policy rule defining connectivity policy.
+
+68. A method of claim 2 where the said defined policy comprises at least one policy rule defining network policy.
+
+69. A method of claim 2 where the said defined policy comprises at least one policy rule defining security policy.
+
+70. A method of claim 2 where the said defined policy comprises at least one policy rule defining profile policy.
+
+71. A method of claim 62 where the said plurality of policy rules define connectivity policy.
+
+72. A method of claim 62 where the said plurality of policy rules define network policy.
+
+73. A method of claim 62 where the said plurality of policy rules define security policy.
+
+74. A method of claim 62 where the said plurality of policy rules define profile policy.
+
+75. A method of claim 1 where the said defined policy comprises at least one policy rule configured to identify one or more communication attributes and verify that the policy rule applies to the said communication.
+
+76. A method of claim 2 where the said defined policy comprises at least one policy rule configured to identify one or more communication attributes and verify that the policy rule applies to the said communication.
+
+77. A method of claim 62 wherein the said plurality of policy rules are configured to identify one or more communication attributes and verify that the policy rule applies to the said communications.
+
+78. A method of claim 75 wherein the said at least one policy rule identifies one or more communication attributes and initiates at least one preconfigured action upon the said communication.
+
+79. A method of claim 76 wherein the said at least one policy rule identifies one or more communication attributes and initiates at least one preconfigured action upon the said communication.
+
+80. A method of claim 77 wherein the said plurality of policy rules identifies one or more communication attributes and initiates a plurality of preconfigured actions upon the said communications.
+
+81. A method of claim 80 wherein the identification of one or more communication attributes initiates at least one preconfigured validator.
+
+82. A method of claim 78 where the defined policy comprises at least one policy rule to identify one or more communication attributes and initiate at least one preconfigured validator.
+
+83. A method of claim 79 where the defined policy comprises at least one policy rule to identify one or more communication attributes and initiate at least one preconfigured validator.
+
+84. A method of claim 74 wherein the communications are verified against the said profile policy comprising at least one violation scenario applied to the communications through at least one validator.
+
+85. A method of claim 82 wherein the said defined policy is a profile policy and comprises at least one violation scenario applied to the said communication through at least one validator.
+
+86. A method of claim 83 wherein the said defined policy is a profile policy and comprises at least one violation scenario applied to the said communication through at least one validator.
+
+87. A method of claim 74 wherein the communications are verified against a profile policy comprising a plurality of violation scenarios applied to the said communications through at least one validator.
+
+88. A method of claim 87 wherein the said at least one validator acts to identify one or more communication attributes or behaviors and determine whether one or more of the said plurality of violation scenario applies to the said communications.
+
+89. A method of claim 84 wherein at least one validator identifies whether the violation scenario applies to the communications and initiates at least one action upon the said communications.
+
+90. A method of claim 85 wherein the defined policy is a profile policy applied by at least one validator to initiate at least one action upon the said communication.
+
+91. A method of claim 86 wherein the defined policy is a profile policy applied by at least one validator to initiate at least one action upon the said communication.
+
+92. A method of claim 87 wherein at least one validator identifies whether the violation scenario applies to the communications and, if so, designates at least one preconfigured action value score to the said communications.
+
+93. A method of claim 90 wherein the the said at least one validator determines if the violation scenario applies, the validator then designates at least one preconfigured action value score to the said communication.
+
+94. A method of claim 91 wherein the the said at least one validator determines if the violation scenario applies, the validator then designates at least one preconfigured action value score to the said communication.
+
+95. A method of claim 66 wherein at least one defined policy comprises at least one flow profile policy.
+
+96. A method of claim 70 wherein at least one defined policy comprises at least one flow profile policy.
+
+97. A method of claim 74 wherein the said profile policy rules comprise at least one flow profile policy.
+
+98. A method of claim 78 wherein a flow profile policy acts upon the said communication.
+
+99. A method of claim 79 wherein a flow profile policy acts upon the said communication.
+
+100. A method of claim 80 wherein a flow profile policy acts upon the said communications.
+
+101. A method of claim 98 wherein the defined policy specifies a flow profile policy sequence defining if and in what order at least one enabled module within at least one netspace acts upon the said communication.
+
+102. A method of claim 99 wherein the defined policy specifies a flow profile policy sequence defining if and in what order at least one enabled module within at least one netspace acts upon the said communication.
+
+103. A method of claim 100 wherein the said flow profile policy defines a flow profile policy sequence defining if and in what order a plurality of enabled modules within a plurality of netspaces acts upon the said communications.
+
+104. A method of claim 78 wherein the said at least one policy rule comprises at least one flow profile policy which defines if and in what order at least one enabled module within at least one netspace acts upon the said communication.
+
+105. A method of claim 79 wherein the said at least one policy rule comprises at least one flow profile policy which defines if and in what order at least one enabled module within at least one netspace acts upon the said communication.
+
+106. A method of claim 80 wherein the said plurality of policy rules comprise a plurality of flow profile policies which defines if and in what order a plurality of enabled module within a plurality of netspace acts upon the said communications.
+
+107. A method of claim 104 wherein the said at least one policy rule specifies the injection of a flow marker into communications at, at least one security instance.
+
+108. A method of claim 105 wherein the said at least one policy rule specifies the injection of a flow marker into communications at, at least one security instance.
+
+109. A method of claim 106 wherein the said plurality of flow profile policy rules specifies the injection of a flow marker into communications at, a plurality of security instances.
+
+110. A method of claim 66 wherein the said defined profile policy defines how the said at least one module within the said at least one netspace acts upon the said communication.
+
+111. A method of claim 70 wherein the said defined profile policy defines how the said at least one module within the said at least one netspace acts upon the said communication.
+
+112. A method of claim 74 wherein the said profile policy defines how the said plurality of modules within the said plurality of netspaces acts upon the said communications.
+
+113. A method of claim 64 wherein the said network policy comprises at least one layer 3 forwarding table to direct the flow of communication within the virtual isolation network.
+
+114. A method of claim 68 wherein the said network policy comprises at least one layer 3 forwarding table to direct the flow of communication beyond the virtual isolation network.
+
+115. A method of claim 72 wherein the said network policy comprises a plurality of layer 3 forwarding tables to route the flow of communications within and beyond the virtual isolation network using the said plurality of enabled modules.
+
+116. A method of claim 104 wherein the said at least one enabled module in the flow profile policy is designated a corresponding profile policy that defines how the module acts upon the said communication.
+
+117. A method of claim 105 wherein the said at least one enabled module in the flow profile policy is designated a corresponding profile policy that defines how the module acts upon the said communication.
+
+118. A method of claim 106 wherein the said plurality of enabled modules in the flow profile policy is designated a corresponding profile policy that defines how the module acts upon the said communications.
+
+119. A method of claim 1 wherein a netspace comprises at least one layer 2 address table.
+
+120. A method of claim 2 wherein a netspace comprises at least one layer 2 address table.
+
+121. A method of claim 62 wherein a netspace comprises a plurality of layer 2 address tables.
+
+122. A method of claim 1 wherein a netspace comprises at least one layer 3 forwarding table.
+
+123. A method of claim 2 wherein a netspace comprises at least one layer 3 forwarding table.
+
+124. A method of claim 62 wherein a netspace comprises a plurality of layer 3 forwarding tables.
+
+125. A method of claim 95 wherein the said at least one flow profile policy comprises response methods consisting of a) the veto response method, or b) the consensus response method.
+
+126. A method of claim 96 wherein the said at least one flow profile policy comprises response methods consisting of a) the veto response method, or b) the consensus response method.
+
+127. A method of claim 97 wherein the said at least one flow profile policy comprises response methods consisting of a) the veto response method, or b) the consensus response method.
+
+128. A method of claim 125 wherein the said veto response method initiates at least one action selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log.
+
+129. A method of claim 126 wherein the veto response method initiates at least one action selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log.
+
+130. A method of claim 127 wherein the veto response method initiates a plurality of actions selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log.
+
+131. A method of claim 125 wherein the consensus response method designates at least one action value score to the said communication.
+
+132. A method of claim 126 wherein the consensus response method designates at least one action value score to the said communication.
+
+133. A method of claim 127 wherein the consensus response method designates a plurality of action value scores to the said communications.
+
+134. A method of claim 116 wherein the said at least one enabled module's profile policy comprises at least one violation scenario and the violation scenario is preconfigured with an action value score.
+
+135. A method of claim 117 wherein the said at least one enabled module's profile policy comprises at least one violation scenario and the violation scenario is preconfigured with an action value score.
+
+136. A method of claim 118 wherein the said plurality of enabled modules' profile policy comprises a plurality of violation scenarios and the violation scenarios are each preconfigured with a respective action value score.
+
+137. A method of claim 125 wherein the said consensus response method comprises initiation of the maven module.
+
+138. A method of claim 126 wherein the said consensus response method comprises initiation of the maven module.
+
+139. A method of claim 127 wherein the said consensus response method comprises initiation of the maven module.
+
+140. A method of claim 137 wherein the maven module comprises an action score threshold, a corresponding set of preconfigured actions selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log and wherein the said maven module tabulates action value scores to at least one communication and then acts upon the at least one communication once the action score threshold is reached.
+
+141. A method of claim 140 wherein the maven module tabulates the said action value scores into a continuously updated maven score.
+
+142. A method of claim 138 wherein the maven module comprises an action score threshold, a corresponding set of preconfigured actions selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log and wherein the said maven module tabulates action value scores to at least one communication and then acts upon the at least one communication once the action score threshold is reached.
+
+143. A method of claim 139 wherein the maven module tabulates the said action value scores into a continuously updated maven score.
+
+144. A method of claim 139 wherein the maven module comprises an action score threshold, a corresponding set of preconfigured actions selected from the following group of:
+    a) allow, b) disable, c) reset, d) notify, e) redirect, f) intercept, g) duplicate, or h) log and wherein the said maven module tabulates action value scores to communications and then acts upon the communications once the action score threshold is reached.
+
+145. A method of claim 144 wherein the maven module tabulates the said action value scores into a continuously updated maven score.
+
+146. A method of claim 101 wherein the flow profile policy sequence comprises at least one serial flow profile policy sequence.
+
+147. A method of claim 146 wherein the said preconfigured serial flow profile policy sequence specifies the sequence order that at least one enabled netspace and multiple modules will individually act upon the communication.
+
+148. A method of claim 102 wherein the flow profile policy sequence comprises at least one serial flow profile policy sequence.
+
+149. A method of claim 148 wherein the said preconfigured serial flow profile policy sequence specifies the sequence order that at least one enabled netspace and multiple modules will individually act upon the communication.
+
+150. A method of claim 103 wherein the flow profile policy sequence comprises plurality of serial flow profile policy sequences.
+
+151. A method of claim 150 wherein the said serial flow profile policy sequence specifies the sequence order that a plurality of enabled netspaces and multiple modules will individually act upon the communications.
+
+152. A method of claim 101 wherein the flow profile policy sequence comprises at least one parallel flow profile policy sequence.
+
+153. A method of claim 152 wherein each sequence order of the parallel flow profile policy sequence specifies at least one enabled netspace and a plurality of enabled modules that simultaneously act upon the communication.
+
+154. A method of claim 102 wherein the flow profile policy sequence comprises at least one parallel flow profile policy sequence.
+
+155. A method of claim 154 wherein each sequence order of the parallel flow profile policy sequence specifies at least one enabled netspace and at least one enabled module that simultaneously act upon the communication.
+
+156. A method of claim 103 wherein the flow profile policy sequence comprises a plurality of parallel flow profile policy sequences.
+
+157. A method of claim 156 wherein each sequence order of the parallel flow profile policy sequence specifies a plurality of enabled netspace and a plurality of enabled modules that simultaneously act upon the communications.
+
+158. A method of claim 101 wherein the flow profile policy sequence comprises at least one serial flow profile policy sequence and at least one parallel flow profile policy sequence.
+
+159. A method of claim 102 wherein the flow profile policy sequence comprises at least one serial flow profile policy sequence and at least one parallel flow profile policy sequence.
+
+160. A method of claim 103 wherein the flow profile policy sequence comprises a plurality of serial flow profile policy sequences and a plurality of parallel flow profile policy sequences.
+
+161. A method of claim 1 wherein the said defined policy results in dropping of the said communication without notifying the communication source.
+
+162. A method of claim 2 wherein the said defined policy results in dropping of the said communication without notifying the communication source.
+
+163. A method of claim 62 wherein the said plurality of policy rules result in dropping of the said communications without notifying the communications' source.
+
+164. A method of claim 112 wherein the said plurality of enabled modules act on the said communications by selecting one or more from the group of the following:
+    a) dropping, b) rejecting, c) resetting, d) alerting, e) logging, f) allowing, g) redirecting, h) intercepting and i) duplicating.
+
+165. A method of claim 110 wherein the said at least one enabled module acts on the said communication by selecting one or more from the group of the following:
+    a) dropping, b) rejecting, c) resetting, d) alerting, e) logging, f) allowing, g) redirecting, h) intercepting and i) duplicating.
+
+166. A method of claim 111 wherein the said at least one enabled module acts on the said communication by selecting one or more from the group of the following:
+    a) dropping, b) rejecting, c) resetting, d) alerting, e) logging, f) allowing, g) redirecting, h) intercepting and i) duplicating.
+
+167. A method of claim 1 wherein the said at least one element isolated within the virtual isolation network is enabled by a connectivity policy.
+
+168. A method of claim 2 wherein the said at least one element isolated within the virtual isolation network is enabled by a connectivity policy.
+
+169. A method of claim 62 wherein the said plurality of elements isolated within the virtual isolation network are enabled by a connectivity policy.
+
+170. A method of claim 1 wherein the at least one element communicates with at least one other element within the virtual isolation network, and is enabled by a network policy.
+
+171. A method of claim 2 wherein the at least one element communicates with at least one other element within the virtual isolation network, and is enabled by a network policy.
+
+172. A method of claim 62 wherein the said plurality of elements communicate with a plurality of other elements within the virtual isolation network, and are enabled by a network policy.
+
+173. A method of claim 1 wherein the communication from or to the said at least one element flows between at least one module in a netspace within a security instance and a module within a netspace but not within a security instance.
+
+174. A method of claim 173 wherein the said at least one module within a netspace but not within a security instance is an external module.
+
+175. A method of claim 2 wherein the communication from or to the said at least one element flows between at least one module in a netspace within a security instance and a module within a netspace but not within a security instance.
+
+176. A method of claim 175 wherein the said at least one module within a netspace but not within a security instance is an external module.
+
+177. A method of claim 62 wherein the communications from or to the said plurality of elements flows between a plurality of modules in a netspace within a security instance and a module within a netspace but not within a security instance.
+
+178. A method of claim 177 wherein the at least one module within a netspace but not within a security instance is an external module.
+
+179. A method of claim 177 wherein a plurality of modules within a netspace but not within a security instance are external modules.
+
+180. A method of claim 173 wherein the said flow is forwarded comprising one of the group of: 1) communication from a source within the virtual isolation network to an external module, 2) communication from an external module to a destination, or 3) communication from an external module to another external module.
+
+181. A method of claim 174 wherein an external module disables the communication.
+
+182. A method of claim 175 wherein the said flow is forwarded comprising one of the group of: 1) communication from a source within the virtual isolation network to an external module, 2) communication from an external module to a destination, or 3) communication from an external module to another external module.
+
+183. A method of claim 176 wherein an external module disables the communication.
+
+184. A method of claim 177 wherein the said flow is forwarded comprising a plurality of the group of: 1) communication from a source within the virtual isolation network to an external module, 2) communication from an external module to a destination, or 3) communication from an external module to another external module.
+
+185. A method of claim 178 wherein the plurality of external modules disable the communications.
+
+186. A method of claim 173 wherein at least one external module is added where at least one additional resource is required.
+
+187. A method of claim 173 wherein at least one external module is added where at least one additional functionality is required.
+
+188. A method of claim 175 wherein at least one external module is added where at least one additional resource is required.
+
+189. A method of claim 175 wherein at least one external module is added where at least one additional functionality is required.
+
+190. A method of claim 177 wherein a plurality of external modules are added where at least a plurality of additional resources are required.
+
+191. A method of claim 177 wherein a plurality of external modules is added where a plurality of external modules additional functionalities are required.
+
+192. A method of claim 1 wherein the said at least one module operates in-line.
+
+193. A method of claim 1 wherein the said at least one module is queried for a result.
+
+194. A method of claim 1 wherein the said at least one module both operates in-line and is queried for a result.
+
+195. A method of claim 2 wherein the said at least one module operates in-line.
+
+196. A method of claim 2 wherein the said at least one module is queried for a result.
+
+197. A method of claim 2 wherein the said at least one module both operates in-line and is queried for a result.
+
+198. A method of claim 62 wherein the said plurality of modules operate in-line.
+
+199. A method of claim 62 wherein the said plurality of modules are queried for a result.
+
+200. A method of claim 62 wherein the said plurality of modules both operate in-line and are queried for a result.
+
+201. A method of claim 1 wherein the said at least one element is isolated at layer 2.
+
+202. A method of claim 1 wherein the said at least one element is isolated at layer 3.
+
+203. A method of claim 2 wherein the said at least one element is isolated at layer 2.
+
+204. A method of claim 2 wherein the said at least one element is isolated at layer 3.
+
+205. A method of claim 62 wherein the said plurality of elements are isolated at layer 2.
+
+206. A method of claim 62 wherein the said plurality of elements are isolated at layer 3.
+
+207. A method of claim 1 wherein at least one element connects to at least one virtual isolation network utilizing at least one public network.
+
+208. A method of claim 1 wherein the said at least one element connects to at least one virtual isolation network utilizing at least one private network.
+
+209. A method of claim 1 wherein the said at least one element connects to at least one virtual isolation network utilizing at least one public and at least one private network.
+
+210. A method of claim 1 wherein the said at least one element utilizes at least one dedicated connection to at least one virtual isolation network.
+
+211. A method of claim 1 wherein the said at least one element utilizes an encapsulated connection to at least one virtual isolation network.
+
+212. A method of claim 211 wherein an encapsulated connection is configured to split tunnel connection mode.
+
+213. A method of claim 211 wherein an encapsulated connection is configured to full tunnel connection mode.
+
+214. A method of claim 1 wherein the said at least one element utilizes at least one dedicated and at least one encapsulated connection to at least one virtual isolation network.
+
+215. A method of claim 2 wherein at least one element connects to at least one virtual isolation network utilizing at least one public network.
+
+216. A method of claim 2 wherein the said at least one element connects to at least one virtual isolation network utilizing at least one private network.
+
+217. A method of claim 2 wherein the said at least one element connects to at least one virtual isolation network utilizing at least one public and at least one private network.
+
+218. A method of claim 2 wherein the said at least one element utilizes at least one dedicated connection to at least one virtual isolation network.
+
+219. A method of claim 2 wherein the said at least one element utilizes an encapsulated connection to at least one virtual isolation network.
+
+220. A method of claim 219 wherein an encapsulated connection is configured to split tunnel connection mode.
+
+221. A method of claim 219 wherein an encapsulated connection is configured to full tunnel connection mode.
+
+222. A method of claim 2 wherein the said at least one element utilizes at least one dedicated and at least one encapsulated connection to at least one virtual isolation network.
+
+223. A method of claim 62 wherein the said plurality of elements connect to at least one virtual isolation network utilizing at least one.
+
+224. A method of claim 62 wherein the said plurality of elements connect to at least one virtual isolation network utilizing at least one.
+
+225. A method of claim 62 wherein the said plurality of elements connect to at least one virtual isolation network utilizing at least one and at least one.
+
+226. A method of claim 62 wherein the said plurality of elements utilize at least one to at least one virtual isolation network.
+
+227. A method of claim 62 wherein the plurality of elements utilize encapsulated connections-to at least one virtual isolation network.
+
+228. A method of claim 227 wherein an encapsulated connections are configured to split tunnel connection mode.
+
+229. A method of claim 227 wherein an encapsulated connections are configured to full tunnel connection mode.
+
+230. A method of claim 62 wherein the said plurality of elements utilize at least one dedicated and at least one to at least one virtual isolation network.
+
+231. A method of claim 1 wherein the disabling of the ecosystem disables the policy corresponding to the ecosystem.
+
+232. A method of claim 1 wherein the disabling of the virtual isolation network disables the policy corresponding to the virtual isolation network.
+
+233. A method of claim 1 wherein the disabled ecosystem is re-enabled, and the policy corresponding to the ecosystem is re-enabled.
+
+234. A method of dam 1 wherein the disabled virtual isolation network is re-enabled, and the policy corresponding to the virtual isolation network is re-enabled.
+
+235. A method of claim 2 wherein the disabling of the ecosystem disables the policy corresponding, to the ecosystem.
+
+236. A method of claim 2 wherein the disabling of the virtual isolation network disables the policy corresponding to the virtual isolation network.
+
+237. A method of claim 2 wherein the disabled ecosystem is re-enabled, and the poky corresponding to the ecosystem is re-enabled.
+
+238. A method of claim 2 wherein the disabled virtual isolation network is re-enabled, and the policy corresponding to the virtual isolation network is re-enabled.
+
+239. A method of claim 62 wherein the disabling of the ecosystem disables all policy corresponding to the ecosystem.
+
+240. A method of claim 62 wherein the disabling of the virtual isolation network disables all policy corresponding to the virtual isolation network.
+
+241. A method of claim 62 wherein the disabled ecosystem is re-enabled, and all policy corresponding to the ecosystem is re-enabled.
+
+242. A method of claim 62 wherein the disabled virtual isolation network is re-enabled, and all policy corresponding to the virtual isolation network is re-enabled.
+
+243. A method of claim 1 wherein the said virtual isolation network comprises a plurality of interconnected security instances wherein the said security instances are connected via primary interconnects and secondary interconnects.
+
+244. A system of claim 2 wherein the virtual isolation network comprises a plurality of interconnected security instances wherein the said security instances are connected via primary interconnects and secondary interconnects.
+
+245. A system of claim 62 wherein the virtual isolation network comprises a plurality of interconnected security instances wherein the said security instances are connected via primary interconnects and secondary interconnects.
+
+246. A method of claim 243 comprising at least one primary interconnect and at least one secondary interconnect to serve as a conduit between the said least one security instance and another security instance.
+
+247. A method of claim 244 comprising at least one primary interconnect and at least one secondary interconnect to serve as a conduit between the said least one security instance and another security instance.
+
+248. A method of claim 245 comprising the said plurality of primary interconnects and the said plurality of secondary interconnects to serve as a conduit between at least one of the plurality of security instances and another security instance.
+
+249. A method of claim 243 wherein the said primary interconnects and secondary interconnects serve to enable communication among a plurality of security instances operating at local and remote network security points.
+
+250. A method of claim 244 wherein the said primary interconnects and secondary interconnects serve to enable communication among a plurality of security instances operating at local and remote network security points.
+
+251. A method of claim 245 wherein the said primary interconnects and secondary interconnects serve to enable communications among a plurality of security instances operating at local and remote network security points.
+
+252. A method of claim 249 wherein at least one of the primary interconnects and at least one of the secondary interconnects serve as a conduit to enable the said plurality of security instances to communicate and the interconnects function redundantly in the event either the said primary interconnect or the said secondary interconnect ceases to function optimally.
+
+253. A method of claim 250 wherein at least one of the primary interconnects and at least one of the secondary interconnects serve as a conduit to enable the said plurality of security instances to communicate and the interconnects function redundantly in the event either the said primary interconnect or the said secondary interconnect ceases to function optimally.
+
+254. A method of claim 251 wherein the said plurality of primary interconnects and the said plurality of secondary interconnects serve as a conduit to enable the said plurality of security instances to communicate and the interconnects function redundantly in the event either the said primary interconnect or the said secondary interconnect ceases to function optimally.
+
+255. A method of claim 252 wherein the said at least one of the primary interconnects and the said at least one of the secondary interconnects extend the virtual isolation network from one security instance at one network security point, to to another security instance at another network security point.
+
+256. A method of claim 253 wherein the said at least one of the primary interconnects and the said at least one of the secondary interconnects extend the virtual isolation network from one security instance at one network security point, to to another security instance at another network security point.
+
+257. A method of claim 254 wherein the said the said a plurality of primary interconnects and the said a plurality of secondary interconnects extend the virtual isolation network from one security instance at one network security point, to to another security instance at another network security point.
+
+258. A method of claim 249 wherein the said primary interconnects and the said secondary interconnects are simultaneously active.
+
+259. A method of claim 250 wherein the said primary interconnects and the said secondary interconnects are simultaneously active.
+
+260. A method of claim 251 wherein the said primary interconnects and the said secondary interconnects are simultaneously active.
+
+261. A method of claim 258 wherein when at least one of the primary interconnects is not functional, and security instances connected to and using the primary interconnect as a conduit to other security instances will now utilize the secondary interconnect at the same network security point.
+
+262. A method of claim 259 wherein when at least one of the primary interconnects is not functional, and security instances connected to and using the primary interconnect as a conduit to other security instances then utilize the secondary interconnect at the same network security point.
+
+263. A method of claim 260 wherein when the said a plurality of primary interconnects are not functional, and security instances connected to and using the primary interconnects as a conduit to other security instances then utilize the said a plurality of secondary interconnects secondary interconnect at the same network security point.
+
+264. A method of claim 258 wherein when the secondary interconnect is not functional, all security instances connected to and using the secondary interconnect as a conduit to other security instances then utilize the primary interconnect at the same network security point.
+
+265. A method of claim 259 wherein when the primary interconnect is not functional, all security instances connected to and using the primary interconnect as a conduit to other security instances then utilize the secondary interconnect at the same network security point.
+
+266. A method of claim 260 wherein when the secondary interconnect is not functional, all security instances connected to and using the secondary interconnect as a conduit to other security instances then utilize the primary interconnect at the same network security point.
+
+267. A method of claim 1 wherein the said at least one security instance comprises at least one netspace connected to at least one other security instance by one or more interconnect network interfaces.
+
+268. A method of claim 2 wherein the said at least one security instance comprises at least one netspace connected to at least one other other security instance by at least one interconnect network interfaces.
+
+269. A method of claim 62 wherein the said plurality of security instances comprises a plurality of netspaces connected to each other by a plurality of interconnect network interfaces.
+
+270. A system comprising a computer, a processor, and memory, and a computer readable medium storing thereon, computer communications and computer code for improving security and management of information technology by creating an identifiable ecosystem comprising:
+    a.) a database;
+    b.) at least one virtual isolation network comprising at least one security instance;
+    c.) the said at least one security instance operating at, at least one network security point;
+    d.) each security instance operating with at least one netspace;
+    e.) each netspace hosting at least one module;
+    f.) at least one element;
+    g.) at least one policy applied to the said security instance;
+    and h.) at least one connection between the said at least one element and a virtual isolation network wherein the said at least one element communicates with the virtual isolation network but is restricted from communicating beyond the virtual isolation network.
+
+271. A system comprising a computer, a processor, and memory, and a computer readable medium storing thereon, computer communications and computer code for improving security and management of information technology by creating an identifiable ecosystem comprising:
+    a.) a database;
+    b.) at least one virtual isolation network comprising at least one security instance;
+    c.) the said at least one security instance operating at, at least one network security point;
+    d.) each security instance operating with at least one netspace;
+    e.) each netspace hosting at least one module;
+    f.) at least one element;
+    g.) at least one policy applied to the said security instance;
+    and h.) at least one connection between the said at least one element and a virtual isolation network. wherein the at least one element communicates beyond the virtual isolation network.
+
+272. A system of claim 270 wherein the virtual isolation network comprises a plurality of interconnected security instances.
+
+273. A system of claim 271 wherein the virtual isolation network comprises a plurality of interconnected security instances.
+
+274. A system of claim 270 wherein the virtual isolation network is connected to a plurality of elements.
+
+275. A system of claim 271 wherein the virtual isolation network is connected to a plurality of elements.
+
+276. A system of claim 270 wherein the said at least one security instance comprises one or more netspaces connected to each other by one or more interconnect network interfaces.
+
+277. A system of claim 271 wherein the said at least one security instance comprises one or more netspaces connected to each other by one or more interconnect network interfaces.
+
+278. A system of claim 270 wherein the said at least one netspace is connected to a public network via either a physical or virtual network interface.
+
+279. A system of claim 271 wherein the said at least one netspace is connected to a public network via either a physical or virtual network interface.
+
+280. A system of claim 270 wherein the said at least one netspace is connected to an external network via either a physical or virtual network interface.
+
+281. A system of claim 271 wherein the said at least one netspace is connected to an external network via either a physical or virtual network interface.
+
+282. A system of claim 270 wherein the said at least one netspace is connected to a dedicated connection via either a physical or virtual network interface.
+
+283. A system of claim 271 wherein the said at least one netspace is connected to a dedicated connection via either a physical or virtual network interface.
+
+284. A system of claim 270 wherein at least one segregated dedicated database contains all data for the ecosystem and at least one of the group comprising:
+    a) virtual isolation network, b) security instance, c) netspace, d) module, e) interconnect, f) element, g) policy, h) connection, and i) log.
+
+285. A system of claim 270 wherein at least one segregated dedicated database contains all data for the ecosystem and at least one of the group comprising:
+    a) virtual isolation network, b) security instance, c) netspace, d) module, e) interconnect, f) element, g) policy, h) connection, and i) log.
+
+286. A system of claim 270 wherein at least one index within the virtual isolation network serves as at least one data point to determine if a policy rule applies to a communication.
+
+287. A system of claim 271 wherein at least one index beyond the virtual isolation network serves as at least one data point to determine if a policy rule applies to a communication.
+
+288. A system of claim 270 wherein the resources required for access control for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+289. A system of claim 270 wherein the resources required for application control for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+290. A system of claim 270 wherein the resources required for application delivery for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+291. A system of claim 270 wherein the resources required for threshold control for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+292. A system of claim 270 wherein the resources required for content control for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+293. A system of claim 270 wherein the resources required for threat management for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+294. A system of claim 270 wherein the resources required to decrypt for encrypted communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+295. A system of claim 270 wherein the resources required to encrypt non-encrypted communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+296. A system of claim 270 wherein the resources required for privacy for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+297. A system of claim 270 wherein the resources required for authentication for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+298. A system of claim 270 wherein the resources required for identity control for communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+299. A system of claim 270 wherein the resources required for compliance of the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+300. A system of claim 270 wherein the resources required for visibility and insight for utilization, events, usage and behaviors of connectivity, network and security functions of communications sourced from and destined to the said element is limited only to the resources required for the element to connect to the virtual isolation network.
+
+301. A system of claim 271 wherein the resources required for access control for communications sourced from and destined to the said non-connected element is limited only to the resources required for the element to communicate with the virtual isolation network.
+
+302. A system of claim 271 wherein the resources required for application control for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+303. A system of claim 271 wherein the resources required for application delivery for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+304. A system of claim 271 wherein the resources required for threshold control for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+305. A system of claim 271 wherein the resources required for content control for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+306. A system of claim 271 wherein the resources required for threat management for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+307. A system of claim 271 wherein the resources required to decrypt for encrypted communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+308. A system of claim 271 wherein the resources required to encrypt for non-encrypted communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+309. A system of claim 271 wherein the resources required for privacy for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+310. A system of claim 271 wherein the resources required for authentication control for communications sourced from and destined to the said non-connected element is limited to the resources required for the element to communicate with the virtual isolation network.
+
+311. A system of claim 271 wherein the resources required for identity control for communications sourced from and destined to the said non-connected element is limited only to the resources required for the element to communicate with the virtual isolation network.
+
+312. A system of claim 271 wherein the resources required for compliance of the said non-connected element is limited only to the resources required for the non-connected element to communicate with the virtual isolation network.
+
+313. A system of claim 271 wherein the resources required for visibility and insight for utilization, events, usage and behaviors of connectivity, network and security functions of communications sourced from and destined to the said non-connected element is limited only to the resources required for the element to communicate with the virtual isolation network.

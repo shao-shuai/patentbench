@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0018"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for Electric power system of vehicle from a closed corpus of 135 patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "hard"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "electric power system of vehicle (H02J1/082)"
+num_references = 135
+source_application = "US-2019061654-A1"
+corpus_source = "Patent Citations of the source application on Google Patents (all countries, excluding design patents and family-to-family citations)"
+difficulty_explanation = "The 135-document all-country corpus consists of the non-family Patent Citations of US-2019061654-A1 (Electric power system of vehicle). The agent must inspect closely related technical disclosures and identify the single reference disclosing every limitation of Claim 1."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

@@ -1,0 +1,278 @@
+Publication Number: JP-2010004668-A
+Title: Power supply device for vehicle and its control method
+Publication Date: 2010-01-07
+Filing Date: 2008-06-20
+Priority Date: 2008-06-20
+Application Number: JP:2008162109A
+Inventors: Hichirosai Oyobe; 七郎斎 及部; Makoto Nakamura; 誠 中村
+Assignee: Toyota Motor Corp
+
+======================================================================
+ABSTRACT
+======================================================================
+A power supply device for a vehicle and a control method for the power supply device for switching and using electric power of a plurality of power storage devices while protecting the power supply device. A power supply device for a vehicle includes a boost converter 12-2 that performs voltage conversion of one of batteries B2 and B3 and supplies the converted voltage to inverters 14 and 22 that are vehicle loads. When system main relay SMR3-2 is in the connected state and other system main relay SMR3-3 is in the disconnected state, control device 30 disconnects system main relay SMR3-2 and then boosts converter 12-2. After controlling the upper arm of the chopper circuit in the off state and the lower arm in the switching state to discharge the electric charge charged in the smoothing capacitor C2, the other system main relay SMR3-3 is changed to the connected state. [Selection] Figure 1
+
+======================================================================
+DESCRIPTION
+======================================================================
+The present invention relates to a vehicle power supply device and a control method thereof, and more particularly to a vehicle power supply device equipped with a plurality of power storage devices and a control method thereof.
+
+In electric vehicles and hybrid vehicles, vehicles equipped with a plurality of power storage devices are being studied in order to increase the amount of power storage.
+
+For example, Japanese Patent Laying-Open No. 2007-143374 (Patent Document 1) discloses a power supply device for a vehicle in which a secondary battery and a capacitor are connected in parallel to one boost converter. JP 2007-143374 A JP 2007-45243 JP 2008-17598 A JP 2008-17661 A
+
+In Japanese Patent Application Laid-Open No. 2007-143374, a secondary battery and a capacitor are simultaneously connected to one boost converter in parallel. However, JP 2007-143374 A discloses that one of a plurality of different or similar power storage devices such as a secondary battery and a capacitor is selectively connected to one voltage converter. Not disclosed.
+
+For example, when it is desired to sequentially use the power of a plurality of power storage devices, one of the plurality of power storage devices is selectively connected to the voltage converter, and the charge state of the connected power storage devices decreases. It is conceivable to use the power storage device connected to a voltage converter. However, there is room for consideration in this connection switching.
+
+An object of the present invention is to provide a power supply device for a vehicle that uses the power of a plurality of power storage devices while switching, while protecting the power supply device, and a control method therefor.
+
+In summary, the present invention is a power supply device for a vehicle, wherein a plurality of power storage devices and a voltage conversion unit that performs voltage conversion of any of the plurality of power storage devices and supplies the converted voltage to a vehicle load. With. The voltage conversion unit includes a chopper circuit that can control switching of the upper arm and switching of the lower arm independently. The power supply device of the vehicle is provided corresponding to each of the plurality of power storage devices, each one end is connected to the corresponding power storage device, each other end is commonly connected to the voltage conversion unit, and each one end and the other A plurality of connecting portions for connecting and disconnecting between the ends, a smoothing capacitor commonly connected to the other end of each of the plurality of connecting portions, a control device for controlling the voltage converting portion and the plurality of connecting portions And further comprising. The control device disconnects the first connection part when disconnecting the first connection part when the first connection part of the plurality of connection parts is in the connected state and the remaining connection parts are in the disconnected state. Thereafter, the upper arm of the chopper circuit is turned off and the lower arm is controlled to be in a switching state to discharge the electric charge charged in the smoothing capacitor, and then one of the remaining connecting portions is changed to the connected state.
+
+Preferably, the power supply device for the vehicle further includes a voltage sensor that detects a voltage of the smoothing capacitor. During the charge discharge of the smoothing capacitor that controls the upper arm of the chopper circuit to the off state and the lower arm to the switching state, the voltage of the smoothing capacitor is greater than the voltage of the power storage device corresponding to the first connection unit. Whether or not the first connection portion is normally disconnected is determined based on whether or not the voltage drops below a lower threshold voltage.
+
+Preferably, the power supply device for the vehicle further includes a first power storage device different from the plurality of power storage devices, and a first voltage conversion unit different from the voltage conversion unit. The first voltage conversion unit performs voltage conversion of the voltage of the first power storage device and supplies the converted voltage to the vehicle load. The plurality of power storage devices are second and third power storage devices.
+
+Preferably, the vehicle is configured to be able to charge at least one of the plurality of power storage devices from the outside.
+
+In another aspect, the present invention provides a power supply for a vehicle including a plurality of power storage devices and a voltage conversion unit that performs voltage conversion of any one of the plurality of power storage devices and supplies the converted voltage to a vehicle load. This is a method for controlling the apparatus. The voltage conversion unit includes a chopper circuit that can control switching of the upper arm and switching of the lower arm independently. The power supply device of the vehicle is provided corresponding to each of the plurality of power storage devices, each one end is connected to the corresponding power storage device, each other end is commonly connected to the voltage conversion unit, and each one end and the other It further includes a plurality of connecting portions that connect and disconnect between the ends, and a smoothing capacitor that is commonly connected to the other end of each of the plurality of connecting portions. The control method includes a step of disconnecting the first connection portion when the first connection portion of the plurality of connection portions is in a connected state and the remaining connection portions are in a disconnected state; and After the disconnection, the step of controlling the upper arm of the chopper circuit to the OFF state and the lower arm to the switching state to discharge the electric charge charged in the smoothing capacitor, and changing any of the remaining connection portions to the connection state Steps.
+
+Preferably, the power supply device for the vehicle further includes a voltage sensor that detects a voltage of the smoothing capacitor. In the control method, during the charge discharge of the smoothing capacitor that controls the upper arm of the chopper circuit to the off state and the lower arm to the switching state, the voltage of the smoothing capacitor is more than the voltage of the power storage device corresponding to the first connection portion. Determining whether or not the first connection portion is normally disconnected depending on whether or not the threshold voltage drops below a lower threshold voltage.
+
+Preferably, the power supply device for the vehicle further includes a first power storage device different from the plurality of power storage devices, and a first voltage conversion unit different from the voltage conversion unit. The first voltage conversion unit performs voltage conversion of the voltage of the first power storage device and supplies the converted voltage to the vehicle load. The plurality of power storage devices are second and third power storage devices.
+
+Preferably, the vehicle is configured to be able to charge at least one of the plurality of power storage devices from the outside.
+
+According to the present invention, in a power supply device for a vehicle, an adverse effect given to the power supply device when switching between a plurality of power storage devices is reduced, and this can be detected when an abnormality occurs.
+
+Hereinafter, embodiments of the present invention will be described in detail with reference to the drawings. In the drawings, the same or corresponding parts are denoted by the same reference numerals and description thereof will not be repeated.
+
+FIG. 1 is a diagram showing a main configuration of a vehicle 100 according to an embodiment of the present invention. Referring to FIG. 1, vehicle 100 includes batteries B1, B2, and B3 that are power storage devices, system main relays SMR1-1 to SMR3-1, SMR1-2, SMR3-2, SMR1-3 and SMR3-3. , Boost converters 12-1, 12-2, smoothing capacitors C1, C2, CH, voltage sensors 10-1, 10-2, 10-3, 13, 21-1, 21-2, inverter 14, 22, engine 4, motor generators MG <b> 1, MG <b> 2, power split mechanism 3, wheel 2, and control device 30.
+
+In the vehicle power supply device shown in the present embodiment, battery B1 is a main power storage device. Main positive bus MPL supplies power to inverter 14 that drives motor generator MG2. Boost converter 12-1 is a voltage converter that is provided between battery B1 and main positive bus MPL and performs voltage conversion. Battery B2 is a sub power storage device. Boost converter 12-2, which is a voltage converter, is provided between battery B2 and main positive bus MPL, and performs voltage conversion.
+
+The sub power storage device (battery B2) and the main power storage device (battery B1) can output, for example, the maximum power allowed to the electrical load ( inverter 22 and motor generator MG2) connected to the power supply line when used simultaneously. The chargeable capacity is set so that As a result, traveling at maximum power is possible in EV (Electric Vehicle) traveling without using the engine.
+
+If the state of charge of the sub power storage device deteriorates, the sub power storage device may be replaced with the battery B3 and run further. In order to extend the EV travel distance, a battery may be added in parallel with the batteries B2 and B3. In this case, if the boost converter 12-2 is configured to be switched by a selection switch so as to be shared by a plurality of batteries, the number of boost converters need not be increased by the number of batteries.
+
+When the power of the sub power storage device is consumed, the maximum power can be traveled without using the sub power storage device by using the engine 4 in addition to the main power storage device.
+
+Preferably, the power storage device mounted on the vehicle can be charged from the outside. For this purpose, vehicle 100 further includes a battery charging converter 6 for connecting to commercial power supply 8 of, for example, AC 100V. The battery charging converter 6 converts alternating current into direct current, regulates the voltage, and supplies the voltage to the battery. In addition, in order to allow external charging, there are other methods such as connecting the neutral point of the stator coils of motor generators MG1 and MG2 to an AC power supply, and AC / DC converters including boost converters 12-1 and 12-2. A method of functioning as may be used.
+
+Smoothing capacitor C1 is connected between positive electrode line PL1 and negative electrode line NL1. The voltage sensor 21-1 detects the voltage VL1 across the smoothing capacitor C1 and outputs it to the control device 30. Boost converter 12-1 boosts the voltage across terminals of smoothing capacitor C1.
+
+Smoothing capacitor C2 is connected between positive electrode line PL2 and negative electrode line NL2. The voltage sensor 21-2 detects the voltage VL2 across the smoothing capacitor C2 and outputs it to the control device 30. Boost converter 12-2 boosts the voltage across terminals of smoothing capacitor C2.
+
+Smoothing capacitor CH smoothes the voltage boosted by boost converters 12-1 and 12-2. The voltage sensor 13 detects the inter-terminal voltage VH of the smoothing capacitor CH and outputs it to the control device 30.
+
+Inverter 14 converts the DC voltage applied from boost converter 12-2 or 12-1 into a three-phase AC voltage and outputs the same to motor generator MG1. Inverter 22 converts the DC voltage applied from boost converter 12-2 or 12-1 into a three-phase AC voltage and outputs the same to motor generator MG2.
+
+Power split device 3 is a mechanism that is coupled to engine 4 and motor generators MG1 and MG2 and distributes power between them. For example, as the power split mechanism, a planetary gear mechanism having three rotating shafts of a sun gear, a planetary carrier, and a ring gear can be used. In the planetary gear mechanism, if rotation of two of the three rotation shafts is determined, rotation of the other one rotation shaft is forcibly determined. These three rotation shafts are connected to the rotation shafts of engine 4 and motor generators MG1, MG2, respectively. The rotating shaft of motor generator MG2 is coupled to wheel 2 by a reduction gear and a differential gear (not shown). Further, a reduction gear for the rotation shaft of motor generator MG2 may be further incorporated in power split device 3.
+
+System main relay SMR2-1 is connected between the positive electrode of battery B1 and positive electrode line PL1. System main relay SMR3-1 is connected between the negative electrode of battery B1 and negative electrode line NL1. System main relay SMR1-1 and limiting resistor R1 connected in series are connected in parallel with system main relay SMR3-1.
+
+System main relay SMR2-2 is connected between the positive electrode of battery B2 and positive electrode line PL2. System main relay SMR3-2 is connected between the negative electrode of battery B2 and negative electrode line NL2. System main relay SMR1-2 and limiting resistor R2 connected in series are connected in parallel with system main relay SMR3-2.
+
+System main relay SMR2-3 is connected between the positive electrode of battery B3 and positive electrode line PL2. System main relay SMR3-3 is connected between the negative electrode of battery B3 and negative electrode line NL2. System main relays SMR1-3 and limiting resistor R3 connected in series are connected in parallel with system main relay SMR3-3.
+
+System main relays SMR1-1 to SMR3-1, SMR1-2 to SMR3-2, SMR1-3 to SMR3-3 are controlled to be in a conductive / nonconductive state in accordance with a control signal supplied from control device 30, respectively.
+
+Voltage sensor 10-1 measures a voltage VB1 between terminals of battery B1. Although not shown, in order to monitor the charging state of the battery B1 together with the voltage sensor 10-1, a current sensor for detecting a current flowing through the battery B1 is provided. As the battery B1, for example, a secondary battery such as a lead storage battery, a nickel metal hydride battery, or a lithium ion battery, or a large-capacity capacitor such as an electric double layer capacitor can be used.
+
+Main negative bus MNL is connected to negative electrodes NL1 and NL2 through step-up converters 12-1 and 12-2 as will be described later.
+
+Voltage sensor 10-2 measures voltage VB2 across the terminals of battery B2. Although not shown, in order to monitor the charging state of the battery B2 together with the voltage sensor 10-2, a current sensor for detecting a current flowing through each battery is provided. As the battery B2, for example, a secondary battery such as a lead storage battery, a nickel metal hydride battery, or a lithium ion battery, a large capacity capacitor such as an electric double layer capacitor, or the like can be used.
+
+Voltage sensor 10-3 measures voltage VB3 between the terminals of battery B3. Although not shown, in order to monitor the charging state of the battery B3 together with the voltage sensor 10-3, a current sensor for detecting a current flowing through each battery is provided. As the battery B3, for example, a secondary battery such as a lead storage battery, a nickel metal hydride battery, or a lithium ion battery, or a large capacity capacitor such as an electric double layer capacitor can be used.
+
+Inverter 14 is connected to main positive bus MPL and main negative bus MNL. Inverter 14 receives the boosted voltage from boost converters 12-1 and 12-2 and drives motor generator MG 1 to start engine 4, for example. Inverter 14 returns the electric power generated by motor generator MG1 by the power transmitted from engine 4 to boost converters 12-1 and 12-2. At this time, boost converters 12-1 and 12-2 are controlled by control device 30 so as to operate as a step-down circuit.
+
+Current sensor 24 detects the current flowing through motor generator MG1 as motor current value MCRT1, and outputs motor current value MCRT1 to control device 30.
+
+Inverter 22 is connected to main positive bus MPL and main negative bus MNL in parallel with inverter 14. Inverter 22 converts the DC voltage output from boost converters 12-1 and 12-2 into a three-phase AC voltage and outputs it to motor generator MG <b> 2 driving wheel 2. Inverter 22 returns the electric power generated in motor generator MG2 to boost converters 12-1 and 12-2 along with regenerative braking. At this time, boost converters 12-1 and 12-2 are controlled by control device 30 so as to operate as a step-down circuit.
+
+Current sensor 25 detects the current flowing through motor generator MG2 as motor current value MCRT2, and outputs motor current value MCRT2 to control device 30.
+
+Control device 30 receives torque command values and rotation speeds of motor generators MG1 and MG2, voltages VB1, VB2, VB3, VL1, VL2 and VH, motor current values MCRT1 and MCRT2, and start signal IGON. Control device 30 outputs control signals PWC1 and PWC2 to boost converters 12-1 and 12-2, respectively.
+
+Further, control device 30 provides control signal PWMI1 for instructing inverter 14 to convert the DC voltage output from boost converters 12-1 and 12-2 into an AC voltage for driving motor generator MG1. And a control signal PWMC1 for instructing regeneration to convert the AC voltage generated by the motor generator MG1 into a DC voltage and return it to the boost converters 12-1 and 12-2.
+
+Similarly, control device 30 provides control signal PWMI2 for instructing inverter 22 to drive to convert a DC voltage into an AC voltage for driving motor generator MG2, and an AC voltage generated by motor generator MG2 as a DC voltage. And a control signal PWMC2 for instructing regeneration to be returned to the boost converters 12-1 and 12-2.
+
+FIG. 2 is a schematic diagram showing the configuration of boost converters 12-1 and 12-2 shown in FIG. Referring to FIG. 2, boost converter 12-1 includes a chopper circuit 40-1, a positive bus LN1A, a negative bus LN1C, a wiring LN1B, and a smoothing capacitor C1. Chopper circuit 40-1 includes transistors Q1A and Q1B, diodes D1A and D1B, and an inductor L1. Transistor Q1B and diode D1B constitute an upper arm. Further, the lower arm is constituted by the transistor Q1A and the diode D1A.
+
+Positive bus LN1A has one end connected to the collector of transistor Q1B and the other end connected to main positive bus MPL. Negative bus LN1C has one end connected to negative electrode line NL1 and the other end connected to main negative bus MNL.
+
+Transistors Q1A and Q1B are connected in series between negative bus LN1C and positive bus LN1A. Specifically, the emitter of transistor Q1A is connected to negative bus LN1C, the emitter of transistor Q1B is connected to the collector of transistor Q1A, and the collector of transistor Q1B is connected to positive bus LN1A. In the lower arm, the diode D1A is connected in parallel to the transistor Q1A. In the upper arm, the diode D1B is connected in parallel to the transistor Q1B. The forward direction of the diode D1A is a direction from the bus LN1C toward the inductor L1. The forward direction of the diode D1B is a direction from the inductor L1 toward the bus LN1A. One end of the inductor L1 is connected to a connection node between the transistor Q1A and the transistor Q1B.
+
+Wiring LN1B is connected between positive electrode line PL1 and the other end of inductor L1. Smoothing capacitor C1 is connected between line LN1B and negative bus LN1C, and reduces the AC component included in the DC voltage between line LN1B and negative bus LN1C.
+
+Positive electrode line PL1 and negative electrode line NL1 are connected to the positive electrode and the negative electrode of battery B1, respectively, by system main relays SMR2-1 and SMR3-1. A system main relay SMR1-1 and a limiting resistor R1 connected in series are provided in parallel to the system main relay SMR3-1 on the negative electrode side.
+
+Chopper circuit 40-1 boosts DC power (drive power) received from positive line PL1 and negative line NL1 in accordance with drive signal PWC1 provided from control device 30 in FIG. The voltage can be supplied to the negative bus MNL, and the voltages of the main positive bus MPL and the main negative bus MNL can be stepped down and supplied to the battery B1.
+
+Boost converter 12-2 includes a chopper circuit 40-2, a positive bus LN2A, a negative bus LN2C, a wiring LN2B, and a smoothing capacitor C2. Chopper circuit 40-2 includes transistors Q2A and Q2B, diodes D2A and D2B, and an inductor L2. Transistor Q2B and diode D2B constitute an upper arm. Further, the lower arm is constituted by the transistor Q2A and the diode D2A.
+
+Positive bus LN2A has one end connected to the collector of transistor Q2B and the other end connected to main positive bus MPL. Negative bus LN2C has one end connected to negative electrode line NL2 and the other end connected to main negative bus MNL.
+
+Transistors Q2A and Q2B are connected in series between negative bus LN2C and positive bus LN2A. Specifically, the emitter of transistor Q2A is connected to negative bus LN2C, the emitter of transistor Q2B is connected to the collector of transistor Q2A, and the collector of transistor Q2B is connected to positive bus LN2A. In the lower arm, the diode D2A is connected in parallel to the transistor Q2A. In the upper arm, the diode D2B is connected in parallel to the transistor Q2B. The forward direction of diode D2A is the direction from bus LN2C to inductor L2. The forward direction of the diode D2B is a direction from the inductor L2 toward the bus LN2A. Inductor L2 is connected to a connection node between transistor Q2A and transistor Q2B.
+
+The transistors Q1B, Q1A, Q2A, and Q2B may be power switching elements, and may be IGBTs (Insulated Gate Bipolar Transistors), power MOSFETs (Metal-Oxide Semiconductor Field-Effect Transistors), or the like.
+
+Line LN2B has one end connected to positive line PL2 and the other end connected to inductor L2. Smoothing capacitor C2 is connected between wiring LN2B and negative bus LN2C, and reduces an AC component included in a DC voltage between wiring LN2B and negative bus LN2C.
+
+Positive line PL2 and negative line NL2 are connected to the positive and negative terminals of battery B2 by system main relays SMR2-2 and SMR3-2, respectively. A system main relay SMR1-2 and a limiting resistor R2 connected in series are provided in parallel with the system main relay SMR3-2 on the negative electrode side.
+
+Positive line PL2 and negative line NL2 are connected to the positive and negative electrodes of battery B2 by system main relays SMR2-3 and SMR3-3, respectively. A system main relay SMR1-3 and a limiting resistor R3 connected in series are provided in parallel to the negative system main relay SMR3-2.
+
+Chopper circuit 40-2 boosts DC power (drive power) received from positive line PL2 and negative line NL2 in accordance with drive signal PWC2 provided from control device 30 in FIG. It can be supplied to negative bus MNL, and the voltage of main positive bus MPL and main negative bus MNL can be stepped down and supplied to battery B2. Since step-up converter 12-2 performs current control, a current sensor 41 for detecting current IL2 flowing through inductor L2 is provided.
+
+Hereinafter, the voltage conversion operation (boost operation) of the boost converter 12-1 will be described. Control device 30 turns on / off transistor Q1A at a predetermined duty ratio. At this time, the transistor Q1B is maintained in an off state or is made to be complementary to the transistor Q1A. When transistor Q1A is in the on state, pump current flows from battery B1 sequentially through wiring LN1B, inductor L1, transistor Q1A, and negative bus LN1C. The inductor L1 accumulates electromagnetic energy by this pump current.
+
+When transistor Q1A transitions from the on state to the off state, inductor L1 superimposes the accumulated electromagnetic energy on the discharge current. When transistor Q1A is in the off state, a discharge current sequentially flows from battery B1 to main positive bus MPL through wiring LN1B, inductor L1, diode D1B, and positive bus LN1A.
+
+As a result, the average voltage of the DC power supplied from boost converter 12-1 to main positive bus MPL and main negative bus MNL is boosted by a voltage corresponding to the electromagnetic energy stored in inductor L1 according to the duty ratio. .
+
+In order to control the voltage conversion operation of boost converter 12-1, control device 30 has a drive signal PWC1A for controlling on / off of transistor Q1A and a drive signal for controlling on / off of transistor Q1B. A drive signal PWC1 including PWC1B is generated.
+
+Since operation of boost converter 12-2 is similar to that of boost converter 12-1, description thereof will not be repeated here.
+
+FIG. 3 is a block diagram showing a configuration related to boost converters 12-1 and 12-2 of control device 30 in FIG.
+
+Referring to FIG. 3, control device 30 includes an HV-ECU (Hybrid Electric Unit) 31 that performs main control of the hybrid vehicle, a converter control unit 32-1 that controls boost converter 12-1, and boost converter 12. -2 which performs control of -2. Although not shown, the control device 30 includes a configuration for controlling the engine 4 and the inverters 14 and 22 of FIG.
+
+HV- ECU 31 outputs boost command value VH * and gate cutoff command CSDN to converter control unit 32-1. Converter control unit 32-1 outputs drive signal PWC1 to boost converter 12-1. The converter control unit 32-1 internally sets a flag F1 indicating its own control state, and the HV-ECU reads the flag F1 from the converter control unit 32-1, thereby converting the converter control unit 32- 1 can be confirmed.
+
+HV- ECU 31 outputs boost command value VH *, gate shut-off command CSDN, and upper arm-off command U-OFF to converter control unit 32-2. Converter control unit 32-2 outputs drive signal PWC2 to boost converter 12-2. Further, converter control unit 32-2 internally sets flag F2 indicating its own control state, and HV-ECU reads out flag F2 from converter control unit 32-2, thereby converting converter control unit 32- 2 operation states can be confirmed.
+
+FIG. 4 is a functional block diagram of converter control units 32-1 and 32-2 in FIG. Referring to FIG. 4, converter control unit 32-1 includes subtraction units 56 and 62, proportional integration control unit 58, division unit 60, modulation unit 64, and gate processing unit 65.
+
+The subtraction unit 56 subtracts the voltage VH from the target voltage VH * output from the HV- ECU 31 and outputs the calculation result to the proportional integration control unit 58. The proportional- integral control unit 58 performs a proportional-integral calculation with the deviation between the target voltage VH * and the voltage VH as an input, and outputs the calculation result to the subtracting unit 62. Note that the subtraction unit 56 and the proportional-plus- integral control unit 58 constitute a voltage feedback control element.
+
+Division unit 60 divides voltage VB 1 by target voltage VH * and outputs the calculation result to subtraction unit 62. Note that “voltage VB1 / target voltage VH *”, which is the calculation result of the division unit 60, is the reciprocal of the theoretical boost ratio of the boost converter 12-1. The subtracting unit 62 subtracts the output of the proportional integration control unit 58 from the output of the dividing unit 60 and outputs the calculation result to the modulating unit 64 as a duty command Ton1.
+
+Then, the modulation unit 64 generates an original signal of the drive signal PWC1 based on the duty command Ton1 and a carrier wave (carrier wave) generated by an oscillation unit (not shown), and the gate processing unit 65 receives the original signal and the cutoff command. Based on CSDN, drive signal PWC1 is output to transistors Q1A and Q1B of boost converter 12-1.
+
+The duty command Ton1 input to the modulation unit 64 corresponds to the on-duty ratio of the transistor Q1B constituting the upper arm of the boost converter 12-1, and takes a value from 0 to 1. Boost converter 12-1 is controlled such that the boost ratio decreases as duty command Ton1 increases, and the boost ratio increases as duty command Ton1 decreases.
+
+Converter control unit 32-2 includes subtraction units 67 and 72, proportional- integral control unit 69, division unit 70, modulation unit 74, and gate processing unit 75.
+
+Subtraction unit 67 subtracts IL2 measured by the current sensor from current command value IL2 * output from HV- ECU 31, and outputs the calculation result to proportional- integral control unit 69. The proportional- integral control unit 69 performs a proportional-integral calculation with the deviation between the current command value IL2 * and the measured value IL2 as an input, and outputs the calculation result to the subtracting unit 72.
+
+Division unit 70 divides voltage VB 2 by target voltage VH * and outputs the calculation result to subtraction unit 72. It should be noted that “voltage VB2 / target voltage VH *”, which is the calculation result of division unit 70, is the reciprocal of the theoretical boost ratio of boost converter 12-2. The subtraction unit 72 subtracts the output of the proportional integration control unit 69 from the output of the division unit 70, and outputs the calculation result as a duty command Ton2.
+
+Then, the modulation unit 74 generates an original signal of the drive signal PWC2 based on the duty command Ton2 and a carrier wave (carrier wave) generated by an oscillating unit (not shown), and the gate processing unit 75 outputs the original signal and the cutoff command. Based on CSDN and upper arm-off command U-OFF, drive signal PWC2 is output to transistors Q2A and Q2B of boost converter 12-2.
+
+The duty command Ton2 input to the modulation unit 74 corresponds to the on-duty ratio of the transistor Q2B constituting the upper arm of the boost converter 12-2 and takes a value from 0 to 1. Boost converter 12-2 is controlled such that the boost ratio decreases as duty command Ton2 increases, and the boost ratio increases as duty command Ton2 decreases.
+
+FIG. 5 is a diagram for explaining the operation of converter control unit 32-2 of FIG. 4 and 5, converter control unit 32-2 receives gate cutoff command CSDN, upper arm off command U-OFF, and boost command value VH * from HV- ECU 31 as inputs. The gate of the upper arm transistor Q2A and the gate of the lower arm transistor Q2B are controlled.
+
+First, when the gate cutoff command CSDN is valid, the transistors Q2A and Q2B are fixed in the off state regardless of the state of the upper arm off command U-OFF and the boost command value VH *. This state is referred to as a gate cutoff state. In the gate cutoff state, the upper arm on flag F2 set inside the gate processing unit 75 is set to zero.
+
+Next, when the gate cutoff command CSDN is invalid, the states of the transistors Q2A and Q2B can be changed according to the states of the upper arm off command U-OFF and the boost command value VH *. At this time, if the upper arm off command U-OFF is valid, the transistor Q2A is fixed to the off state regardless of how the boost command value VH * is set, and the transistor Q2B corresponds to the boost command value VH *. ON / OFF is controlled.
+
+Finally, when the gate cutoff command CSDN is invalid and the upper arm off command U-OFF is invalid, the transistors Q2A and Q2B are on / off switching controlled at a duty ratio corresponding to the boost command value VH *. In this state, the upper arm off flag F2 set in the gate processing unit 75 is set to zero.
+
+The gate processing unit 75 of FIG. 4 is configured so that the operation as shown in FIG. 5 is realized.
+
+FIG. 6 is a flowchart for explaining the control executed by the control device 30 of FIG. The processing shown in this flowchart is called from the main routine and executed at regular time intervals or when a predetermined condition is satisfied.
+
+Referring to FIGS. 1 and 6, when the process is started, it is determined in step S1 whether or not a condition for disconnecting battery B2 is satisfied. The battery B2 disconnection condition is satisfied, for example, when the state of charge (SOC) of the battery B2 is reduced and the sub power storage device needs to be switched from the battery B2 to the battery B3, or when the system is stopped. The high voltage battery is disconnected from the boost converters 12-1 and 12-2.
+
+If the condition for disconnecting the battery B2 is not satisfied in step S1, the process proceeds to step S10 and the control is moved to the main routine. On the other hand, if the condition for disconnecting the battery B2 is satisfied in step S1, the process proceeds to step S2.
+
+In step S2, control device 30 temporarily stops switching of boost converter 12-2. Since the voltage VH is higher than the voltage VB2, when the switching of the boost converter 12-2 is stopped, the current flow is blocked by the diode D2B. Therefore, the current taken out from the battery B2 or the current charged in the battery B2 is zero. become. Therefore, system main relay SMR3-2 that disconnects battery B2 can be opened.
+
+Therefore, in step S3, control device 30 causes system main relay SMR3-2 to transition from the ON state to the OFF state (disconnected state) while system main relay SMR2-2 remains in the ON state (connected state).
+
+Subsequently, in step S4, control device 30 switches only the lower arm (transistor Q2A) while keeping the upper arm (transistor Q2B) of boost converter 12-2 in the OFF state. This state corresponds to the upper arm off state of FIG. In the upper arm off state, current can flow from the battery side to the load side, but current in the opposite direction does not flow. That is, the boost converter 12-2 can be boosted from the battery side to the load side, but cannot be stepped down to charge from the load side to the battery side.
+
+Therefore, when the upper arm-off boost operation is performed with the battery B2 disconnected from the boost converter 12-2, the charge charged in the smoothing capacitor C2 passes through the boost converter 12-2 on the load side ( inverters 14, 22). Will be discharged to the side to which the is connected. Therefore, if the battery B2 is normally disconnected by the SMR 3-2, the voltage VL2 detected by the voltage sensor 21-2 should decrease.
+
+In step S5 following step S4, it is determined whether or not voltage VL2 has become lower than threshold voltage VT. This threshold voltage VT is set to a value lower than voltage VB2 of battery B2.
+
+If VL2 <VT does not hold in step S5, it is determined in step S6 whether or not a timeout has occurred.
+
+If the voltage VL2 has not decreased below the threshold voltage VT even after a certain amount of time has elapsed in step S6, the process proceeds to step S7. In step S7, control device 30 determines that system main relay SMR3-2 is not normally disconnected due to welding or the like, and performs a failure display indicating a failure. In addition, the determination result may be stored in a nonvolatile memory or the like as a failure history so that the cause can be easily identified during repair. Then, the process proceeds to step S10, and the control is moved to the main routine.
+
+If the time corresponding to the time-out has not yet been established in step S6, the process proceeds from step S6 to step S4, and switching in the upper arm off state is continued again.
+
+In step S5, when VL2 <VT is established, the process proceeds to step S8, and it is determined that the system main relay SMR3-2 is normally disconnected. Thereafter, in step S9, processing such as processing for connecting battery B3 to boost converter 12-2 or system stop processing (shifting to ReadyOFF) is executed.
+
+FIG. 7 is an operation waveform diagram for explaining a state in which the flowchart of FIG. 6 is executed and switching from the battery B2 to B3 is executed.
+
+Referring to FIGS. 6 and 7, at times t0 to t1, a boosting operation is performed by boosting converters 12-1 and 12-2 with batteries B1 and B2 connected, and a boosted voltage VH is obtained. Yes.
+
+That is, system main relays SMR2-1 and SMR3-1 are controlled to be in an on state, and system main relay SMR1-1 is controlled to be in an off state, whereby battery B1 is connected to boost converter 12-1. The upper and lower arms (transistors Q1B and Q1A) of boost converter 12-1 are switched together.
+
+Further, system main relays SMR2-2 and SMR3-2 are controlled to be in an on state, and system main relay SMR1-2 is controlled to be in an off state, whereby battery B2 is connected to boost converter 12-2. The upper and lower arms (transistors Q2B and Q2A) of boost converter 12-2 are switched together.
+
+Voltage VL1 is equal to voltage VB2 of battery B2 because system main relays SMR2-2 and SMR3-2 are in the on state.
+
+Subsequently, in order to disconnect system main relay SMR3-2 between times t2 and t3, shutdown signal CSDN is activated to set both transistors Q2B and Q2A to the off state (step S2 in FIG. 6). Since voltage VH is higher than voltage VL2, the current passing through boost converter 12-2 becomes zero. In FIG. 7, the transistors Q1B and Q1A are also set to the off state. However, since the system main relays SMR2-1 and SMR3-1 are not switched here, the switching state is maintained. good. For example, instead of activating the shutdown signal CSDN, the current command value for the boost converter 12-2 may be set to zero so that no current flows through the boost converter 12-2.
+
+In this way, no current flows through boost converter 12-2 (or the current is made smaller than the allowable value), and system main relay SMR3-2 is disconnected from the on state to the off state at time t2 (FIG. 6). Step S3).
+
+Then, after time t3, the shutdown signal CSDN is deactivated, and the operations of the boost converters 12-1 and 12-2 are restarted. At this time, the boost converter 12-2 activates the signal U-OFF to execute the boost operation in the upper arm off state (step S4 in FIG. 6).
+
+Then, the voltage VL2 starts to decrease after time t3. At time t4, if it can be confirmed that voltage VL2 is lower than threshold voltage VT set lower than battery voltage VB2 (YES in step S5 in FIG. 6), system main relay SMR3-2 is normally operated. It is determined that they are disconnected (step S8 in FIG. 6).
+
+In addition, after time t5, an example of switching the connection destination of boost converter 12-2 from battery B2 to battery B3 is simply shown.
+
+First, at time t5, system main relay SMR2-2 is set from the on state to the off state. Thereby, battery B2 is completely disconnected from boost converter 12-2.
+
+At time t6, system main relays SMR2-3 and SMR1-3 are set from the off state to the on state. As a result, the smoothing capacitor C2 is charged from the battery B3 in a state where the current is limited by the limiting resistor R3, and the voltage VL2 rises to the voltage VB3 of the battery B3 from time t6 to t7.
+
+Thereafter, at time t7, system main relays SMR1-3 are set from the on state to the off state, and at the same time, system main relays SMR3-3 are set from the off state to the on state. Thereby, boost converter 12-2 can charge and discharge a large current to battery B3, and the battery switching is completed.
+
+Finally, this embodiment will be summarized with reference to FIGS. 1 and 2 again. The power supply device for a vehicle according to the present embodiment performs voltage conversion of any of the plurality of power storage devices (batteries B2 and B3) and the plurality of power storage devices, and converts the converted voltage into a vehicle load ( inverter 14, 22) and a voltage converter (step-up converter 12-2) to be supplied. The voltage conversion unit includes a chopper circuit 40-2 that can control switching of the upper arm and switching of the lower arm independently. The power supply device of the vehicle is provided corresponding to each of the plurality of power storage devices, each one end is connected to the corresponding power storage device, each other end is commonly connected to the voltage conversion unit, and each one end and the other A plurality of connecting portions (system main relays SMR3-2 and SMR3-3) for connecting and disconnecting the ends, a smoothing capacitor C2 connected in common to the other ends of the plurality of connecting portions, a voltage And a control device 30 for controlling the conversion unit and the plurality of connection units. In the control device 30, when the first connection portion (system main relay SMR3-2) of the plurality of connection portions is in the connected state and the remaining connection portion (system main relay SMR3-3) is in the disconnected state. When disconnecting the first connection portion (system main relay SMR3-2), after disconnecting the first connection portion (system main relay SMR3-2), the upper arm of the chopper circuit 40-2 is turned off and the lower arm Is switched to the switching state to discharge the electric charge charged in the smoothing capacitor C2, and one of the remaining connection portions (system main relay SMR3-3) is changed to the connection state.
+
+Preferably, the power supply device for the vehicle further includes a voltage sensor 21-2 that detects the voltage of the smoothing capacitor C2. During the charge discharge of the smoothing capacitor C2 that controls the upper arm of the chopper circuit 40-2 to the off state and the lower arm to the switching state, the control device 30 changes the voltage of the smoothing capacitor C2 to the first connection portion (system The first connection portion (system main relay SMR3-2) is normally disconnected depending on whether or not the threshold voltage VT is lower than the voltage of the power storage device (battery B2) corresponding to the main relay SMR3-2). It is determined whether or not.
+
+Preferably, the power supply device for the vehicle includes a first power storage device (battery B1) different from the plurality of power storage devices, and a first voltage conversion unit (boost converter 12-1) different from the voltage conversion unit. Further prepare. The first voltage conversion unit performs voltage conversion of the voltage of the first power storage device and supplies the converted voltage to the vehicle load. The plurality of power storage devices are second and third power storage devices (batteries B2 and B3).
+
+Preferably, vehicle 100 is configured to be able to charge at least one of the plurality of power storage devices from the outside.
+
+The embodiment disclosed this time should be considered as illustrative in all points and not restrictive. The scope of the present invention is defined by the terms of the claims, rather than the description above, and is intended to include any modifications within the scope and meaning equivalent to the terms of the claims.
+
+1 is a diagram showing a main configuration of a vehicle 100 according to an embodiment of the present invention. It is the schematic which shows the structure of the boost converters 12-1 and 12-2 shown in FIG. FIG. 2 is a block diagram showing a configuration related to boost converters 12-1 and 12-2 of control device 30 in FIG. 1. FIG. 4 is a functional block diagram of converter control units 32-1 and 32-2 in FIG. It is a figure for demonstrating operation | movement of the converter control part 32-2 of FIG. It is a flowchart for demonstrating the control performed with the control apparatus 30 of FIG. FIG. 7 is an operation waveform diagram for explaining a state in which the flowchart of FIG. 6 is executed and switching from battery B2 to B3 is executed.
+
+
+EXPLANATION OF SYMBOLS
+
+100 vehicle, 2 wheels, 3 power split mechanism, 4 engine, 6 battery charging converter, 8 commercial power supply, 10-1 to 10-3, 13, 21-1, 21-2 voltage sensor, 12-1, 12- 2 Boost converter, 14, 22 Inverter, 24, 25, 41 Current sensor, 30 Controller, 32 Converter controller, 40-1, 40-2 Chopper circuit, 56, 62, 67, 72 Subtractor, 58, 69 Proportional Integration control unit, 60, 70 division unit, 64, 74 modulation unit, 65, 75 gate processing unit, B1-B3 battery, C1, C2, CH smoothing capacitor, D1A, D1B, D2A, D2B diode, L1, L2 inductor , MG1, MG2 motor generator, MNL main negative bus, MPL main positive bus, Q1A, Q1B, Q2A, Q2B Jista, R1-R3 limiting resistor, SMR1-SMR3 system main relay.
+
+======================================================================
+CLAIMS
+======================================================================
+A plurality of power storage devices;
+A voltage conversion unit that performs voltage conversion of any one of the plurality of power storage devices and supplies the converted voltage to a vehicle load, the voltage conversion unit including switching of the upper arm and switching of the lower arm Includes an independently controllable chopper circuit,
+Provided corresponding to each of the plurality of power storage devices, each one end is connected to the corresponding power storage device, each other end is commonly connected to the voltage conversion unit, and each of the one end and the other end A plurality of connecting parts for connecting and disconnecting between,
+A smoothing capacitor commonly connected to the other end of each of the plurality of connecting portions;
+A control device for controlling the voltage conversion unit and the plurality of connection units;
+When the first connecting portion is disconnected and the first connecting portion is disconnected when the first connecting portion is in the connected state and the remaining connecting portions are in the disconnected state, After disconnecting the connecting portion, the upper arm of the chopper circuit is controlled to be in the off state and the lower arm is switched to the discharging state, and the charge charged in the smoothing capacitor is discharged. A power supply device for a vehicle that changes one of them to a connected state.
+A voltage sensor for detecting a voltage of the smoothing capacitor;
+The control device is configured to cause the voltage of the smoothing capacitor to be applied to the first connection part during charge discharge of the smoothing capacitor that controls the upper arm of the chopper circuit to be in an off state and the lower arm to be in a switching state. 2. The vehicle power supply device according to claim 1, wherein whether or not the first connection portion is normally disconnected is determined based on whether or not the threshold voltage is lower than a voltage of a corresponding power storage device.
+A first power storage device different from the plurality of power storage devices;
+A first voltage conversion unit different from the voltage conversion unit;
+The first voltage conversion unit performs voltage conversion of the voltage of the first power storage device, and supplies the converted voltage to the vehicle load;
+The power supply device for a vehicle according to claim 1, wherein the plurality of power storage devices are second and third power storage devices.
+The power supply device for a vehicle according to any one of claims 1 to 3, wherein the vehicle is configured such that at least one of the plurality of power storage devices can be charged from the outside.
+A method for controlling a power supply device for a vehicle, comprising: a plurality of power storage devices; and a voltage conversion unit that performs voltage conversion of any one of the plurality of power storage devices and supplies the converted voltage to a vehicle load, The voltage converter includes a chopper circuit capable of independently controlling switching of the upper arm and switching of the lower arm,
+The power supply device of the vehicle is
+Provided corresponding to each of the plurality of power storage devices, each one end is connected to the corresponding power storage device, each other end is commonly connected to the voltage conversion unit, and each of the one end and the other end A plurality of connecting parts for connecting and disconnecting between,
+A smoothing capacitor connected in common to the other end of each of the plurality of connecting portions,
+The control method is:
+Disconnecting the first connecting portion when the first connecting portion of the plurality of connecting portions is in a connected state and the remaining connecting portions are in a disconnected state; and
+After disconnecting the first connection portion, controlling the upper arm of the chopper circuit in an OFF state and the lower arm in a switching state to discharge the electric charge charged in the smoothing capacitor;
+A method for controlling a power supply device for a vehicle, comprising: changing any one of the remaining connection portions to a connected state.
+The power supply device of the vehicle is
+A voltage sensor for detecting a voltage of the smoothing capacitor;
+The control method is:
+During charge discharge of the smoothing capacitor that controls the upper arm of the chopper circuit to be in an off state and the lower arm to be in a switching state, the voltage of the smoothing capacitor is reduced in the power storage device corresponding to the first connection portion. The method for controlling the power supply device for a vehicle according to claim 5, further comprising a step of determining whether or not the first connection portion is normally disconnected depending on whether or not the threshold voltage is lower than a voltage. .
+The power supply device of the vehicle is
+A first power storage device different from the plurality of power storage devices;
+A first voltage conversion unit different from the voltage conversion unit;
+The first voltage conversion unit performs voltage conversion of the voltage of the first power storage device, and supplies the converted voltage to the vehicle load;
+The vehicle power supply device control method according to claim 5, wherein the plurality of power storage devices are second and third power storage devices.
+The method for controlling a power supply device for a vehicle according to any one of claims 5 to 7, wherein the vehicle is configured such that at least one of the plurality of power storage devices can be charged from the outside.

@@ -1,0 +1,129 @@
+Publication Number: US-5211332-A
+Title: Thermostat control
+Publication Date: 1993-05-18
+Filing Date: 1991-09-30
+Priority Date: 1991-09-30
+Application Number: US:07/769,038
+Inventors: John T. Adams
+Assignee: Honeywell Inc
+
+======================================================================
+ABSTRACT
+======================================================================
+A process of operating an electronic thermostat so that it models the effects of a mechanical thermostat anticipator.
+
+======================================================================
+DESCRIPTION
+======================================================================
+BACKGROUND OF THE INVENTION
+
+The present invention is related to thermostats and more specifically relates to thermostat initiation of a heating or cooling period.
+
+Mechanical thermostats have for years included anticipators to minimize temperature swings in a room. These thermostats usually included a bimetal element for sensing temperature. The on and off times of the thermostat could be defined by: ##EQU1## where
+
+Time Constant=time constant of the bimetal element;
+
+Droop=setpoint minus room temperature;
+
+TH=total heat which can be put into the bimetal by the anticipator; and
+
+Diff=switch differential.
+
+Electronic thermostats have attempted to model the effects of the anticipators. To this end, algorithms similar to that of FIG. 2, were adopted.
+
+After starting at block 210, the Anticipator variables ANT new1 and ANT old1 are set equal to zero in block 220.
+
+In block 240, two calculations occur. First, ANT new1 was modified to equal the ANT old1 plus the total heat which can be put into the mechanical anticipator being modeled (here, four degrees) minus the ANT old1 , the quantity divided by a constant K. K was equal to the time constant of the bimetal element plus the iteration period of the equation. The second calculation was to create an ER variable which equals the ANT new1 subtracted from the quantity of a setpoint entered into the thermostat by an operator minus a room temperature by the thermostat.
+
+Block 250 shows that if the ER variable was greater than zero, the HVAC equipment was turned on. Otherwise, the thermostat returns to block 240 via blocks 252 and 254. Blocks 252 and 254 set ANT old1 equal to ANT new1 , and then reset ANT new1 at zero. The steps of blocks 240 through 250 would be performed once per second, or more infrequently.
+
+Blocks 270 through 290 show what happened once the HVAC equipment was turned on. In block 270, the last ANT new1 created before entering block 260 was used to create an ANT new2 variable as shown. ANT new2 was now used to calculate error variable ER. If ER was less than -1, then the HVAC equipment was shut off. Otherwise, the calculations in block 270 reoccur after passing through blocks 282 and 284. These blocks operate similarly to blocks 252 and 254, with ANT old2 and ANT new2 . This would happen once per second, or more or less frequently.
+
+One problem associated with the prior art methods was that some calculations required division. A microprocessor 20 requires software code in order to perform such an operation. This used memory in the microprocessor and elsewhere which might have been better used in other ways.
+
+Also, when it is desired to run the conditioning equipment at different cycle rates, the factor K had to be adjusted or the iteration period had to be adjusted.
+
+Further, while the prior art method was a numerical way of modeling a mechanical anticipator and with enough resolution would be an exact model, this was not necessary or desirable when only a limited resolution was being used.
+
+
+SUMMARY OF THE INVENTION
+
+The present invention is a method of thermostat control which eliminates the need for division to perform HVAC system turn on and off, while still operating in a way which models a mechanical thermostat having an anticipator. In addition, the new method only requires a constant to be changed in order for the system to run at different cycle rates.
+
+A thermostat having a microprocessor determines the difference between the thermostat's setpoint and the room temperature and accumulates these differences plus a predetermined constant, until the accumulated amount exceeds a predetermined number. Connected HVAC equipment is then activated. The predetermined number may be a function of thermostat droop, a desired HVAC system cycle per hour rate and the particular mechanical anticipator being modeled. The predetermined constant may be a function of the operation of the mechanical anticipator.
+
+After activation of the HVAC equipment, the thermostat then accumulates the difference between the setpoint and room temperature along with the thermostat droop and the previously described constant. When the second accumulated amount again exceeds the predetermined number, the HVAC equipment is then shut off.
+
+This process turns HVAC equipment on and off without using a divide function. It therefore can run on a microprocessor which does not need such a capability which accordingly creates more room in microprocessor memory for use by other processes.
+
+
+BRIEF DESCRIPTION OF THE DRAWING
+
+FIG. 1 is a simplified block diagram of an electronic thermostat.
+
+FIG. 2 is a flow chart showing one prior art method of controlling on and off times in a thermostat.
+
+FIG. 3 is a flow chart showing the presently inventive method of controlling on and off times of a heater using a thermostat.
+
+FIG. 4 is a flow chart showing the presently inventive method of controlling on and off times of an air conditioner using a thermostat.
+
+FIG. 5 is a chart comparing actual on and off times of one mechanical anticipator with the on and off times of one embodiment of the present invention.
+
+
+DETAILED DESCRIPTION OF THE PREFERRED EMBODIMENT
+
+FIG. 1 shows a simplified block diagram of an electronic thermostat 5. Thermostat 5 includes temperature sensing element 10 , temperature setting control 15 and a microprocessor 20.
+
+The temperature sensing element 10 is connected to the microprocessor 20 and produces a temperature indicative of room temperature surrounding the thermostat. Temperature setting control 15 is connected to microprocessor 20 and is used to enter a setpoint into microprocessor 20.
+
+Microprocessor 20 includes a memory (not shown) which stores one or more processes which control the operation of the thermostat. One of the processes controls when the thermostat turns the HVAC equipment on and off. The inventive process for turning the thermostat on and off is described with reference to FIG. 3.
+
+After starting at block 300, the process initializes Count new1 and Count old1 variables to equal zero. The Count new1 variable is then modified in block 310 to equal Count old1 plus a constant K plus the difference between the thermostat setpoint SP and the room temperature RT. The constant K will be further described below.
+
+At block 315, Count new1 is compared to a preselected number N. If Count new1 is greater than N, the HVAC equipment is turned on as shown in block 330. Otherwise, Count old1 is set equal to Count new1 and Count new1 is reset to zero as shown in blocks 320 and 325. Then, after a delay of a predetermined length occurs, the process begins again at block 310.
+
+If the heat is turned on in block 330, new variables Count new2 and Count old2 are initialized as equal to zero. Then, Count new2 is modified by summing Count old2 , thermostat droop D, the constant K and subtracting from the sum, the difference SP-RT.
+
+Then, Count new2 is compared to N again. If Count new2 is greater than N, the heat is shut off at block 355 and the entire process begins again at block 305. If Count new2 is less than N, Count old2 is set equal to Count new2 and Count new2 is reset to zero as shown in blocks 345 and 350. The shutoff process then reverts to block 335 after a predetermined delay period.
+
+FIG. 4 shows the process used for cooling instead of heating. Note that this process is essentially the same as the heating process with the exception that the equations in blocks 410 and 435 are reversed with respect to the equations in blocks 310 and 335.
+
+In both FIGS. 3 and 4, variables are compared to a number N to determine whether there should be a change in state of the HVAC system. The calculation of N depends upon a number of factors: ##EQU2## where
+
+TH=total heat which can be put into the anticipator;
+
+SD=switch differential between switch on point and switch off point;
+
+DROOP=setpoint minus room temperature at the desired load;
+
+IP=iteration period between performance of calculations to determine Count new1 ; and
+
+Ton=on time of bimetal being modeled at selected DROOP.
+
+The presently inventive system models the anticipator found in a Honeywell T87.SM. thermost. T87 is a trademark of Honeywell Inc. Inserting the T87 numbers into the above equation at a desirable load of 50 percent, the T87 has: a TH=4 degrees; a SD=1 degree, DROOP=1.5 degrees. For an iteration period of 1 second and a desirable cycle per hour rate of 6CPH, N equals 543. Thus, for example, in FIG. 3, when Count new1 exceeds 543, the heat would be turned on and when Count new2 exceeds 543, the heat would be turned off. N can be varied as iteration periods vary.
+
+Referring now to FIG. 5, thereshown is a chart comparing the on and off times of an HVAC system generated by first, the T87 thermostat, second, an electronic thermostat using the inventive process without a constant and lastly an electronic thermostat using the inventive process with a constant.
+
+The T87 has on and off times can be determined using the following equations: ##EQU3## Insertion of the Droop listed produces the shown on and off times. The Time Constant can be determined mathmatically from desired cycle rate from which a particular temperature sensitive element (bimetal) may be chosen.
+
+The middle column shows the on and off times for an electronic thermostat using the equations in blocks 310 and 335 (or alternately 410 and 435) but without the constant K. Note that the off times at the low Droop and the on times at high Droop are not close to those of the T87 thermostat.
+
+To correct this problem, a constant K has been added to the equation. The effects of using a K=0.31 are shown in the last column where the on and off times are closer to the T87 times being modeled. As was noted, the on and off times varied from the mechanical anticipator without the K as the DROOP was very low or very high. This in turn caused N to vary. It is desirable to have the same N for all DROOPS. If we solve the equation that gives the value N at two load points, K can be determined such that the inventive simplified counting scheme matches the on and off times of the T87 for all conditions. Thus, we have the equation:
+
+which is solved for K. Then, the corrected N is found through the equation: ##EQU4## Use of this equation yields a slightly different K than the K shown in the third column. However, minor modifications to K may need to be made due to the limited math capabilities of the chosen processor, for example a four bit processor.
+
+The foregoing has been a description of a novel and non-obvious process for thermostatic control. The inventor does not intend that this description be limiting, but instead defines his invention by use of the claims appended hereto.
+
+======================================================================
+CLAIMS
+======================================================================
+1. A method of controlling the operation of HVAC equipment in a thermostat, the thermostat having a set point and droop and measuring a room temperature, comprising the steps of: (a) creating Count variable having a preselected initial value;
+    (b) creating a first new Count variable which is equal to said Count variable plus a first difference between the setpoint and the room temperature;
+    (c) comparing the new Count variable to a preselected number;
+    (d) producing a first signal for changing states of the HVAC equipment from a first state to a second state, resetting the Count variable to said initial variable and moving to a step (e) if the new Count variable exceeds the preselected number, and returning to step (b) otherwise;
+    (e) creating a second new Count variable which is equal to said Count variable plus the droop minus a second difference between said setpoint and said room temperature;
+    (f) comparing said second new Count variable to said preselected number;
+    and (g) producing a second signal to change states of the HVAC equipment from said second state to said first state, resetting said Count variable to said initial value and returning to step (b) if said second new Count variable exceeds the preselected number, and returning to step (e) otherwise.
+
+2. The method of claim 1, wherein:
+    said calculations of said first and second new Count variables in steps (b) and (e) include addition of a constant to said sums, said constant being chosen to cause the process to better model a preselected mechanical anticipator.

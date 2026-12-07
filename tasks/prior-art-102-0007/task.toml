@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# The verifier runs in its own container; only the answer file is copied into it.
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "patentbench/prior-art-102-0007"
+description = "Find the single best 35 U.S.C. 102 anticipation reference for a substrate processing chamber claim from a closed corpus of 71 US patent documents."
+keywords = ["patent", "prior-art", "anticipation", "102", "retrieval"]
+
+[metadata]
+difficulty = "hard"
+category = "patent-prior-art-search"
+tags = ["patent", "prior-art", "102", "legal", "long-context"]
+domain = "atomic layer deposition semiconductor processing chambers"
+num_references = 71
+source_application = "US-2016312360-A1"
+corpus_source = "Patent Citations of the source application on Google Patents, excluding family-to-family citations"
+difficulty_explanation = "Most of the 71 references describe CVD/ALD semiconductor processing chambers, showerheads, gas manifolds, and chamber lids. The agent has to identify the single reference disclosing a chamber body, a lid assembly housing enclosing a central channel, a lid plate with a contoured bottom surface extending downwardly and outwardly from a central opening coupled to the lower portion of the central channel to a peripheral portion, and a perforated gas distribution plate below the lid plate."
+
+[agent]
+timeout_sec = 1800.0
+# Agent setup still uses the public baseline below. While the agent runs, outbound
+# traffic is limited to model API hosts, so no web or patent database is reachable.
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "api.openai.com"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]
